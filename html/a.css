@@ -1,0 +1,66 @@
+/* To restrict styles to the current slide, panel, or example use [this] */
+[this]{
+  .music-96{
+    .player {
+      &.pause{
+        .play{display:block;}
+        .pause{display:none;}
+      }
+      .play{display:none;}
+      .pause{display:block;}
+
+      .playpause {
+        display:inline-flex;
+        justify-content:center;
+        align-items:center;
+        flex-shrink:0;
+        width:27px;
+        height:27px;
+        cursor: pointer;
+        box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.101421), 0px 1px 2px rgba(0, 0, 0, 0.101421);
+        img{
+          width:13px;
+          height:13px;
+        }
+      }
+
+      .trackinfo{
+        display:flex;
+        justify-content:space-between;
+        align-items:baseline;
+      }
+
+      .scrubber {
+        margin-top:17px;
+        .bar {
+          position:relative;
+          border-bottom:1px solid rgba(#ffffff,0.3);
+          height: 3px;
+          border-radius: 2px;
+          cursor: pointer;
+          transition:background-color 0.2s;
+          &:hover{
+            background:rgba(#ffffff,0.5);
+          }
+        }
+
+        .played {
+          position:absolute;
+          left:0;
+          top:0;
+          bottom:-1px;
+          background: #ffffff;
+          border-radius: 2px;
+        }
+      }
+    }
+  }
+  &.whiteSlide .music-96 .scrubber {
+    .bar {
+      border-bottom: 1px solid rgba(#202020,.2);
+    }
+    .played {
+      background: rgba(#202020,.5);
+    }
+  }
+}

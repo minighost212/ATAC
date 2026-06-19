@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Chat System Đã Cải Tiến - K91</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh; padding: 20px;
+        }
+        .container {
+            max-width: 700px; margin: 0 auto; background: white;
+            border-radius: 20px; padding: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .title { text-align: center; color: #333; margin-bottom: 20px; font-size: 1.8rem; }
+        .status { background: #d1fae5; color: #065f46; padding: 8px 16px; border-radius: 20px; font-weight: 600; }
+        
+        /* CSS giống như đã cải tiến */
+        .chat-demo { background: #f8fafc; border-radius: 15px; padding: 20px; margin: 20px 0; }
+        
+        .message-item {
+            display: flex; margin-bottom: 20px; width: 100%; align-items: flex-start; gap: 12px;
+            animation: fadeInUp 0.3s ease; clear: both; padding: 8px; border-radius: 12px;
+            transition: all 0.2s ease; position: relative;
+        }
+        .message-item:hover {
+            background: rgba(0, 0, 0, 0.02); transform: translateY(-1px);
+        }
+        .message-item.own { justify-content: flex-end; flex-direction: row-reverse; }
+        .message-item.own:hover { background: rgba(59, 130, 246, 0.03); }
+        
+        .message-avatar {
+            width: 40px; height: 40px; border-radius: 50%; background: #6366f1; color: white;
+            display: flex; align-items: center; justify-content: center; font-weight: 600;
+            font-size: 14px; flex-shrink: 0; text-transform: uppercase;
+        }
+        
+        .message-bubble {
+            max-width: 60%; background: #f1f5f9; border-radius: 18px; padding: 14px 18px;
+            position: relative; word-wrap: break-word; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0; transition: all 0.2s ease;
+        }
+        .message-item:hover .message-bubble {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12); transform: translateY(-1px);
+        }
+        .message-item.own .message-bubble {
+            background: #3b82f6; color: white; border-color: #2563eb;
+        }
+        .message-item.own:hover .message-bubble {
+            box-shadow: 0 4px 12px rgba(59,130,246,0.2);
+        }
+        
+        .message-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .message-author { font-weight: 600; font-size: 0.85rem; color: #374151; }
+        .message-item.own .message-author { color: rgba(255,255,255,0.9); }
+        .message-time { font-size: 0.75rem; color: #9ca3af; opacity: 0.8; }
+        .message-item.own .message-time { color: rgba(255,255,255,0.7); }
+        .message-content { color: #374151; line-height: 1.5; font-size: 0.95rem; margin-bottom: 8px; }
+        .message-item.own .message-content { color: white; }
+        
+        /* Reply preview cải tiến */
+        .reply-preview {
+            background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2);
+            border-left: 4px solid #6366f1; padding: 10px 14px; margin-bottom: 10px;
+            border-radius: 12px; font-size: 0.85rem; position: relative; transition: all 0.2s ease;
+        }
+        .reply-preview::before {
+            content: "↳"; position: absolute; left: -2px; top: 6px; color: #6366f1;
+            font-size: 16px; font-weight: bold;
+        }
+        .message-item.own .reply-preview {
+            background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.25);
+            border-left: 4px solid rgba(255,255,255,0.8);
+        }
+        .message-item.own .reply-preview::before { color: rgba(255,255,255,0.9); }
+        
+        .reply-author {
+            font-weight: 700; color: #6366f1; font-size: 0.78rem; margin-bottom: 3px;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .reply-author::before { content: "💬"; font-size: 12px; opacity: 0.7; }
+        .message-item.own .reply-author { color: rgba(255,255,255,0.95); }
+        .reply-content {
+            color: #4b5563; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical; overflow: hidden; font-style: italic; padding-left: 4px;
+        }
+        .message-item.own .reply-content { color: rgba(255,255,255,0.85); }
+        
+        /* Message actions - chỉ hiện khi hover */
+        .message-actions {
+            display: flex; gap: 8px; align-items: center; margin-top: 8px; opacity: 0;
+            transform: translateY(4px); transition: all 0.2s ease; pointer-events: none;
+        }
+        .message-item:hover .message-actions {
+            opacity: 1; transform: translateY(0); pointer-events: auto;
+        }
+        .message-action-btn {
+            display: flex; align-items: center; gap: 4px; padding: 6px 12px;
+            background: rgba(255,255,255,0.95); border: none; border-radius: 18px; cursor: pointer;
+            transition: all 0.2s ease; font-size: 0.75rem; color: #374151; font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12); backdrop-filter: blur(10px);
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+        .message-item.own .message-action-btn {
+            color: rgba(255,255,255,0.95); background: rgba(255,255,255,0.25);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .message-action-btn:hover {
+            background: rgba(59,130,246,0.1); transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(59,130,246,0.2); border-color: rgba(59,130,246,0.3);
+        }
+        .message-item.own .message-action-btn:hover {
+            background: rgba(255,255,255,0.35); border-color: rgba(255,255,255,0.4);
+        }
+        
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .improvements {
+            background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 20px; margin: 20px 0;
+        }
+        .improvement-item {
+            display: flex; align-items: center; gap: 10px; margin: 8px 0; color: #065f46;
+        }
+        .btn { background: #3b82f6; color: white; border: none; border-radius: 8px; padding: 10px 20px; cursor: pointer; margin: 5px; }
+        .btn:hover { background: #2563eb; }
+        .btn.success { background: #10b981; }
+        .btn.success:hover { background: #059669; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">🎯 Chat System Đã Cải Tiến</h1>
+        <div style="text-align: center; margin-bottom: 20px;">
+            <span class="status">✅ Hover Effects + Reply Design Mới!</span>
+        </div>
+        
+        <div class="improvements">
+            <h3 style="color: #065f46; margin-bottom: 10px;">🚀 Cải Tiến Mới:</h3>
+            <div class="improvement-item">✅ <strong>Hover để hiện nút:</strong> Thích và Trả lời chỉ hiện khi hover vào tin nhắn</div>
+            <div class="improvement-item">✅ <strong>Reply đẹp hơn:</strong> Giao diện reply với icon và màu sắc hiện đại</div>
+            <div class="improvement-item">✅ <strong>Smooth animation:</strong> Hiệu ứng mượt mà khi hover</div>
+            <div class="improvement-item">✅ <strong>Modern UI:</strong> Giống Messenger, Discord</div>
+        </div>
+        
+        <div class="chat-demo">
+            <h3 style="margin-bottom: 15px; color: #374151;">📱 Demo (hover vào tin nhắn để thấy nút):</h3>
+            
+            <!-- Tin nhắn thường -->
+            <div class="message-item">
+                <div class="message-avatar">T</div>
+                <div class="message-bubble">
+                    <div class="message-header">
+                        <span class="message-author">Thach</span>
+                        <span class="message-time">09:59</span>
+                    </div>
+                    <div class="message-content">Xin chào! Hệ thống chat đã được cải tiến 🎉</div>
+                    <div class="message-actions">
+                        <button class="message-action-btn">
+                            <span>👍</span> Thích
+                        </button>
+                        <button class="message-action-btn">
+                            <i class="fas fa-reply"></i> Trả lời
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tin nhắn reply -->
+            <div class="message-item">
+                <div class="message-avatar">B</div>
+                <div class="message-bubble">
+                    <div class="message-header">
+                        <span class="message-author">Bạn</span>
+                        <span class="message-time">10:00</span>
+                    </div>
+                    <div class="reply-preview">
+                        <div class="reply-author">Thach</div>
+                        <div class="reply-content">Xin chào! Hệ thống chat đã được cải tiến 🎉</div>
+                    </div>
+                    <div class="message-content">Tuyệt vời! UI trông rất đẹp và hiện đại!</div>
+                    <div class="message-actions">
+                        <button class="message-action-btn">
+                            <span>👍</span> Thích
+                        </button>
+                        <button class="message-action-btn">
+                            <i class="fas fa-reply"></i> Trả lời
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tin nhắn của mình -->
+            <div class="message-item own">
+                <div class="message-avatar">M</div>
+                <div class="message-bubble">
+                    <div class="message-header">
+                        <span class="message-author">Mình</span>
+                        <span class="message-time">10:01</span>
+                    </div>
+                    <div class="message-content">Cảm ơn! Bây giờ hover vào tin nhắn sẽ thấy nút Thích và Trả lời 👍</div>
+                    <div class="message-actions">
+                        <button class="message-action-btn">
+                            <span>👍</span> Thích
+                        </button>
+                        <button class="message-action-btn">
+                            <i class="fas fa-reply"></i> Trả lời
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center;">
+            <button class="btn" onclick="location.href='community.php'">🚀 Vào Chat Thực Tế</button>
+            <button class="btn success" onclick="demo()">🎯 Demo Hover</button>
+        </div>
+    </div>
+    
+    <script>
+        function demo() {
+            alert('🎯 Hướng dẫn:\n\n1. Di chuột vào bất kỳ tin nhắn nào\n2. Sẽ thấy nút "Thích" và "Trả lời" hiện lên\n3. Tin nhắn sẽ có hiệu ứng hover mượt mà\n4. Reply có thiết kế mới với icon và màu sắc đẹp\n\n✅ Giống như Messenger!');
+        }
+        
+        // Add some interactivity
+        document.querySelectorAll('.message-action-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const action = this.textContent.trim();
+                alert(`✅ Đã click: ${action}!\n\nTrong chat thực tế sẽ có đầy đủ chức năng!`);
+            });
+        });
+    </script>
+</body>
+</html> 

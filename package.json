@@ -1,0 +1,25 @@
+{
+  "name": "k91-web-app",
+  "version": "1.0.0",
+  "description": "Ứng dụng web K91 với tích hợp AI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node process-manager.js",
+    "dev": "node start-all-servers.js",
+    "start-main": "node server.js",
+    "start-face-ai": "cd face_AI/server && node server.js",
+    "start-chatbot": "cd my_chatbot_project/chatbot_backend && python app.py",
+    "install-all": "npm install && cd face_AI/server && npm install && cd ../../my_chatbot_project/chatbot_backend && pip install -r requirements.txt",
+    "production": "NODE_ENV=production node process-manager.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "dotenv": "^16.0.3"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "keywords": ["web", "ai", "face-detection", "chatbot"],
+  "author": "K91 Team"
+}

@@ -1,0 +1,184 @@
+ 
+        /* CSS Variables cho newsletter section */
+        .templatemo-newsletter-section {
+          --white-color: #ffffff;
+          --primary-color: #81B29A;
+          --custom-btn-bg-color: #F2CC8F;
+          --custom-btn-bg-hover-color: #E07A5F;
+          --dark-color: #000000;
+          --p-color: #717275;
+          --border-radius-large: 100px;
+          --border-radius-medium: 20px;
+          --p-font-size: 18px;
+          --font-weight-medium: 500;
+          margin-top: 5rem;
+        }
+        
+        /* Newsletter section styles */
+        .templatemo-newsletter-section .section-bg-image {
+          background-image: url('../images/bg-img-05.jpg');
+          background-repeat: no-repeat;
+          background-size: cover;
+          background-position: center;
+          position: relative;
+          margin-bottom: -70px;
+          min-height: 700px;
+          padding: 8rem 0;
+        }
+        
+        /* SVG positioning cho newsletter section */
+        .templatemo-newsletter-section .section-bg-image svg {
+          position: absolute;
+          right: 0;
+          left: 0;
+          width: 100%;
+          height: auto;
+          z-index: 1;
+        }
+        
+        .templatemo-newsletter-section .section-bg-image > svg:first-child {
+          top: 0;
+        }
+        
+        .templatemo-newsletter-section .section-bg-image .container + svg {
+          transform: rotate(180deg);
+          top: auto;
+          bottom: -1px;
+        }
+        
+        /* Khung trắng mờ cho newsletter */
+        .templatemo-newsletter-section .section-bg-image-block {
+          backdrop-filter: blur(5px) saturate(180%);
+          -webkit-backdrop-filter: blur(5px) saturate(180%);
+          background-color: rgba(255, 255, 255, 0.85);
+          border-radius: var(--border-radius-medium);
+          border: 1px solid rgba(209, 213, 219, 0.3);
+          padding: 50px;
+          position: relative;
+          z-index: 3;
+          box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Style cho form newsletter */
+        .templatemo-newsletter-section .section-bg-image-block .input-group {
+          background-color: var(--white-color);
+          border-radius: var(--border-radius-large);
+          padding: 10px 15px;
+        }
+        
+        .templatemo-newsletter-section .section-bg-image-block .input-group-text {
+          background-color: transparent;
+          border: 0;
+        }
+        
+        .templatemo-newsletter-section .section-bg-image-block input[type="tel"] {
+          border: 0;
+          box-shadow: none;
+          margin-bottom: 0;
+          padding-left: 0;
+        }
+        
+        .templatemo-newsletter-section .section-bg-image-block button[type="submit"] {
+          background-color: var(--primary-color);
+          border: 0;
+          border-radius: var(--border-radius-large) !important;
+          color: var(--white-color);
+          max-width: 150px;
+        }
+        
+        .templatemo-newsletter-section .custom-form .form-control {
+          border-radius: var(--border-radius-large);
+          border-width: 2px;
+          box-shadow: none;
+          color: var(--p-color);
+          margin-bottom: 20px;
+          padding: 10px;
+          padding-left: 20px;
+          outline: none;
+        }
+        
+        .templatemo-newsletter-section .custom-form .form-control:focus,
+        .templatemo-newsletter-section .custom-form .form-control:hover {
+          border-color: var(--dark-color);
+        }
+        
+        .templatemo-newsletter-section .custom-form button[type="submit"] {
+          background: var(--custom-btn-bg-color);
+          border: none;
+          border-radius: var(--border-radius-large);
+          color: var(--white-color);
+          font-size: var(--p-font-size);
+          font-weight: var(--font-weight-medium);
+          transition: all 0.3s;
+          margin-bottom: 0;
+          padding-left: 10px;
+        }
+        
+        .templatemo-newsletter-section .custom-form button[type="submit"]:hover,
+        .templatemo-newsletter-section .custom-form button[type="submit"]:focus {
+          background: var(--custom-btn-bg-hover-color);
+          border-color: transparent;
+        }
+        
+        /* Typography cho newsletter - trong khung trắng mờ */
+        .templatemo-newsletter-section .section-bg-image-block h2 {
+          color: var(--dark-color);
+          font-weight: var(--font-weight-medium);
+          letter-spacing: -1px;
+        }
+        
+        .templatemo-newsletter-section .section-bg-image-block p {
+          color: var(--p-color);
+          font-size: var(--p-font-size);
+        }
+        
+        /* Container styling cho newsletter */
+        .templatemo-newsletter-section .container {
+          position: relative;
+          z-index: 2;
+          padding-top: 5rem;
+          padding-bottom: 5rem;
+        }
+        
+        /* Responsive cho newsletter */
+        @media screen and (max-width: 991px) {
+          .templatemo-newsletter-section {
+            margin-top: 4rem;
+          }
+          
+          .templatemo-newsletter-section .section-bg-image {
+            margin-bottom: 0;
+            min-height: 600px;
+            padding: 6rem 0;
+          }
+          
+          .templatemo-newsletter-section .section-bg-image-block {
+            padding: 30px;
+          }
+          
+          .templatemo-newsletter-section .container {
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+          }
+        }
+        
+        @media screen and (max-width: 480px) {
+          .templatemo-newsletter-section {
+            margin-top: 3rem;
+          }
+          
+          .templatemo-newsletter-section .section-bg-image {
+            min-height: 500px;
+            padding: 5rem 0;
+          }
+          
+          .templatemo-newsletter-section .section-bg-image-block {
+            padding: 20px;
+          }
+          
+          .templatemo-newsletter-section .container {
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+          }
+        }
+       

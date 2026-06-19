@@ -1,0 +1,214 @@
+/* 
+CSS riêng cho Banner Section từ template 402
+Chỉ áp dụng cho phần có class banner-402-wrapper
+*/
+
+/* Import fonts cần thiết cho Banner Section - Giống hệt 402 */
+@import url('https://fonts.googleapis.com/css?family=Rajdhani:300,400,500,600,700');
+@import url('https://fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i');
+
+.banner-402-wrapper {
+  font-family: 'Poppins', sans-serif !important;
+  color: #666666 !important;
+  font-size: 14px !important;
+  line-height: 1.80857 !important;
+  font-weight: normal !important;
+}
+
+.banner-402-wrapper * {
+  box-sizing: border-box !important;
+}
+
+/* Banner Main Container - Cân đối trong hero section */
+.banner-402-wrapper .banner-main {
+  position: relative !important;
+  min-height: auto !important;
+  padding: 3rem 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Banner không sử dụng background image - text cân đối trong hero section */
+
+/* Text Background Container - Cân đối trong hero section */
+.banner-402-wrapper .text-bg {
+  position: relative !important;
+  text-align: center !important;
+  padding: 2rem 0 !important;
+  width: 100% !important;
+}
+
+/* Main Heading trong Banner - Cân đối trong hero section */
+.banner-402-wrapper .banner-main .text-bg h1 {
+  font-size: 90px !important;
+  line-height: 108px !important;
+  text-transform: uppercase !important;
+  color: #0adef8 !important;
+  font-weight: 700 !important;
+  padding-bottom: 1rem !important;
+  padding-top: 0 !important;
+  margin: 0 0 1rem 0 !important;
+  font-family: 'Poppins', sans-serif !important;
+  letter-spacing: 0 !important;
+  position: relative !important;
+}
+
+/* Đảm bảo "Wellnet Cares" không bị xuống hàng riêng */
+.banner-402-wrapper .banner-main .text-bg h1 strong {
+  white-space: nowrap !important;
+  display: inline !important;
+}
+
+/* White text color - Copy chính xác từ 402 */
+.banner-402-wrapper .white {
+  color: #fff !important;
+}
+
+.banner-402-wrapper .banner-main .text-bg h1 strong.white,
+.banner-402-wrapper .banner-main .text-bg h1 .white {
+  color: #fff !important;
+  font-weight: 900 !important;
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* Main Button - Cân đối trong hero section */
+.banner-402-wrapper .banner-main .text-bg .button_section .main_bt {
+  background: #ee580f !important;
+  color: #fff !important;
+  padding: 15px 60px 15px 60px !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  border: solid #ee580f 2px !important;
+  border-radius: 30px !important;
+  margin: 2rem 0 1rem 0 !important;
+  text-transform: uppercase !important;
+  font-family: 'Poppins', sans-serif !important;
+  transition: all 0.3s ease-in-out !important;
+  text-decoration: none !important;
+  display: inline-block !important;
+}
+
+.banner-402-wrapper .banner-main .text-bg .button_section .main_bt:hover,
+.banner-402-wrapper .banner-main .text-bg .button_section .main_bt:focus {
+  background: #000 !important;
+  border: solid #000 2px !important;
+  color: #fff !important;
+  text-decoration: none !important;
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* Button Section Container */
+.banner-402-wrapper .banner-main .text-bg .button_section {
+  text-align: center !important;
+  margin-top: 20px !important;
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* Override float cho button để center trong container */
+.banner-402-wrapper .banner-main .text-bg .button_section .main_bt {
+  float: none !important;
+  display: inline-block !important;
+}
+
+/* Container Bootstrap Override cho phần này - Specificity cao */
+.banner-402-wrapper .banner-main .container {
+  width: 100% !important;
+  padding-right: 15px !important;
+  padding-left: 15px !important;
+  margin-right: auto !important;
+  margin-left: auto !important;
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+@media (min-width: 576px) {
+  .banner-402-wrapper .banner-main .container {
+    max-width: 540px !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .banner-402-wrapper .banner-main .container {
+    max-width: 720px !important;
+  }
+}
+
+@media (min-width: 992px) {
+  .banner-402-wrapper .banner-main .container {
+    max-width: 960px !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  .banner-402-wrapper .banner-main .container {
+    max-width: 1140px !important;
+  }
+}
+
+/* Responsive cho mobile */
+@media (max-width: 768px) {
+  .banner-402-wrapper .banner-main .text-bg h1 {
+    font-size: 45px !important;
+    line-height: 55px !important;
+    padding-bottom: 20px !important;
+    padding-top: 15px !important;
+    font-family: 'Poppins', sans-serif !important;
+  }
+  
+  /* Đảm bảo Wellnet Cares vẫn cùng hàng trên mobile */
+  .banner-402-wrapper .banner-main .text-bg h1 strong {
+    white-space: nowrap !important;
+    display: inline !important;
+  }
+  
+  .banner-402-wrapper .banner-main .text-bg .button_section .main_bt {
+    padding: 12px 40px !important;
+    font-size: 14px !important;
+    font-family: 'Poppins', sans-serif !important;
+  }
+  
+  .banner-402-wrapper .banner-main {
+    padding: 2rem 0 !important;
+  }
+  
+  .banner-402-wrapper .text-bg {
+    padding: 1rem 0 !important;
+  }
+  
+  .banner-402-wrapper .banner-main .text-bg .button_section .main_bt {
+    margin: 1.5rem 0 0.5rem 0 !important;
+  }
+}
+
+/* Responsive cho tablet */
+@media (max-width: 1024px) {
+  .banner-402-wrapper .banner-main .text-bg h1 {
+    font-size: 70px !important;
+    line-height: 85px !important;
+    padding-bottom: 25px !important;
+    padding-top: 20px !important;
+    font-family: 'Poppins', sans-serif !important;
+  }
+  
+  /* Đảm bảo Wellnet Cares vẫn cùng hàng trên tablet */
+  .banner-402-wrapper .banner-main .text-bg h1 strong {
+    white-space: nowrap !important;
+    display: inline !important;
+  }
+  
+  .banner-402-wrapper .banner-main {
+    padding: 2.5rem 0 !important;
+  }
+  
+  .banner-402-wrapper .text-bg {
+    padding: 1.5rem 0 !important;
+  }
+  
+  .banner-402-wrapper .banner-main .text-bg .button_section .main_bt {
+    margin: 1.5rem 0 1rem 0 !important;
+  }
+}

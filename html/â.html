@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Game: Bảo Vệ Cộng Đồng — Phòng chống tệ nạn xã hội</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--success:#10b981}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#071031 0%, #0b1220 100%);color:#e6eef6;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+    .wrap{width:100%;max-width:1100px}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:700}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:4px 0 0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1fr 380px;gap:18px}
+    .card{background:rgba(255,255,255,0.03);padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.7)}
+
+    /* canvas area */
+    #game-area{position:relative;height:520px;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#05233a,#06202f);display:flex;align-items:flex-end;justify-content:center}
+    #sky{position:absolute;inset:0}
+    #ground{position:absolute;left:0;right:0;bottom:0;height:80px;background:linear-gradient(180deg,#09202a,#071722);display:flex;align-items:center;justify-content:center}
+    #player{width:86px;height:86px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;color:#06202f;font-weight:700;transform:translateY(0);}
+
+    .hud{position:absolute;top:12px;left:12px;display:flex;gap:10px}
+    .badge{background:rgba(255,255,255,0.04);padding:8px 10px;border-radius:10px;font-weight:600}
+
+    /* falling items */
+    .item{position:absolute;user-select:none;cursor:pointer;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.06);backdrop-filter:blur(2px);display:flex;align-items:center;gap:8px}
+    .item .emoji{font-size:20px}
+    .item .label{font-size:13px;color:var(--muted)}
+
+    /* right column */
+    .right .section{margin-bottom:12px}
+    button, .btn{background:linear-gradient(90deg,var(--accent),#8b5cf6);border:none;color:#042233;padding:10px 12px;border-radius:10px;font-weight:700;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);font-weight:600}
+
+    /* quiz */
+    .quiz q-title{font-weight:700}
+    .options{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    .opt{background:rgba(255,255,255,0.02);padding:10px;border-radius:8px;cursor:pointer}
+    .opt.correct{outline:2px solid var(--success)}
+    .opt.wrong{outline:2px solid #ef4444}
+
+    footer{margin-top:12px;color:var(--muted);font-size:13px}
+
+    /* responsive */
+    @media (max-width:980px){.grid{grid-template-columns:1fr;}.right{order:2}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">BV</div>
+      <div>
+        <h1>Game: Bảo Vệ Cộng Đồng</h1>
+        <p class="lead">Một trò chơi web nhỏ để giáo dục và nâng cao nhận thức về phòng chống tệ nạn xã hội.</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="hud">
+          <div class="badge" id="score">Điểm: 0</div>
+          <div class="badge" id="saved">Đã cứu: 0</div>
+        </div>
+
+        <div id="game-area" aria-label="Khu chơi" tabindex="0">
+          <canvas id="sky" width="800" height="520"></canvas>
+          <div id="ground">
+            <div id="player" aria-hidden="true">Bạn</div>
+          </div>
+        </div>
+
+        <section style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button id="start">Bắt đầu</button>
+          <button class="btn ghost" id="pause">Tạm dừng</button>
+          <button class="btn ghost" id="reset">Đặt lại</button>
+          <div style="margin-left:auto;color:var(--muted);font-size:13px">Mẹo: click vào vật rơi để cứu họ và hiện thông tin.</div>
+        </section>
+
+        <div id="tip" style="margin-top:12px;display:none" class="card">
+          <strong id="tip-title"></strong>
+          <p id="tip-body" style="color:var(--muted);margin:8px 0 0"></p>
+        </div>
+
+        <footer>Trò chơi mô phỏng: chặn/săn tin xấu, cung cấp thông tin, và trả lời tình huống.</footer>
+      </div>
+
+      <aside class="right">
+        <div class="card section">
+          <h3 style="margin:0 0 8px">Tình huống & Quiz</h3>
+          <div id="quiz-area">
+            <div id="q-number">Câu 1 / 5</div>
+            <div style="margin-top:8px;font-weight:700" id="q-text">—</div>
+            <div class="options" id="options"></div>
+            <div style="margin-top:8px;display:flex;gap:8px"><button id="next-quiz">Tiếp</button><button class="btn ghost" id="show-explain">Giải thích</button></div>
+            <div id="quiz-result" style="margin-top:8px;color:var(--muted)"></div>
+          </div>
+        </div>
+
+        <div class="card section">
+          <h3 style="margin:0 0 8px">Thống kê & Tài nguyên</h3>
+          <ul style="margin:0;padding-left:18px;color:var(--muted)">
+            <li>Chọn hành động đúng để bảo vệ bạn và cộng đồng</li>
+            <li>Gặp đường dây nóng? Liên hệ cơ quan chức năng địa phương</li>
+          </ul>
+        </div>
+
+        <div class="card section">
+          <h3 style="margin:0 0 8px">Lưu & Chia sẻ</h3>
+          <p style="color:var(--muted);margin:0 0 8px">Lưu điểm vào bộ nhớ trình duyệt.</p>
+          <div style="display:flex;gap:8px"><button id="save-score">Lưu điểm</button><button class="btn ghost" id="clear-storage">Xóa lưu</button></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // --- Game data ---
+    const ITEMS = [
+      {emoji:'💊', label:'Ma túy', tip:'Nếu bạn phát hiện người sử dụng ma túy, tránh đối đầu một mình. Báo cơ quan chức năng hoặc gọi đường dây nóng hỗ trợ.'},
+      {emoji:'🎰', label:'Cờ bạc', tip:'Cờ bạc gây mất tài chính. Hãy khuyên người thân tìm hỗ trợ tâm lý, và tránh cho mượn tiền dễ dẫn tới nợ nần.'},
+      {emoji:'🧾', label:'Lừa đảo', tip:'Không cung cấp thông tin cá nhân/tns mật cho người lạ. Xác minh trước khi chuyển tiền.'},
+      {emoji:'🚫', label:'Mại dâm', tip:'Nếu phát hiện đường dây mại dâm, báo công an. Đồng thời hỗ trợ nạn nhân tìm các trung tâm bảo trợ xã hội.'},
+      {emoji:'🍺', label:'Lạm dụng rượu', tip:'Lạm dụng rượu gây nguy hiểm. Khuyến khích can thiệp y tế và tư vấn.'}
+    ];
+
+    // --- Canvas setup ---
+    const canvas = document.getElementById('sky');
+    const ctx = canvas.getContext('2d');
+    const scoreEl = document.getElementById('score');
+    const savedEl = document.getElementById('saved');
+    const tipCard = document.getElementById('tip');
+    const tipTitle = document.getElementById('tip-title');
+    const tipBody  = document.getElementById('tip-body');
+
+    let width = canvas.width = canvas.clientWidth;
+    let height = canvas.height = canvas.clientHeight;
+
+    window.addEventListener('resize', ()=>{width = canvas.width = canvas.clientWidth; height = canvas.height = canvas.clientHeight});
+
+    let items = []; // active falling items
+    let lastSpawn = 0; let spawnInterval = 1200; // ms
+    let score = 0, saved = 0; let running = false;
+
+    function rand(min,max){return Math.random()*(max-min)+min}
+
+    function spawnItem(){
+      const choose = ITEMS[Math.floor(Math.random()*ITEMS.length)];
+      const obj = {
+        x: rand(20,width-60), y:-40, vx:0, vy:rand(0.35,1.2), w:110, h:40,
+        emoji:choose.emoji, label:choose.label, tip:choose.tip, id:Math.random().toString(36).slice(2)
+      };
+      items.push(obj);
+    }
+
+    function draw(){
+      ctx.clearRect(0,0,width,height);
+      // sky subtle stars
+      for(let i=0;i<40;i++){ctx.fillStyle='rgba(255,255,255,0.02)';ctx.fillRect((i*23)%width,(i*11)%height,1,1)}
+
+      // items
+      items.forEach(it=>{
+        ctx.fillStyle='rgba(255,255,255,0.06)';
+        roundRect(ctx,it.x,it.y,it.w,it.h,8);
+        ctx.fillStyle='#fff';
+        ctx.font='22px system-ui';
+        ctx.fillText(it.emoji,it.x+10,it.y+26);
+        ctx.font='14px system-ui';
+        ctx.fillStyle='rgba(230,238,246,0.9)';
+        ctx.fillText(it.label,it.x+42,it.y+26);
+      });
+
+      // ground line
+      ctx.fillStyle='rgba(255,255,255,0.02)';
+      ctx.fillRect(0,height-80,width,2);
+    }
+
+    function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.fill()}
+
+    function update(dt){
+      const now = Date.now();
+      if(now-lastSpawn>spawnInterval){spawnItem(); lastSpawn=now; if(spawnInterval>600) spawnInterval*=0.995}
+      // update items
+      for(let i=items.length-1;i>=0;i--){
+        const it = items[i];
+        it.y += it.vy * dt * 0.08; // tuned
+        it.x += it.vx * dt * 0.02;
+        if(it.y>height-80){ // reached ground -> penalty
+          items.splice(i,1);
+          score = Math.max(0,score-2);
+          updateHUD();
+          showTip('Cảnh báo','Bạn đã để một rủi ro tiếp cận cộng đồng. Can thiệp sớm sẽ tốt hơn.');
+        }
+      }
+    }
+
+    function gameLoop(t){
+      if(!running) return;
+      const now = Date.now();
+      const dt = Math.min(40, (now - (gameLoop._last||now)));
+      update(dt);
+      draw();
+      gameLoop._last = now;
+      requestAnimationFrame(gameLoop);
+    }
+
+    // click handling
+    canvas.addEventListener('click', (e)=>{
+      if(!running) return;
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left; const my = e.clientY - rect.top;
+      for(let i=items.length-1;i>=0;i--){
+        const it = items[i];
+        if(mx>it.x && mx<it.x+it.w && my>it.y && my<it.y+it.h){
+          // rescued
+          items.splice(i,1);
+          score += 5; saved += 1;
+          updateHUD();
+          showTip(it.label, it.tip);
+          break;
+        }
+      }
+    });
+
+    function updateHUD(){scoreEl.textContent = 'Điểm: '+score; savedEl.textContent = 'Đã cứu: '+saved}
+
+    function showTip(title, body){tipCard.style.display='block'; tipTitle.textContent=title; tipBody.textContent=body}
+
+    // controls
+    document.getElementById('start').addEventListener('click', ()=>{if(!running){running=true; gameLoop(); document.getElementById('start').textContent='Đang chơi'}});
+    document.getElementById('pause').addEventListener('click', ()=>{running=false; document.getElementById('start').textContent='Tiếp tục'});
+    document.getElementById('reset').addEventListener('click', ()=>{running=false; items=[]; score=0; saved=0; updateHUD(); tipCard.style.display='none'; document.getElementById('start').textContent='Bắt đầu'; draw()});
+
+    // --- Quiz ---
+    const QUIZ = [
+      {q:'Bạn phát hiện người thân có dấu hiệu nghiện ma túy. Bạn sẽ làm gì trước tiên?', opts:['Đe dọa để họ dừng','Lặng lẽ quan sát và khuyên họ tìm giúp đỡ chuyên môn','Bắt họ đi nơi khác ngay lập tức','Đăng ảnh lên mạng xã hội để cảnh báo mọi người'], a:1, explain:'Hỗ trợ bằng cách khuyên tìm chuyên gia/tư vấn là hành động phù hợp, tránh dùng bạo lực hay phơi bày.'},
+      {q:'Bạn nhận cuộc gọi lạ yêu cầu chuyển tiền gấp. Bạn nên?', opts:['Chuyển tiền ngay','Hỏi thêm thông tin và kiểm tra nguồn','Tin ngay vì họ nói chuyện chân thành','Cho mượn tiền người lạ khác'], a:1, explain:'Luôn kiểm tra, không chuyển tiền ngay. Xác minh danh tính/văn bản trước.'},
+      {q:'Bạn thấy 1 quảng cáo tuyển dụng với mức lương cao bất thường. Bạn làm gì?', opts:['Nộp hồ sơ ngay','Tìm hiểu kỹ, liên hệ xác minh công ty','Chia sẻ cho nhóm bạn','Trả tiền để được ứng tuyển nhanh hơn'], a:1, explain:'Lừa đảo tuyển dụng phổ biến; cần kiểm tra thông tin công ty và không thanh toán trước.'},
+      {q:'Bạn nghe phong thanh về một điểm mại dâm gần khu bạn sống, bạn nên?', opts:['Bỏ qua','Báo cho cơ quan chức năng/đường dây nóng','Tự điều tra và vào trong','Đăng bài chỉ trích trên mạng xã hội mà không báo cảnh sát'], a:1, explain:'Báo cho cơ quan chức năng để xử lý đúng pháp luật và hỗ trợ nạn nhân.'},
+      {q:'Ai là người bạn có thể tìm hỗ trợ khi gặp rủi ro tệ nạn xã hội?', opts:['Bạn bè, gia đình và cơ quan chức năng','Chỉ bạn bè','Chỉ người lạ trên mạng','Không ai cả'], a:0, explain:'Cần kết hợp: gia đình, bạn bè tin cậy, tổ chức xã hội và cơ quan chức năng.'}
+    ];
+
+    let qIdx = 0; let quizScore = 0;
+    const qNumber = document.getElementById('q-number');
+    const qText = document.getElementById('q-text');
+    const optionsEl = document.getElementById('options');
+    const nextBtn = document.getElementById('next-quiz');
+    const explainBtn = document.getElementById('show-explain');
+    const quizResult = document.getElementById('quiz-result');
+
+    function loadQuestion(){
+      const Q = QUIZ[qIdx];
+      qNumber.textContent = `Câu ${qIdx+1} / ${QUIZ.length}`;
+      qText.textContent = Q.q;
+      optionsEl.innerHTML=''; quizResult.textContent='';
+      Q.opts.forEach((o,i)=>{
+        const d = document.createElement('div'); d.className='opt'; d.textContent = o; d.tabIndex=0;
+        d.addEventListener('click', ()=>{selectOption(i)});
+        d.addEventListener('keypress', (e)=>{if(e.key==='Enter') selectOption(i)});
+        optionsEl.appendChild(d);
+      });
+    }
+
+    function selectOption(i){
+      const Q = QUIZ[qIdx];
+      const children = optionsEl.children;
+      for(let j=0;j<children.length;j++) children[j].classList.remove('correct','wrong');
+      if(i===Q.a){children[i].classList.add('correct'); quizScore+=1; quizResult.textContent='Chính xác!';}
+      else {children[i].classList.add('wrong'); children[Q.a].classList.add('correct'); quizResult.textContent='Sai — xem giải thích để biết thêm.'}
+    }
+
+    nextBtn.addEventListener('click', ()=>{
+      qIdx = (qIdx+1) % QUIZ.length; loadQuestion();
+    });
+    explainBtn.addEventListener('click', ()=>{alert(QUIZ[qIdx].explain)});
+    loadQuestion();
+
+    // --- Save score to localStorage ---
+    document.getElementById('save-score').addEventListener('click', ()=>{
+      const data = {score, saved, quizScore, date: new Date().toISOString()};
+      const history = JSON.parse(localStorage.getItem('bv_history')||'[]'); history.push(data); localStorage.setItem('bv_history', JSON.stringify(history));
+      alert('Điểm đã được lưu!');
+    });
+    document.getElementById('clear-storage').addEventListener('click', ()=>{localStorage.removeItem('bv_history'); alert('Đã xóa lưu.');});
+
+    // initial draw
+    draw();
+
+    // Accessibility: keyboard to save tip hide
+    document.addEventListener('keydown', (e)=>{if(e.key==='Escape'){tipCard.style.display='none'}})
+
+    // Ensure canvas is focusable for keyboard support
+    document.getElementById('game-area').addEventListener('keydown',(e)=>{
+      if(e.key===' '){ if(!running){running=true; gameLoop(); document.getElementById('start').textContent='Đang chơi'} else {running=false; document.getElementById('start').textContent='Tiếp tục'}}
+    });
+
+  </script>
+</body>
+</html>

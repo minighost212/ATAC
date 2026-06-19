@@ -1,0 +1,238 @@
+/* 
+CSS riêng cho section Portfolio 
+Chỉ áp dụng cho phần có class portfolio-section-wrapper
+*/
+
+.portfolio-section-wrapper {
+  font-family: 'Poppins', sans-serif;
+}
+
+.portfolio-section-wrapper * {
+  box-sizing: border-box;
+}
+
+.portfolio-section-wrapper h1, 
+.portfolio-section-wrapper h2, 
+.portfolio-section-wrapper h3, 
+.portfolio-section-wrapper h4, 
+.portfolio-section-wrapper h5, 
+.portfolio-section-wrapper h6 {
+  margin-top: 0px;
+  margin-bottom: 0px;
+}
+
+.portfolio-section-wrapper p {
+  font-size: 15px;
+  line-height: 30px;
+  font-weight: 300;
+  color: #afafaf;
+}
+
+.portfolio-section-wrapper img {
+  width: 100%;
+  overflow: hidden;
+}
+
+.portfolio-section-wrapper a {
+  text-decoration: none !important;
+}
+
+/* Section Heading Styles */
+.portfolio-section-wrapper .section-heading {
+  position: relative;
+  z-index: 2;
+}
+
+.portfolio-section-wrapper .section-heading h6 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #4da6e7;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.portfolio-section-wrapper .section-heading h4 {
+  color: #2a2a2a;
+  font-size: 35px;
+  font-weight: 700;
+  text-transform: capitalize;
+  margin-bottom: 25px;
+}
+
+.portfolio-section-wrapper .section-heading h4 em {
+  font-style: normal;
+  color: #4da6e7;
+}
+
+.portfolio-section-wrapper .section-heading .line-dec {
+  width: 50px;
+  height: 2px;
+  background-color: #4da6e7;
+}
+
+/* Portfolio Main Styles */
+.portfolio-section-wrapper .our-portfolio {
+  padding-top: 130px;
+  overflow: hidden;
+  position: relative;
+}
+
+.portfolio-section-wrapper .our-portfolio:before {
+  content: '';
+  background-image: url(../568/assets/images/portfolio-right-dec.jpg);
+  background-repeat: no-repeat;
+  position: absolute;
+  right: 0;
+  top: 0px;
+  width: 414px;
+  height: 861px;
+  z-index: 1;
+}
+
+.portfolio-section-wrapper .our-portfolio:after {
+  content: '';
+  background-image: url(../568/assets/images/portfolio-left-dec.jpg);
+  background-repeat: no-repeat;
+  position: absolute;
+  left: 0;
+  top: 0px;
+  width: 677px;
+  height: 759px;
+  z-index: 1;
+}
+
+.portfolio-section-wrapper .our-portfolio .section-heading {
+  margin-bottom: 80px;
+}
+
+.portfolio-section-wrapper .our-portfolio .container-fluid {
+  padding-right: 15px;
+  padding-left: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+.portfolio-section-wrapper .our-portfolio .item {
+  position: relative;
+  z-index: 222;
+}
+
+/* Portfolio Item Styles */
+.portfolio-section-wrapper .portfolio-item {
+  border-radius: 25px;
+  box-shadow: 0px 0px 15px rgba(0,0,0,0.1);
+  margin: 15px;
+}
+
+.portfolio-section-wrapper .portfolio-item .thumb {
+  position: relative;
+  border-radius: 50px;
+}
+
+.portfolio-section-wrapper .portfolio-item:hover .down-content h4,
+.portfolio-section-wrapper .portfolio-item:hover .down-content span {
+  color: #4da6e7;
+}
+
+.portfolio-section-wrapper .portfolio-item .thumb img {
+  border-top-right-radius: 23px;
+  border-top-left-radius: 23px;
+  overflow: hidden;
+}
+
+.portfolio-section-wrapper .portfolio-item .down-content {
+  background-color: #fff;
+  text-align: center;
+  padding: 18px 0px;
+  border-bottom-right-radius: 23px;
+  border-bottom-left-radius: 23px;
+}
+
+.portfolio-section-wrapper .portfolio-item .down-content h4 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2a2a2a;
+  margin-bottom: 8px;
+  transition: all .3s;
+}
+
+.portfolio-section-wrapper .portfolio-item .down-content span {
+  font-size: 15px;
+  color: #afafaf;
+  transition: all .3s;
+}
+
+/* Owl Carousel Navigation */
+.portfolio-section-wrapper .our-portfolio .owl-nav {
+  display: inline-block!important;
+  position: absolute;
+  top: -125px;
+  right: 15%;
+  max-width: 1320px;
+}
+
+.portfolio-section-wrapper .our-portfolio .owl-nav .owl-next {
+  margin-left: 10px;
+}
+
+.portfolio-section-wrapper .our-portfolio .owl-nav span {
+  width: 46px;
+  height: 46px;
+  display: inline-block;
+  text-align: center;
+  line-height: 46px;
+  font-size: 30px;
+  background-color: #eee;
+  border-radius: 50%;
+  color: #fff;
+  transition: all 0.5s;
+}
+
+.portfolio-section-wrapper .our-portfolio .owl-nav span:hover {
+  color: #fff;
+  background-color: #4da6e7;
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+  .portfolio-section-wrapper .our-portfolio .owl-nav {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .portfolio-section-wrapper .our-portfolio .section-heading {
+    text-align: center;
+  }
+  
+  .portfolio-section-wrapper .our-portfolio .section-heading .line-dec {
+    margin: 0 auto;
+  }
+
+  .portfolio-section-wrapper .our-portfolio {
+    padding-top: 80px;
+  }
+
+  .portfolio-section-wrapper .section-heading h4 {
+    font-size: 24px;
+  }
+
+  .portfolio-section-wrapper .section-heading h6 {
+    font-size: 14px;
+  }
+
+  .portfolio-section-wrapper .our-portfolio:before,
+  .portfolio-section-wrapper .our-portfolio:after {
+    display: none;
+  }
+}
+
+/* Animation Enhancement */
+.portfolio-section-wrapper .portfolio-item {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portfolio-section-wrapper .portfolio-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 10px 30px rgba(0,0,0,0.15);
+}

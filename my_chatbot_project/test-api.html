@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Chatbot API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .test-section {
+            background: #f5f5f5;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .result {
+            background: #e8f4f8;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Test Chatbot API</h1>
+
+    <div class="test-section">
+        <h2>1. Test API Status</h2>
+        <button onclick="testApiStatus()">Kiểm tra trạng thái API</button>
+        <div id="statusResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>2. Test Chat Simple</h2>
+        <input type="text" id="testMessage" placeholder="Nhập tin nhắn test..." value="Xin chào!">
+        <button onclick="testSimpleChat()">Gửi tin nhắn</button>
+        <div id="chatResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>3. Test Chat với History</h2>
+        <button onclick="testChatWithHistory()">Test với lịch sử trò chuyện</button>
+        <div id="historyResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>4. Log</h2>
+        <div id="logOutput" class="result"></div>
+        <button onclick="clearLog()">Xóa log</button>
+    </div>
+
+    <script>
+        function log(message, type = 'info') {
+            const logOutput = document.getElementById('logOutput');
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type === 'error' ? 'error' : (type === 'success' ? 'success' : '');
+            logOutput.innerHTML += `<div class="${className}">[${timestamp}] ${message}</div>`;
+            console.log(message);
+        }
+
+        function clearLog() {
+            document.getElementById('logOutput').innerHTML = '';
+        }
+
+        async function testApiStatus() {
+            const resultDiv = document.getElementById('statusResult');
+            log('Testing API status...');
+            
+            try {
+                const response = await fetch('../html/api-proxy.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        service: 'status'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultDiv.innerHTML = `<div class="success">✅ API hoạt động tốt</div>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>`;
+                    log('API status test: SUCCESS', 'success');
+                } else {
+                    resultDiv.innerHTML = `<div class="error">❌ API có vấn đề</div>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>`;
+                    log('API status test: ERROR - ' + data.error, 'error');
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Lỗi kết nối: ${error.message}</div>`;
+                log('API status test: CONNECTION ERROR - ' + error.message, 'error');
+            }
+        }
+
+        async function testSimpleChat() {
+            const resultDiv = document.getElementById('chatResult');
+            const message = document.getElementById('testMessage').value;
+            
+            if (!message.trim()) {
+                alert('Vui lòng nhập tin nhắn!');
+                return;
+            }
+            
+            log(`Testing simple chat with message: "${message}"`);
+            
+            try {
+                const response = await fetch('../html/api-proxy.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        service: 'chatbot',
+                        endpoint: 'chat',
+                        message: message
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultDiv.innerHTML = `<div class="success">✅ Chat thành công</div>
+                        <div><strong>Tin nhắn:</strong> ${message}</div>
+                        <div><strong>Phản hồi:</strong> ${data.reply}</div>`;
+                    log('Simple chat test: SUCCESS', 'success');
+                } else {
+                    resultDiv.innerHTML = `<div class="error">❌ Chat thất bại</div>
+                        <div><strong>Lỗi:</strong> ${data.error}</div>`;
+                    log('Simple chat test: ERROR - ' + data.error, 'error');
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Lỗi kết nối: ${error.message}</div>`;
+                log('Simple chat test: CONNECTION ERROR - ' + error.message, 'error');
+            }
+        }
+
+        async function testChatWithHistory() {
+            const resultDiv = document.getElementById('historyResult');
+            log('Testing chat with history...');
+            
+            const history = [
+                { role: "user", parts: [{ text: "Tôi cảm thấy buồn" }] },
+                { role: "model", parts: [{ text: "Tôi hiểu bạn đang trải qua cảm xúc khó khăn. Bạn có muốn chia sẻ thêm về điều gì đang khiến bạn buồn không?" }] }
+            ];
+            
+            try {
+                const response = await fetch('../html/api-proxy.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        service: 'chatbot',
+                        endpoint: 'chat',
+                        message: "Làm sao để tôi vui vẻ hơn?",
+                        history: history
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultDiv.innerHTML = `<div class="success">✅ Chat với lịch sử thành công</div>
+                        <div><strong>Lịch sử:</strong> ${history.length} tin nhắn</div>
+                        <div><strong>Tin nhắn mới:</strong> Làm sao để tôi vui vẻ hơn?</div>
+                        <div><strong>Phản hồi:</strong> ${data.reply}</div>`;
+                    log('Chat with history test: SUCCESS', 'success');
+                } else {
+                    resultDiv.innerHTML = `<div class="error">❌ Chat với lịch sử thất bại</div>
+                        <div><strong>Lỗi:</strong> ${data.error}</div>`;
+                    log('Chat with history test: ERROR - ' + data.error, 'error');
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Lỗi kết nối: ${error.message}</div>`;
+                log('Chat with history test: CONNECTION ERROR - ' + error.message, 'error');
+            }
+        }
+
+        // Auto-run status test khi load trang
+        window.addEventListener('load', function() {
+            log('Page loaded. Running initial tests...');
+            testApiStatus();
+        });
+    </script>
+</body>
+
+</html>

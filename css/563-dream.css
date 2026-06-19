@@ -1,0 +1,167 @@
+ 
+        /* SEO Dream Contact Section Scoped CSS */
+        .seo-dream-contact-section .contact-us {
+          margin-top: 90px;
+          padding: 120px 0px;
+          background-image: url(../563/assets/images/contact-bg.jpg);
+          background-repeat: no-repeat;
+          background-position: center center;
+          background-size: cover;
+        }
+        
+        .seo-dream-contact-section .section-heading {
+          margin-bottom: 60px;
+          text-align: center;
+          margin-left: 20px;
+          margin-right: 20px;
+        }
+        
+        .seo-dream-contact-section .section-heading h6 {
+          font-size: 15px;
+          font-weight: 700;
+          color: #33ccc5;
+          text-transform: uppercase;
+          margin-bottom: 15px;
+        }
+        
+        .seo-dream-contact-section .section-heading h2 {
+          font-size: 30px;
+          text-transform: capitalize;
+          color: #2a2a2a;
+          font-weight: 800;
+          position: relative;
+          z-index: 2;
+          line-height: 45px;
+        }
+        
+        .seo-dream-contact-section .section-heading h2 em {
+          font-style: normal;
+          color: #33ccc5;
+        }
+        
+        .seo-dream-contact-section .section-heading h2 span {
+          color: #088ec3;
+        }
+        
+        .seo-dream-contact-section .contact-info {
+          padding: 40px 30px;
+          border: 2px solid #eee;
+        }
+        
+        .seo-dream-contact-section .contact-info ul li {
+          text-align: center;
+          display: block;
+          margin-bottom: 30px;
+          list-style: none;
+        }
+        
+        .seo-dream-contact-section .contact-info ul li a {
+          font-size: 15px;
+          color: #afafaf;
+          transition: all .5s;
+          text-decoration: none;
+        }
+        
+        .seo-dream-contact-section .contact-info ul li:hover a {
+          color: #2a2a2a;
+        }
+        
+        .seo-dream-contact-section .contact-info ul li:last-child {
+          margin-bottom: 0px;
+        }
+        
+        .seo-dream-contact-section .contact-info ul li .icon {
+          margin-bottom: 10px;
+        }
+        
+        .seo-dream-contact-section .contact-info ul li .icon img {
+          max-width: 32px;
+        }
+        
+        .seo-dream-contact-section form#contact {
+          position: relative;
+          background-color: #fff;
+          padding: 60px 80px;
+          border-radius: 50px;
+          text-align: center;
+        }
+        
+        .seo-dream-contact-section form#contact input {
+          width: 100%;
+          height: 46px;
+          border-radius: 5px;
+          background-color: transparent;
+          border: 2px solid #efefef;
+          outline: none;
+          font-size: 15px;
+          font-weight: 300;
+          color: #2a2a2a;
+          padding: 0px 20px;
+          margin-bottom: 20px;
+        }
+        
+        .seo-dream-contact-section form#contact input::placeholder {
+          color: #aaa;
+        }
+        
+        .seo-dream-contact-section form#contact textarea {
+          width: 100%;
+          min-width: 100%;
+          max-width: 100%;
+          max-height: 180px;
+          min-height: 140px;
+          height: 140px;
+          border-radius: 5px;
+          background-color: transparent;
+          border: 2px solid #efefef;
+          outline: none;
+          font-size: 15px;
+          font-weight: 300;
+          color: #2a2a2a;
+          padding: 15px 20px;
+          margin-bottom: 20px;
+        }
+        
+        .seo-dream-contact-section form#contact textarea::placeholder {
+          color: #aaa;
+        }
+        
+        .seo-dream-contact-section form#contact button {
+          display: inline-block;
+          background-color: #33ccc5;
+          font-size: 15px;
+          font-weight: 400;
+          color: #fff;
+          margin-top: 20px;
+          text-transform: capitalize;
+          padding: 12px 25px;
+          border-radius: 23px;
+          letter-spacing: 0.25px;
+          border-bottom: 2px solid #4771cb !important;
+          transition: all .3s;
+          outline: none;
+          border: none;
+        }
+        
+        .seo-dream-contact-section form#contact button:hover {
+          background-color: #4771cb !important;
+          color: #fff !important;
+          border-bottom: 2px solid #33ccc5 !important;
+        }
+        
+        /* Responsive styles cho contact section */
+        @media (max-width: 992px) {
+          .seo-dream-contact-section .contact-info {
+            margin-top: 60px;
+          }
+          .seo-dream-contact-section form#contact {
+            padding: 45px;
+          }
+        }
+        
+        @media (max-width: 767px) {
+          .seo-dream-contact-section form#contact {
+            padding: 30px;
+          }
+        }
+    

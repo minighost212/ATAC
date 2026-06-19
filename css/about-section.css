@@ -1,0 +1,464 @@
+/* 
+CSS riêng cho section About Us 
+Chỉ áp dụng cho phần có class about-section-wrapper
+*/
+
+.about-section-wrapper {
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .about-section-wrapper * {
+    box-sizing: border-box;
+  }
+  
+  .about-section-wrapper h1, 
+  .about-section-wrapper h2, 
+  .about-section-wrapper h3, 
+  .about-section-wrapper h4, 
+  .about-section-wrapper h5, 
+  .about-section-wrapper h6 {
+    margin-top: 0px;
+    margin-bottom: 0px;
+  }
+  
+  .about-section-wrapper p {
+    font-size: 15px;
+    line-height: 30px;
+    font-weight: 300;
+    color: #afafaf;
+  }
+  
+  .about-section-wrapper img {
+    width: 100%;
+    overflow: hidden;
+  }
+  
+  .about-section-wrapper a {
+    text-decoration: none !important;
+  }
+  
+  /* About Section Styles */
+  .about-section-wrapper #about {
+    padding-top: 130px;
+  }
+  
+  .about-section-wrapper .section-heading {
+    position: relative;
+    z-index: 2;
+  }
+  
+  .about-section-wrapper .section-heading h6 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #4da6e7;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+  }
+  
+  .about-section-wrapper .section-heading h4 {
+    color: #2a2a2a;
+    font-size: 35px;
+    font-weight: 700;
+    text-transform: capitalize;
+    margin-bottom: 25px;
+  }
+  
+  .about-section-wrapper .section-heading h4 em {
+    font-style: normal;
+    color: #4da6e7;
+  }
+  
+  .about-section-wrapper .section-heading .line-dec {
+    width: 50px;
+    height: 2px;
+    background-color: #4da6e7;
+  }
+  
+  .about-section-wrapper .about-left-image img {
+    margin-right: 45px;
+  }
+  
+  .about-section-wrapper .about-right-content p {
+    margin-top: 30px;
+    margin-bottom: 45px;
+  }
+  
+  .about-section-wrapper .skill-item {
+    text-align: center;
+    padding: 30px;
+    margin-bottom: 30px;
+  }
+  
+  .about-section-wrapper .progress {
+    width: 150px;
+    height: 150px;
+    line-height: 150px;
+    background: none;
+    margin: 0 auto;
+    box-shadow: none;
+    position: relative;
+    margin-bottom: 1em;
+  }
+  
+  .about-section-wrapper .progress:after {
+    content: "";
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+  }
+  
+  .about-section-wrapper .progress > span {
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    z-index: 1;
+  }
+  
+  .about-section-wrapper .progress .progress-left {
+    left: 0;
+  }
+  
+  .about-section-wrapper .progress .progress-bar {
+    width: 100%;
+    height: 100%;
+    background: none;
+    border-width: 5px;
+    border-style: solid;
+    position: absolute;
+    top: 0;
+    border-color: #fd6a54;
+  }
+  
+  .about-section-wrapper .first-skill-item .progress .progress-bar {
+    border-color: #4da6e7;
+  }
+  
+  .about-section-wrapper .second-skill-item .progress .progress-bar {
+    border-color: #726ae3;
+  }
+  
+  .about-section-wrapper .third-skill-item .progress .progress-bar {
+    border-color: #f58b56;
+  }
+  
+  .about-section-wrapper .progress .progress-left .progress-bar {
+    left: 100%;
+    border-top-right-radius: 75px;
+    border-bottom-right-radius: 75px;
+    border-left: 0;
+    -webkit-transform-origin: center left;
+    transform-origin: center left;
+    border-radius: 0 75px 75px 0;
+  }
+  
+  .about-section-wrapper .progress .progress-right {
+    right: 0;
+  }
+  
+  .about-section-wrapper .progress .progress-right .progress-bar {
+    left: -100%;
+    border-top-left-radius: 75px;
+    border-bottom-left-radius: 75px;
+    border-right: 0;
+    -webkit-transform-origin: center right;
+    transform-origin: center right;
+    border-radius: 75px 0 0 75px;
+  }
+  
+  .about-section-wrapper .progress .progress-value {
+    text-align: center;
+    color: #2a2a2a;
+    display: flex;
+    width: 100%;
+    border-radius: 50%;
+    font-size: 35px;
+    text-align: center;
+    line-height: 25px;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-weight: 700;
+    position: relative;
+    z-index: 10;
+  }
+  
+  .about-section-wrapper .progress .progress-value div {
+    margin-top: 10px;
+  }
+  
+  .about-section-wrapper .progress .progress-value span {
+    font-size: 18px;
+    text-transform: none;
+    color: #afafaf;
+    font-weight: 300;
+  }
+  
+  /* Progress Animations - Đầy đủ từ 1% đến 100% */
+  
+  /* 1% - 10% */
+  .about-section-wrapper .progress[data-percentage="1"] .progress-right .progress-bar {
+    animation: loading-1 0.15s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="1"] .progress-left .progress-bar {
+    animation: 0;
+  }
+
+  .about-section-wrapper .progress[data-percentage="5"] .progress-right .progress-bar {
+    animation: loading-1 0.75s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="5"] .progress-left .progress-bar {
+    animation: 0;
+  }
+
+  .about-section-wrapper .progress[data-percentage="10"] .progress-right .progress-bar {
+    animation: loading-1 1.5s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="10"] .progress-left .progress-bar {
+    animation: 0;
+  }
+
+  /* 15% - 25% */
+  .about-section-wrapper .progress[data-percentage="15"] .progress-right .progress-bar {
+    animation: loading-1 1.5s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="15"] .progress-left .progress-bar {
+    animation: 0;
+  }
+
+  .about-section-wrapper .progress[data-percentage="20"] .progress-right .progress-bar {
+    animation: loading-2 1.5s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="20"] .progress-left .progress-bar {
+    animation: 0;
+  }
+
+  .about-section-wrapper .progress[data-percentage="25"] .progress-right .progress-bar {
+    animation: loading-2 1.5s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="25"] .progress-left .progress-bar {
+    animation: 0;
+  }
+
+  /* 30% - 45% */
+  .about-section-wrapper .progress[data-percentage="30"] .progress-right .progress-bar {
+    animation: loading-3 1.5s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="30"] .progress-left .progress-bar {
+    animation: 0;
+  }
+
+  .about-section-wrapper .progress[data-percentage="35"] .progress-right .progress-bar {
+    animation: loading-3 1.5s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="35"] .progress-left .progress-bar {
+    animation: 0;
+  }
+
+  .about-section-wrapper .progress[data-percentage="40"] .progress-right .progress-bar {
+    animation: loading-4 1.5s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="40"] .progress-left .progress-bar {
+    animation: 0;
+  }
+
+  .about-section-wrapper .progress[data-percentage="45"] .progress-right .progress-bar {
+    animation: loading-4 1.5s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="45"] .progress-left .progress-bar {
+    animation: 0;
+  }
+
+  /* 50% */
+  .about-section-wrapper .progress[data-percentage="50"] .progress-right .progress-bar {
+    animation: loading-5 1.5s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="50"] .progress-left .progress-bar {
+    animation: 0;
+  }
+
+  /* 55% - 65% */
+  .about-section-wrapper .progress[data-percentage="55"] .progress-right .progress-bar {
+    animation: loading-5 1.5s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="55"] .progress-left .progress-bar {
+    animation: loading-1 0.75s linear forwards 1.5s;
+  }
+
+  .about-section-wrapper .progress[data-percentage="60"] .progress-right .progress-bar {
+    animation: loading-5 1.5s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="60"] .progress-left .progress-bar {
+    animation: loading-1 1.5s linear forwards 1.5s;
+  }
+
+  .about-section-wrapper .progress[data-percentage="65"] .progress-right .progress-bar {
+    animation: loading-5 1.5s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="65"] .progress-left .progress-bar {
+    animation: loading-2 1.25s linear forwards 1.5s;
+  }
+
+  /* 68% - Tỉ lệ đặc biệt */
+  .about-section-wrapper .progress[data-percentage="68"] .progress-right .progress-bar {
+    animation: loading-5 1.5s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="68"] .progress-left .progress-bar {
+    animation: loading-2 1.5s linear forwards 1.5s;
+  }
+
+  /* 70% - 75% */
+  .about-section-wrapper .progress[data-percentage="70"] .progress-right .progress-bar {
+    animation: loading-5 1.5s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="70"] .progress-left .progress-bar {
+    animation: loading-2 1.5s linear forwards 1.5s;
+  }
+
+  .about-section-wrapper .progress[data-percentage="75"] .progress-right .progress-bar {
+    animation: loading-5 1.5s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="75"] .progress-left .progress-bar {
+    animation: loading-3 1.25s linear forwards 1.5s;
+  }
+
+  /* 80% - 85% */
+  .about-section-wrapper .progress[data-percentage="80"] .progress-right .progress-bar {
+    animation: loading-5 1.5s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="80"] .progress-left .progress-bar {
+    animation: loading-3 1.5s linear forwards 1.5s;
+  }
+
+  .about-section-wrapper .progress[data-percentage="85"] .progress-right .progress-bar {
+    animation: loading-5 1.5s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="85"] .progress-left .progress-bar {
+    animation: loading-4 1.25s linear forwards 1.5s;
+  }
+
+  /* 90% - 95% */
+  .about-section-wrapper .progress[data-percentage="90"] .progress-right .progress-bar {
+    animation: loading-5 1.5s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="90"] .progress-left .progress-bar {
+    animation: loading-4 1.5s linear forwards 1.5s;
+  }
+
+  .about-section-wrapper .progress[data-percentage="95"] .progress-right .progress-bar {
+    animation: loading-5 1.5s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="95"] .progress-left .progress-bar {
+    animation: loading-5 1.25s linear forwards 1.5s;
+  }
+
+  /* 100% */
+  .about-section-wrapper .progress[data-percentage="100"] .progress-right .progress-bar {
+    animation: loading-5 1.5s linear forwards;
+  }
+  .about-section-wrapper .progress[data-percentage="100"] .progress-left .progress-bar {
+    animation: loading-5 1.5s linear forwards 1.5s;
+  }
+  
+  /* Keyframes for progress animations */
+  @keyframes loading-1 {
+    0% {
+      -webkit-transform: rotate(0deg);
+      transform: rotate(0deg);
+    }
+    100% {
+      -webkit-transform: rotate(36deg);
+      transform: rotate(36deg);
+    }
+  }
+  
+  @keyframes loading-2 {
+    0% {
+      -webkit-transform: rotate(0deg);
+      transform: rotate(0deg);
+    }
+    100% {
+      -webkit-transform: rotate(72deg);
+      transform: rotate(72deg);
+    }
+  }
+  
+  @keyframes loading-3 {
+    0% {
+      -webkit-transform: rotate(0deg);
+      transform: rotate(0deg);
+    }
+    100% {
+      -webkit-transform: rotate(108deg);
+      transform: rotate(108deg);
+    }
+  }
+  
+  @keyframes loading-4 {
+    0% {
+      -webkit-transform: rotate(0deg);
+      transform: rotate(0deg);
+    }
+    100% {
+      -webkit-transform: rotate(144deg);
+      transform: rotate(144deg);
+    }
+  }
+  
+  @keyframes loading-5 {
+    0% {
+      -webkit-transform: rotate(0deg);
+      transform: rotate(0deg);
+    }
+    100% {
+      -webkit-transform: rotate(180deg);
+      transform: rotate(180deg);
+    }
+  }
+  
+  /* Responsive Styles */
+  @media (max-width: 992px) {
+    .about-section-wrapper .skill-item {
+      margin-bottom: 30px;
+      padding: 15px;
+    }
+    .about-section-wrapper .about-left-image img {
+      margin-right: 0px;
+      margin-bottom: 45px;
+    }
+    .about-section-wrapper .skill-item:last-child {
+      margin-bottom: 0px;
+    }
+  }
+  
+  @media (max-width: 767px) {
+    .about-section-wrapper .section-heading,
+    .about-section-wrapper p {
+      text-align: center;
+    }
+    .about-section-wrapper .section-heading .line-dec {
+      margin: 0 auto;
+    }
+  }
+  
+  /* CSS bổ sung để cải thiện hiển thị biểu đồ tròn */
+  .about-section-wrapper .progress .progress-bar {
+    transition: all 0.3s ease;
+  }
+  
+  .about-section-wrapper .skill-item:hover .progress {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+  }
+  
+  /* Đảm bảo progress bar không bị overflow */
+  .about-section-wrapper .progress > span {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+  }
+  

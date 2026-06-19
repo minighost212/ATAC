@@ -1,0 +1,1224 @@
+   /* CSS cho notification dropdown */
+   .notification-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 320px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    z-index: 1000;
+    margin-top: 10px;
+    overflow: hidden;
+    animation: dropdown-fade 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+@keyframes dropdown-fade {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: #f8f9fa;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.notification-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.mark-as-read-btn {
+    background: transparent;
+    border: none;
+    color: var(--header-accent);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.mark-as-read-btn:hover {
+    background-color: rgba(33, 150, 243, 0.1);
+}
+
+.notification-list {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.notification-item {
+    display: flex;
+    padding: 12px 15px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    transition: background-color 0.2s;
+    cursor: pointer;
+}
+
+.notification-item:hover {
+    background-color: rgba(0,0,0,0.02);
+}
+
+.notification-item.unread {
+    background-color: rgba(33, 150, 243, 0.05);
+}
+
+.notification-item.unread:hover {
+    background-color: rgba(33, 150, 243, 0.08);
+}
+
+.notification-icon {
+    margin-right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--header-bg-primary);
+    border-radius: 50%;
+    color: white;
+    flex-shrink: 0;
+}
+
+.notification-item.unread .notification-icon {
+    background: #f44336;
+}
+
+.notification-content {
+    flex: 1;
+}
+
+.notification-content h4 {
+    margin: 0 0 5px;
+    font-size: 14px;
+    color: #333;
+    font-weight: 600;
+}
+
+.notification-content p {
+    margin: 0 0 5px;
+    font-size: 13px;
+    color: #666;
+}
+
+.notification-time {
+    display: block;
+    font-size: 12px;
+    color: #888;
+}
+
+.notification-footer {
+    padding: 10px 15px;
+    text-align: center;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    background: #f8f9fa;
+}
+
+.notification-footer a {
+    color: var(--header-accent);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.notification-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 576px) {
+    .notification-dropdown {
+        position: fixed;
+        top: 70px;
+        left: 5%;
+        right: 5%;
+        width: 90%;
+    }
+}
+
+/* Fix for dropdown toggles not to be highlighted when scrolling */
+.navbar-link a.dropdown-toggle.active {
+    background-color: transparent;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+/* Fix cho các nút dropdown không bị làm nổi bật */
+.dropdown-item.no-highlight {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.dropdown-item.no-highlight:hover {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Ngăn header đổi màu khi cuộn */
+#main-header.scrolled {
+    background: var(--header-bg-primary) !important;
+    box-shadow: var(--header-shadow) !important;
+}
+
+        /* CSS rule này đã được chuyển xuống phần chính của file */
+
+/* Đảm bảo các mục trong dropdown không có gạch chân */
+.navbar-dropdown .dropdown-item::after {
+    display: none !important;
+}
+
+/* ĐẢM BẢO KHÔNG CÓ PSEUDO-ELEMENT cho dropdown-toggle để tránh 2 biểu tượng */
+.navbar-link a.dropdown-toggle::after,
+.navbar-link a.dropdown-toggle::before {
+    display: none !important;
+    content: none !important;
+}
+
+/* Style cho chữ WellNet - Thiết kế mới */
+.logo-text-wellnet {
+     font-size: 2.2rem;
+     font-weight: 800;
+     color: #ffffff;
+     font-family: 'Montserrat', sans-serif;
+     letter-spacing: 2px;
+     position: relative;
+     line-height: 65px;
+     height: 65px;
+     display: inline-flex;
+     align-items: center;
+     margin: 0;
+     padding: 0 5px;
+     vertical-align: top;
+     transition: all 0.5s ease;
+     background: linear-gradient(to right, #ffffff 20%, #64B5F6 40%, #2196F3 60%, #ffffff 80%);
+     background-size: 200% auto;
+     background-clip: text;
+     -webkit-background-clip: text;
+     -webkit-text-fill-color: transparent;
+     animation: shine 5s linear infinite;
+     text-shadow: 0 5px 15px rgba(33, 150, 243, 0.5);
+ }
+
+ .logo-text-wellnet::before {
+     content: 'WellNet';
+     position: absolute;
+     top: 2px;
+     left: 2px;
+     color: rgba(13, 71, 161, 0.6);
+     z-index: -1;
+     -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+     text-stroke: 1px rgba(255, 255, 255, 0.3);
+ }
+
+ .logo-text-wellnet::after {
+     content: '';
+     position: absolute;
+     bottom: 5px;
+     left: 0;
+     width: 100%;
+     height: 3px;
+     background: #64B5F6;
+     transform: scaleX(0.7);
+     transform-origin: left;
+     transition: transform 0.5s ease;
+     border-radius: 3px;
+     box-shadow: 0 0 10px rgba(33, 150, 243, 0.8);
+ }
+
+ .navbar-logo:hover .logo-text-wellnet {
+     transform: translateY(-3px);
+     letter-spacing: 2.5px;
+ }
+
+ .navbar-logo:hover .logo-text-wellnet::after {
+     transform: scaleX(1);
+     background: #ffffff;
+ }
+
+ /* Hiệu ứng chữ W đặc biệt */
+ .logo-text-wellnet .highlight-letter {
+     position: relative;
+     color: #ffffff;
+     -webkit-text-fill-color: #ffffff;
+     text-shadow: 0 0 10px rgba(33, 150, 243, 0.8);
+     font-size: 2.4rem;
+     font-weight: 900;
+     margin-right: 1px;
+     display: inline-block;
+     transform: skewX(-5deg);
+     animation: pulse-letter 2s infinite alternate;
+ }
+ 
+ /* Hiệu ứng cho chữ N */
+ .logo-text-wellnet .letter:nth-child(5) {
+     color: #ffffff;
+     -webkit-text-fill-color: #ffffff;
+     text-shadow: 0 0 8px rgba(33, 150, 243, 0.7);
+     font-weight: 800;
+     font-size: 2.3rem;
+     transform: skewX(-3deg);
+     animation: pulse-n 3s infinite alternate;
+ }
+ 
+ /* Hiệu ứng cho các chữ cái khác */
+ .logo-text-wellnet .letter {
+     display: inline-block;
+     transition: all 0.3s ease;
+ }
+ 
+ .navbar-logo:hover .logo-text-wellnet .letter {
+     animation: wave 1.2s ease-in-out infinite;
+     animation-delay: calc(0.2s * var(--i));
+ }
+ 
+ .logo-text-wellnet .letter:nth-child(2) { --i: 1; }
+ .logo-text-wellnet .letter:nth-child(3) { --i: 2; }
+ .logo-text-wellnet .letter:nth-child(4) { --i: 3; }
+ .logo-text-wellnet .letter:nth-child(5) { --i: 4; }
+ .logo-text-wellnet .letter:nth-child(6) { --i: 5; }
+ .logo-text-wellnet .letter:nth-child(7) { --i: 6; }
+ 
+ @keyframes wave {
+     0%, 40%, 100% { transform: translateY(0); }
+     20% { transform: translateY(-5px); }
+ }
+ 
+ @keyframes pulse-n {
+     0% { transform: skewX(-3deg) scale(1); }
+     100% { transform: skewX(-3deg) scale(1.08); }
+ }
+
+ @keyframes shine {
+     to {
+         background-position: 200% center;
+     }
+ }
+
+ @keyframes pulse-letter {
+     0% { transform: skewX(-5deg) scale(1); }
+     100% { transform: skewX(-5deg) scale(1.1); }
+ }
+
+/* Biến CSS cho header - theme mới màu xanh lam hi vọng */
+:root {
+--header-bg-primary: #1e88e5; /* Xanh lam hi vọng */
+--header-glow: 0 0 20px rgba(30, 136, 229, 0.5);
+--header-text: #ffffff;
+--header-accent: #29b6f6; /* Xanh lam nhạt hơn cho điểm nhấn */
+--header-highlight: #0d47a1; /* Xanh lam đậm hơn cho highlight */
+--header-border: rgba(255, 255, 255, 0.15);
+--header-hover: rgba(255, 255, 255, 0.2);
+--header-shadow: 0 8px 25px rgba(13, 71, 161, 0.25);
+}
+
+/* Header chính - cố định với glassmorphism */
+#main-header {
+background: var(--header-bg-primary);
+backdrop-filter: blur(20px);
+box-shadow: var(--header-shadow);
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+z-index: 1000;
+border-bottom: 1px solid var(--header-border);
+padding: 0;
+transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Header khi cuộn xuống */
+#main-header.scrolled {
+padding: 0;
+background: linear-gradient(135deg, rgba(99, 102, 241, 0.98), rgba(139, 92, 246, 0.95));
+box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Container chính của navbar */
+.navbar-container {
+max-width: 1400px;
+margin: 0 auto;
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0 2.5rem;
+position: relative;
+height: 100%;
+width: 100%;
+}
+
+/* Logo với thiết kế mới */
+.navbar-logo {
+position: relative;
+font-weight: 700;
+font-size: 1.5rem;
+text-decoration: none;
+color: var(--header-text);
+display: flex;
+align-items: center;
+justify-content: flex-start;
+gap: 1.2rem;
+overflow: visible;
+background: transparent;
+padding: 0.5rem 1rem;
+border-radius: 12px;
+border-bottom: 3px solid transparent;
+transition: all 0.4s ease;
+height: 65px;
+line-height: 1;
+}
+
+.navbar-logo:hover {
+border-bottom: 3px solid var(--header-accent);
+transform: translateY(-3px);
+box-shadow: var(--header-glow);
+}
+
+/* Icon wrapper với gradient mới */
+.navbar-logo .logo-icon-wrapper {
+position: relative;
+width: 40px;
+height: 40px;
+display: flex;
+align-items: center;
+justify-content: center;
+border-radius: 50%;
+background: linear-gradient(135deg, var(--header-highlight), var(--header-accent));
+overflow: hidden;
+}
+
+.navbar-logo .logo-icon-wrapper::before {
+content: '';
+position: absolute;
+inset: -10px;
+background: conic-gradient(from 0deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+animation: rotate-hue 3s linear infinite;
+}
+
+@keyframes rotate-hue {
+0% { transform: rotate(0deg); }
+100% { transform: rotate(360deg); }
+}
+
+.navbar-logo .logo-icon-wrapper::after {
+content: '';
+position: absolute;
+inset: 2px;
+background: linear-gradient(135deg, var(--header-highlight), var(--header-accent));
+border-radius: 50%;
+z-index: 1;
+}
+
+.navbar-logo i {
+position: relative;
+font-size: 1.5rem;
+color: #ffffff;
+z-index: 2;
+filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+animation: pulse-bright 2s infinite alternate;
+}
+
+@keyframes pulse-bright {
+0% { filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5)); }
+100% { filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8)); }
+}
+
+.navbar-logo .logo-text {
+position: relative;
+display: inline-block;
+background: linear-gradient(to right, #ffffff, #a5b4fc);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+
+.navbar-logo .logo-text .highlight {
+color: var(--header-accent);
+-webkit-text-fill-color: initial;
+position: relative;
+display: inline-block;
+}
+
+.navbar-logo .logo-text .highlight::after {
+content: '';
+position: absolute;
+bottom: 0;
+left: 0;
+width: 100%;
+height: 4px;
+background: var(--header-accent);
+border-radius: 2px;
+transform: scaleX(0);
+transform-origin: right;
+transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navbar-logo:hover .logo-text .highlight::after {
+transform: scaleX(1);
+transform-origin: left;
+}
+
+.navbar-links-container {
+display: flex;
+align-items: center;
+gap: 1.5rem;
+}
+
+.navbar-links {
+display: flex;
+list-style: none;
+margin: 0;
+padding: 0;
+gap: 0.5rem;
+}
+
+.navbar-link {
+position: relative;
+margin: 0;
+transition: all 0.3s ease;
+}
+
+.navbar-link a {
+display: block;
+color: var(--header-text);
+text-decoration: none;
+font-weight: 600;
+font-size: 1rem;
+padding: 0.8rem 1.2rem;
+border-radius: 8px;
+transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+position: relative;
+z-index: 1;
+letter-spacing: 0.3px;
+overflow: hidden;
+}
+
+/* Hiệu ứng ripple khi hover */
+.navbar-link a::before {
+content: '';
+position: absolute;
+top: 50%;
+left: 50%;
+width: 0;
+height: 0;
+background: rgba(255, 255, 255, 0.2);
+border-radius: 50%;
+transform: translate(-50%, -50%);
+transition: width 0.6s ease, height 0.6s ease;
+z-index: -1;
+}
+
+/* Gạch dưới cho menu active và hover - chỉ cho menu chính, không cho dropdown */
+.navbar-link a:not(.dropdown-toggle)::after {
+content: '';
+position: absolute;
+bottom: 6px;
+left: 50%;
+width: 0;
+height: 2px;
+background-color: #ffffff;
+transform: translateX(-50%);
+transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+box-shadow: 0 0 8px rgba(255, 255, 255, 0.6), 0 0 12px rgba(33, 150, 243, 0.4);
+}
+
+/* Hiệu ứng ripple khi hover */
+.navbar-link a:hover::before {
+width: 300px;
+height: 300px;
+}
+
+/* Hiệu ứng gạch dưới pulse cho active - chỉ cho menu chính */
+.navbar-link a:not(.dropdown-toggle).active::after {
+width: 70%;
+animation: pulse-underline 2s infinite;
+}
+
+/* Hiệu ứng gạch dưới mở rộng khi hover - chỉ cho menu chính */
+.navbar-link a:not(.dropdown-toggle):hover::after {
+width: 50%;
+}
+
+/* Hiệu ứng nâng lên và phát sáng khi hover */
+.navbar-link a:hover {
+transform: translateY(-3px);
+color: #ffffff;
+text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Style cho menu active */
+.navbar-link a.active {
+background-color: rgba(255, 255, 255, 0.15);
+font-weight: 700;
+box-shadow: 0 5px 15px rgba(13, 71, 161, 0.25);
+color: #ffffff;
+}
+
+/* Animation cho gạch dưới active */
+@keyframes pulse-underline {
+0% { box-shadow: 0 0 8px rgba(255, 255, 255, 0.6), 0 0 12px rgba(33, 150, 243, 0.4); }
+50% { box-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 20px rgba(33, 150, 243, 0.6); }
+100% { box-shadow: 0 0 8px rgba(255, 255, 255, 0.6), 0 0 12px rgba(33, 150, 243, 0.4); }
+}
+
+.navbar-toggle {
+display: none;
+background: linear-gradient(135deg, var(--header-highlight), var(--header-accent));
+color: #ffffff;
+border: none;
+width: 45px;
+height: 45px;
+border-radius: 50%;
+cursor: pointer;
+font-size: 1.2rem;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+transition: all 0.3s ease;
+position: relative;
+z-index: 100;
+}
+
+.navbar-toggle:hover {
+transform: scale(1.05);
+box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+}
+
+.notification-btn {
+background: transparent;
+border: none;
+color: #ffffff;
+cursor: pointer;
+padding: 0.8rem;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.2rem;
+transition: all 0.3s ease;
+position: relative;
+border-radius: 50%;
+margin-right: 5px;
+}
+
+.notification-btn:hover {
+transform: translateY(-3px);
+background-color: rgba(255, 255, 255, 0.15);
+}
+
+.notification-btn:hover i {
+animation: bell-ring 1s ease;
+color: #ffffff;
+text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.notification-btn.active {
+background-color: rgba(255, 255, 255, 0.2);
+box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.notification-badge {
+position: absolute;
+top: 5px;
+right: 5px;
+background-color: #f44336;
+color: white;
+font-size: 0.7rem;
+font-weight: bold;
+min-width: 18px;
+height: 18px;
+border-radius: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+border: 2px solid var(--header-bg-primary);
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+transition: all 0.3s ease;
+padding: 0 4px;
+}
+
+.notification-btn:hover .notification-badge {
+transform: scale(1.2);
+box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes bell-ring {
+0% { transform: rotate(0); }
+10% { transform: rotate(15deg); }
+20% { transform: rotate(-15deg); }
+30% { transform: rotate(10deg); }
+40% { transform: rotate(-10deg); }
+50% { transform: rotate(5deg); }
+60% { transform: rotate(-5deg); }
+70% { transform: rotate(0); }
+100% { transform: rotate(0); }
+}
+
+.auth-buttons {
+display: flex;
+gap: 0.5rem;
+}
+
+.login-btn {
+padding: 0.7rem 1.5rem;
+background: var(--header-accent);
+border: none;
+color: #ffffff;
+border-radius: 8px;
+font-weight: 600;
+font-size: 1rem;
+cursor: pointer;
+transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+display: flex;
+align-items: center;
+gap: 0.7rem;
+text-decoration: none;
+box-shadow: 0 4px 12px rgba(41, 182, 246, 0.3);
+position: relative;
+overflow: hidden;
+}
+
+.login-btn::before {
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: rgba(255, 255, 255, 0.3);
+transition: all 0.5s ease;
+transform: skewX(-15deg);
+}
+
+.login-btn::after {
+content: '';
+position: absolute;
+bottom: 0;
+left: 0;
+width: 100%;
+height: 3px;
+background: #ffffff;
+transform: scaleX(0);
+transform-origin: right;
+transition: transform 0.5s ease;
+}
+
+.login-btn:hover {
+background: var(--header-highlight);
+transform: translateY(-3px);
+box-shadow: 0 8px 20px rgba(13, 71, 161, 0.5);
+letter-spacing: 0.5px;
+}
+
+.login-btn:hover::before {
+left: 100%;
+}
+
+.login-btn:hover::after {
+transform: scaleX(1);
+transform-origin: left;
+}
+
+.login-btn i {
+transition: all 0.3s ease;
+}
+
+.login-btn:hover i {
+transform: translateX(-3px);
+}
+
+.navbar-dropdown {
+position: absolute;
+top: 100%;
+left: 0;
+width: 250px;
+background: var(--header-bg-primary);
+border-radius: 10px;
+box-shadow: 0 15px 35px rgba(13, 71, 161, 0.25);
+padding: 1rem;
+opacity: 0;
+visibility: hidden;
+transform: translateY(15px);
+transition: all 0.3s ease;
+z-index: 100;
+backdrop-filter: blur(8px);
+border: 2px solid var(--header-accent);
+margin-top: 0.8rem;
+}
+
+/* Tắt hover để mở dropdown - chỉ mở khi click vào chevron icon */
+.navbar-link:hover .navbar-dropdown {
+opacity: 0;
+visibility: hidden;
+transform: translateY(15px);
+}
+
+/* Chỉ mở dropdown khi có class 'active' (được set bởi JavaScript) */
+.navbar-link.dropdown-active .navbar-dropdown {
+opacity: 1;
+visibility: visible;
+transform: translateY(0);
+}
+
+/* Styling cho dropdown toggle links với chevron icon */
+.navbar-link a.dropdown-toggle {
+position: relative;
+display: flex;
+align-items: center;
+justify-content: space-between; /* Đẩy icon về bên phải */
+width: 100%;
+}
+
+/* Icon chevron-down styling - đặt ở bên phải */
+.navbar-link a.dropdown-toggle .dropdown-icon {
+margin-left: auto !important; /* Đẩy icon về bên phải */
+margin-right: 8px; /* Khoảng cách từ cạnh phải */
+font-size: 0.8rem !important; /* Tăng size để dễ click */
+transition: all 0.3s ease;
+cursor: pointer;
+padding: 6px; /* Tăng vùng click */
+border-radius: 4px;
+}
+
+/* Hiệu ứng khi hover vào icon chevron */
+.navbar-link a.dropdown-toggle .dropdown-icon:hover {
+background-color: rgba(255, 255, 255, 0.15);
+transform: scale(1.3);
+color: #fff;
+}
+
+/* Xoay icon khi dropdown mở */
+.navbar-link.dropdown-active a.dropdown-toggle .dropdown-icon {
+transform: rotate(180deg);
+background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Đảm bảo text không bị đẩy khi có icon */
+.navbar-link a.dropdown-toggle span.dropdown-text {
+flex: 1;
+text-align: left;
+margin-right: 10px; /* Khoảng cách giữa text và icon */
+}
+
+/* Responsive cho dropdown text trên mobile */
+@media (max-width: 992px) {
+  .navbar-link a.dropdown-toggle span.dropdown-text {
+    margin-right: 15px;
+  }
+}
+
+/* Đảm bảo dropdown toggle không bị broken layout */
+.navbar-link a.dropdown-toggle {
+  text-decoration: none !important;
+  min-height: 44px; /* Tăng vùng clickable */
+}
+
+/* Prevent text selection trên icon */
+.navbar-link a.dropdown-toggle .dropdown-icon {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+.dropdown-item {
+display: flex;
+align-items: center;
+color: #ffffff;
+text-decoration: none;
+padding: 0.6rem 1rem;
+border-radius: 6px;
+transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+font-weight: 500;
+position: relative;
+margin-bottom: 0.3rem;
+overflow: hidden;
+white-space: nowrap;
+}
+
+.dropdown-item::before {
+content: '';
+position: absolute;
+left: 0;
+top: 0;
+height: 100%;
+width: 3px;
+background: var(--header-accent);
+transform: scaleY(0);
+transition: transform 0.3s ease;
+}
+
+.dropdown-item:hover {
+background: rgba(255, 255, 255, 0.15);
+color: #ffffff;
+transform: translateX(5px);
+box-shadow: 0 3px 10px rgba(13, 71, 161, 0.2);
+}
+
+.dropdown-item:hover::before {
+transform: scaleY(1);
+}
+
+.dropdown-item i {
+margin-right: 0.5rem;
+color: #ffffff;
+font-size: 1rem;
+transition: all 0.3s ease;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+position: relative;
+z-index: 1;
+}
+
+.dropdown-item:hover i {
+transform: rotate(10deg) scale(1.2);
+color: var(--header-accent);
+}
+
+/* Header bottom accent line */
+.header-shimmer {
+position: absolute;
+bottom: 0;
+left: 0;
+right: 0;
+height: 2px;
+background: var(--header-accent);
+box-shadow: 0 0 10px var(--header-accent), 0 0 20px var(--header-accent);
+}
+
+/* Hiệu ứng đốm sáng di chuyển */
+.header-dots {
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+overflow: hidden;
+pointer-events: none;
+}
+
+.header-dots::before {
+content: '';
+position: absolute;
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background-color: rgba(255, 255, 255, 0.6);
+box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+top: 20%;
+left: -10px;
+animation: move-dot-1 15s infinite linear;
+}
+
+.header-dots::after {
+content: '';
+position: absolute;
+width: 5px;
+height: 5px;
+border-radius: 50%;
+background-color: rgba(255, 255, 255, 0.6);
+box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+top: 60%;
+left: -5px;
+animation: move-dot-2 10s infinite linear;
+}
+
+@keyframes move-dot-1 {
+0% { left: -10px; }
+100% { left: 100%; }
+}
+
+@keyframes move-dot-2 {
+0% { left: -5px; }
+100% { left: 100%; }
+}
+
+/* Responsive cho header */
+@media (max-width: 1200px) {
+.navbar-container {
+  padding: 0.6rem 1rem;
+}
+
+.navbar-link a {
+  padding: 0.7rem 0.8rem;
+}
+}
+
+@media (max-width: 992px) {
+.navbar-logo .logo-text span:not(.highlight) {
+  display: none;
+}
+
+.navbar-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+ 
+.navbar-link {
+  width: 100%;
+}
+
+.navbar-link a {
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  width: 100%;
+}
+
+.navbar-dropdown {
+  position: static;
+  width: 100%;
+  box-shadow: none;
+  margin-top: 0.5rem;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Mobile: Tắt hover để mở dropdown */
+.navbar-link:hover .navbar-dropdown {
+  display: none;
+}
+
+/* Mobile: Chỉ hiển thị dropdown khi có class 'dropdown-active' */
+.navbar-link.dropdown-active .navbar-dropdown {
+  display: block;
+}
+
+/* Mobile: Styling cho dropdown icon */
+@media (max-width: 992px) {
+  .navbar-link a.dropdown-toggle .dropdown-icon {
+    margin-right: 12px;
+    font-size: 0.9rem !important;
+    padding: 8px;
+  }
+  
+  .navbar-link a.dropdown-toggle .dropdown-icon:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+  
+  .navbar-link.dropdown-active a.dropdown-toggle .dropdown-icon {
+    transform: rotate(180deg);
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+}
+
+.auth-buttons {
+  width: 100%;
+  flex-direction: column;
+}
+
+.login-btn {
+  width: 100%;
+  justify-content: center;
+}
+}
+
+@media (max-width: 576px) {
+.navbar-logo {
+  font-size: 1.2rem;
+  padding: 0.4rem 1rem;
+}
+
+.navbar-logo .logo-icon-wrapper {
+  width: 36px;
+  height: 36px;
+}
+
+.navbar-logo i {
+  font-size: 1.3rem;
+}
+}
+
+/* Ngăn header đổi màu khi cuộn - luôn giữ màu xanh lam hi vọng */
+#main-header.scrolled {
+    background: #1e88e5 !important;
+    box-shadow: var(--header-shadow) !important;
+}
+
+/* Header màu xanh lam hi vọng khi ở phần social-issues */
+#main-header.scrolled.light-blue-header {
+    background: #1e88e5 !important;
+    background-color: #1e88e5 !important; /* Override Bootstrap background-color */
+    box-shadow: var(--header-shadow) !important;
+}
+
+/* Hiệu ứng đốm sáng di chuyển nếu chưa có */
+.header-dots {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.header-dots::before {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    top: 20%;
+    left: -10px;
+    animation: move-dot-1 15s infinite linear;
+}
+
+.header-dots::after {
+    content: '';
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+    top: 60%;
+    left: -5px;
+    animation: move-dot-2 10s infinite linear;
+}
+
+@keyframes move-dot-1 {
+    0% { left: -10px; }
+    100% { left: 100%; }
+}
+
+@keyframes move-dot-2 {
+    0% { left: -5px; }
+    100% { left: 100%; }
+}
+
+/* ========================================
+   CSS ĐẶC BIỆT CHO DROPDOWN HOVER TRẢI NGHIỆM
+   ======================================== */
+
+/* OVERRIDE CSS từ header.css - Bật hover dropdown chỉ cho mục "Trải Nghiệm" */
+.navbar-link.experience-dropdown-hover:hover .navbar-dropdown {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+    display: block !important;
+}
+
+/* Đảm bảo dropdown và các item bên trong hiển thị */
+.navbar-link.experience-dropdown-hover:hover .navbar-dropdown .dropdown-item {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Hiệu ứng hover mượt mà cho dropdown "Trải Nghiệm" */
+.navbar-link.experience-dropdown-hover .navbar-dropdown {
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+/* Xoay icon chevron khi hover */
+.navbar-link.experience-dropdown-hover:hover .dropdown-toggle .fa-chevron-down {
+    transform: rotate(180deg) !important;
+    transition: transform 0.3s ease;
+}
+
+/* Đảm bảo dropdown không bị ẩn khi hover vào dropdown items */
+.navbar-link.experience-dropdown-hover:hover .navbar-dropdown,
+.navbar-link.experience-dropdown-hover .navbar-dropdown:hover {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+    display: block !important;
+}
+
+/* Giữ dropdown items hiển thị khi hover */
+.navbar-link.experience-dropdown-hover:hover .navbar-dropdown .dropdown-item,
+.navbar-link.experience-dropdown-hover .navbar-dropdown:hover .dropdown-item {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Override rule từ header.css với specificity cao hơn */
+header .navbar-container .navbar-links .navbar-link.experience-dropdown-hover:hover .navbar-dropdown {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+    display: block !important;
+}
+
+/* Đảm bảo các item được hiển thị với specificity cao */
+header .navbar-container .navbar-links .navbar-link.experience-dropdown-hover:hover .navbar-dropdown .dropdown-item {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    color: #ffffff !important;
+}
+
+/* Responsive cho mobile - vẫn giữ click behavior */
+@media (max-width: 992px) {
+    .navbar-link.experience-dropdown-hover:hover .navbar-dropdown {
+        opacity: 0 !important;
+        visibility: hidden !important;
+        display: none !important;
+    }
+    
+    /* Trên mobile vẫn sử dụng click với class dropdown-active */
+    .navbar-link.experience-dropdown-hover.dropdown-active .navbar-dropdown {
+        opacity: 1 !important;
+        visibility: visible !important;
+        display: block !important;
+    }
+    
+    .navbar-link.experience-dropdown-hover.dropdown-active .navbar-dropdown .dropdown-item {
+        display: flex !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+}
+
+/* ========================================
+   CSS BỔ SUNG ĐỂ DEBUG VÀ ĐẢM BẢO HIỂN THỊ
+   ======================================== */
+
+/* Force hiển thị dropdown với priority cao nhất */
+body .navbar-link.experience-dropdown-hover:hover .navbar-dropdown {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+    display: block !important;
+    z-index: 9999 !important;
+    pointer-events: auto !important;
+}
+
+/* Force hiển thị các dropdown item */
+body .navbar-link.experience-dropdown-hover:hover .dropdown-item {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    pointer-events: auto !important;
+}
+
+/* Override tất cả CSS có thể ảnh hưởng */
+body header .navbar-link.experience-dropdown-hover:hover .navbar-dropdown {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+    display: block !important;
+}
+
+body header .navbar-link.experience-dropdown-hover:hover .dropdown-item {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Đảm bảo dropdown không bị ẩn ngay cả khi có CSS khác can thiệp */
+.experience-dropdown-hover:hover .navbar-dropdown,
+.experience-dropdown-hover .navbar-dropdown:hover {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+    display: block !important;
+}

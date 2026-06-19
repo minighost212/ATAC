@@ -1,0 +1,315 @@
+/* Enhanced Chat Styles - Cải thiện giao diện chat */
+
+/* Cải thiện container chat */
+.chat-container {
+    background-color: #ffffff !important;
+    border-radius: 0 !important; /* Không cần border-radius vì container đã có */
+    box-shadow: none !important; /* Bỏ shadow vì container đã có */
+    padding: 20px !important;
+}
+
+/* Tiêu đề container chat */
+.chat-container .container-header {
+    border-bottom: 2px solid #1e88e5 !important;
+    margin-bottom: 24px !important;
+    padding-bottom: 12px !important;
+}
+
+.chat-container .container-title {
+    color: #1e88e5 !important;
+    font-size: 1.3rem !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.chat-container .container-title i {
+    color: #1e88e5 !important;
+    font-size: 1.2rem !important;
+}
+
+/* Cải thiện chat-group-item */
+.chat-group-item {
+    background: #ffffff !important;
+    border-radius: 10px !important;
+    border: 1px solid #e0e0e0 !important;
+    padding: 16px !important;
+    margin-bottom: 16px !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.chat-group-item::before {
+    content: '' !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    height: 100% !important;
+    width: 4px !important;
+    background: #1e88e5 !important;
+    opacity: 0 !important;
+    transition: opacity 0.3s ease !important;
+}
+
+.chat-group-item:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08) !important;
+    border-color: #c5cae9 !important;
+}
+
+.chat-group-item:hover::before {
+    opacity: 1 !important;
+}
+
+/* Chat group với unread messages */
+.chat-group-item.has-unread {
+    background: #f5f7ff !important;
+    border-left: 4px solid #1e88e5 !important;
+    box-shadow: 0 3px 10px rgba(92, 107, 192, 0.15) !important;
+}
+
+.chat-group-item.has-unread::before {
+    display: none !important;
+}
+
+/* Group name styling */
+.chat-group-item .group-name {
+    font-weight: 700 !important;
+    font-size: 1rem !important;
+    color: #1e88e5 !important;
+    margin-bottom: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.chat-group-item .group-name i {
+    color: #1e88e5 !important;
+    font-size: 0.9rem !important;
+}
+
+/* Last message styling */
+.chat-group-item .last-message {
+    font-size: 0.85rem !important;
+    color: #616161 !important;
+    margin-bottom: 10px !important;
+    line-height: 1.4 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    position: relative !important;
+    padding-left: 8px !important;
+}
+
+.chat-group-item .last-message::before {
+    content: '"' !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    color: #9fa8da !important;
+    font-size: 1rem !important;
+}
+
+/* Group info styling */
+.chat-group-item .group-info {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    font-size: 0.75rem !important;
+    color: #9e9e9e !important;
+    padding-top: 8px !important;
+    border-top: 1px dashed #e0e0e0 !important;
+}
+
+.chat-group-item .group-info i {
+    color: #1e88e5 !important;
+    margin-right: 4px !important;
+}
+
+/* Unread badge styling */
+.unread-badge {
+    background: #1e88e5!important;
+    color: white !important;
+    border-radius: 12px !important;
+    padding: 3px 8px !important;
+    font-size: 0.7rem !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 5px rgba(92, 107, 192, 0.3) !important;
+    animation: pulse-badge 2s infinite !important;
+}
+
+@keyframes pulse-badge {
+    0% {
+        box-shadow: 0 0 0 0 rgba(92, 107, 192, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(92, 107, 192, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(92, 107, 192, 0);
+    }
+}
+
+/* AI Chat item special styling */
+.chat-group-item.ai-chat-item {
+    background: linear-gradient(135deg, #3949ab, #5c6bc0) !important;
+    border: none !important;
+    position: relative !important;
+    overflow: hidden !important;
+    box-shadow: 0 5px 15px rgba(92, 107, 192, 0.3) !important;
+}
+
+.chat-group-item.ai-chat-item::before {
+    display: none !important;
+}
+
+.chat-group-item.ai-chat-item .group-name {
+    color: white !important;
+}
+
+.chat-group-item.ai-chat-item .last-message {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.chat-group-item.ai-chat-item .last-message::before {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.chat-group-item.ai-chat-item .group-info {
+    color: rgba(255, 255, 255, 0.7) !important;
+    border-top: 1px dashed rgba(255, 255, 255, 0.2) !important;
+}
+
+.chat-group-item.ai-chat-item .group-info i {
+    color: #ffecb3 !important;
+}
+
+/* Thêm CSS để ghi đè hiệu ứng hover cho AI chat item */
+.chat-group-item.ai-chat-item:hover {
+    background: linear-gradient(135deg, #303f9f, #5c6bc0) !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 20px rgba(92, 107, 192, 0.4) !important;
+    border: none !important;
+}
+
+.ai-glow {
+    position: absolute !important;
+    top: -50% !important;
+    left: -50% !important;
+    width: 200% !important;
+    height: 200% !important;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%) !important;
+    animation: pulse-glow 4s ease-in-out infinite !important;
+}
+
+@keyframes pulse-glow {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.3;
+    }
+    50% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(0.8);
+        opacity: 0.3;
+    }
+}
+
+/* Empty chat groups styling */
+.empty-chat-groups {
+    text-align: center !important;
+    padding: 30px 20px !important;
+    background: #ffffff !important;
+    border-radius: 10px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05) !important;
+    margin-top: 20px !important;
+    border: 1px solid #e0e0e0 !important;
+}
+
+.empty-chat-groups .empty-icon {
+    width: 70px !important;
+    height: 70px !important;
+    background: #f5f7ff !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto 20px !important;
+}
+
+.empty-chat-groups .empty-icon i {
+    font-size: 30px !important;
+    color: #5c6bc0 !important;
+}
+
+.empty-chat-groups h3 {
+    color: #3949ab !important;
+    font-size: 1.2rem !important;
+    margin-bottom: 10px !important;
+}
+
+.empty-chat-groups p {
+    color: #616161 !important;
+    font-size: 0.9rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 20px !important;
+}
+
+.join-event-btn {
+    background: #5c6bc0 !important;
+    color: white !important;
+    border: none !important;
+    padding: 10px 20px !important;
+    border-radius: 30px !important;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.join-event-btn:hover {
+    background: #3949ab !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 5px 15px rgba(92, 107, 192, 0.3) !important;
+}
+
+.join-event-btn i {
+    font-size: 0.9rem !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    .chat-group-item {
+        padding: 14px !important;
+    }
+    
+    .chat-group-item .group-name {
+        font-size: 0.95rem !important;
+    }
+    
+    .chat-group-item .last-message {
+        font-size: 0.8rem !important;
+        -webkit-line-clamp: 1 !important;
+    }
+    
+    .empty-chat-groups {
+        padding: 20px 15px !important;
+    }
+    
+    .empty-chat-groups .empty-icon {
+        width: 60px !important;
+        height: 60px !important;
+    }
+    
+    .empty-chat-groups .empty-icon i {
+        font-size: 24px !important;
+    }
+} 

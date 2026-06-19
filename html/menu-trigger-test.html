@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Trigger Demo - Test Tái Sử Dụng</title>
+    
+    <!-- Import CSS cho menu-trigger -->
+    <link rel="stylesheet" href="../css/menu-trigger.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* Basic header styles */
+        .demo-header {
+            background: #1e88e5;
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+        
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .demo-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        /* Main content */
+        .demo-content {
+            margin-top: 80px;
+            padding: 2rem;
+            min-height: 200vh;
+        }
+        
+        .demo-section {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+        
+        .demo-section h1 {
+            color: #1e88e5;
+            margin-bottom: 1rem;
+        }
+        
+        .demo-section h2 {
+            color: #333;
+            margin: 2rem 0 1rem;
+        }
+        
+        .demo-section p {
+            margin-bottom: 1rem;
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .feature-list {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .feature-list ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 0.5rem 0;
+            color: #444;
+        }
+        
+        .feature-list li::before {
+            content: "✓";
+            color: #1e88e5;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        /* Basic navbar styles cho demo */
+        .navbar-links {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+        }
+        
+        .navbar-link a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        .navbar-link a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Demo Header với Menu Trigger -->
+    <header class="demo-header">
+        <div class="demo-container">
+            <div class="demo-logo">
+                <i class="fas fa-code"></i> Menu Trigger Demo
+            </div>
+            
+            <!-- Menu trigger button -->
+            <a class='menu-trigger'>
+                <span>Menu</span>
+            </a>
+            
+            <!-- Navbar links container -->
+            <div class="navbar-links-container">
+                <ul class="navbar-links">
+                    <li class="navbar-link"><a href="#home">Trang Chủ</a></li>
+                    <li class="navbar-link"><a href="#about">Giới Thiệu</a></li>
+                    <li class="navbar-link"><a href="#services">Dịch Vụ</a></li>
+                    <li class="navbar-link"><a href="#contact">Liên Hệ</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="demo-content">
+        <div class="demo-section">
+            <h1>🎯 Demo Menu Trigger</h1>
+            <p>Đây là trang demo để test menu-trigger đã được tách thành các file riêng biệt và có thể tái sử dụng.</p>
+            
+            <h2>📱 Cách Test</h2>
+            <div class="feature-list">
+                <ul>
+                    <li><strong>Desktop:</strong> Menu hiển thị ngang bình thường</li>
+                    <li><strong>Mobile/Tablet:</strong> Thu nhỏ cửa sổ xuống dưới 992px để thấy hamburger menu</li>
+                    <li><strong>Click hamburger:</strong> Menu slide từ bên phải vào</li>
+                    <li><strong>Animation:</strong> Hamburger icon chuyển thành X khi mở</li>
+                    <li><strong>ESC key:</strong> Nhấn ESC để đóng menu</li>
+                    <li><strong>Click outside:</strong> Click bên ngoài menu để đóng</li>
+                </ul>
+            </div>
+            
+            <h2>📁 Cấu Trúc Files</h2>
+            <div class="feature-list">
+                <ul>
+                    <li><strong>css/menu-trigger.css:</strong> Tất cả styles cho menu-trigger</li>
+                    <li><strong>javaScript/menu-trigger.js:</strong> Logic xử lý menu-trigger</li>
+                    <li><strong>Tái sử dụng:</strong> Chỉ cần import 2 file này và có HTML structure đúng</li>
+                </ul>
+            </div>
+            
+            <h2>🔧 HTML Structure Cần Thiết</h2>
+            <pre style="background: #f8f9fa; padding: 1rem; border-radius: 4px; overflow-x: auto;">
+&lt;!-- Menu trigger button --&gt;
+&lt;a class='menu-trigger'&gt;
+    &lt;span&gt;Menu&lt;/span&gt;
+&lt;/a&gt;
+
+&lt;!-- Navbar links container --&gt;
+&lt;div class="navbar-links-container"&gt;
+    &lt;ul class="navbar-links"&gt;
+        &lt;li class="navbar-link"&gt;&lt;a href="#"&gt;Link 1&lt;/a&gt;&lt;/li&gt;
+        &lt;li class="navbar-link"&gt;&lt;a href="#"&gt;Link 2&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/div&gt;</pre>
+            
+            <h2>⚙️ Cấu Hình</h2>
+            <p>Menu-trigger có thể được cấu hình với các options:</p>
+            <div class="feature-list">
+                <ul>
+                    <li><strong>mobileBreakpoint:</strong> Ngưỡng responsive (default: 992px)</li>
+                    <li><strong>vibrationDuration:</strong> Thời gian rung (default: 50ms)</li>
+                    <li><strong>closeOnEscape:</strong> Đóng khi nhấn ESC (default: true)</li>
+                    <li><strong>closeOnResize:</strong> Đóng khi resize (default: true)</li>
+                </ul>
+            </div>
+            
+            <h2>🎨 Themes</h2>
+            <p>Menu-trigger hỗ trợ custom themes và colors thông qua CSS variables và classes.</p>
+            
+            <h2>📺 JavaScript API</h2>
+            <div class="feature-list">
+                <ul>
+                    <li><strong>MenuTrigger.init():</strong> Khởi tạo</li>
+                    <li><strong>MenuTrigger.open():</strong> Mở menu</li>
+                    <li><strong>MenuTrigger.close():</strong> Đóng menu</li>
+                    <li><strong>MenuTrigger.toggle():</strong> Toggle menu</li>
+                    <li><strong>MenuTrigger.isOpen():</strong> Kiểm tra trạng thái</li>
+                    <li><strong>MenuTrigger.destroy():</strong> Cleanup</li>
+                </ul>
+            </div>
+            
+            <p>🎉 <strong>Scroll xuống để test thêm nội dung...</strong></p>
+            
+            <!-- Thêm nhiều nội dung để test scroll -->
+            <div style="height: 100vh; background: linear-gradient(45deg, #f0f8ff, #e6f3ff); display: flex; align-items: center; justify-content: center; margin: 2rem 0; border-radius: 8px;">
+                <h2 style="color: #1e88e5;">🚀 Menu hoạt động ngay cả khi scroll!</h2>
+            </div>
+        </div>
+    </main>
+
+    <!-- Import JavaScript cho menu-trigger -->
+    <script src="../javaScript/menu-trigger.js"></script>
+    
+    <!-- Demo script -->
+    <script>
+        // Listen to menu events
+        document.addEventListener('menuOpened', function(e) {
+            console.log('Menu opened:', e.detail);
+        });
+        
+        document.addEventListener('menuClosed', function(e) {
+            console.log('Menu closed:', e.detail);
+        });
+        
+        // Test API trong console
+        window.testMenuAPI = function() {
+            console.log('Testing Menu API...');
+            console.log('Is open:', MenuTrigger.isOpen());
+            console.log('Is initialized:', MenuTrigger.isInitialized());
+        };
+        
+        console.log('🎯 Menu Trigger Demo loaded!');
+        console.log('💡 Try: testMenuAPI() trong console để test API');
+        console.log('📱 Resize window để xem responsive behavior');
+    </script>
+</body>
+</html>

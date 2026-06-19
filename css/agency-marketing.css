@@ -1,0 +1,388 @@
+/* Agency Marketing CSS - Website Section Only */
+
+:root {
+    --primary-color: rgba(174, 87, 255, 1);
+    --text-dark: rgba(0, 0, 0, 1);
+    --text-gray: rgba(124, 124, 124, 1);
+    --bg-light: rgba(249, 249, 249, 1);
+    --border-color: rgba(194, 194, 194, 1);
+    --accent-blue: rgba(52, 78, 226, 1);
+    --accent-purple: rgba(101, 68, 255, 1);
+    --white: rgba(255, 255, 255, 1);
+}
+
+/* 
+ * Website Section Scoped Styles
+ * Tất cả các selector đều được prefix bằng .agency-marketing-section
+ * để đảm bảo không ảnh hưởng đến các phần khác
+ */
+.agency-marketing-section {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    font-family: 'Quicksand', sans-serif;
+    color: var(--text-dark);
+}
+
+.agency-marketing-section .container {
+    width: 100%;
+    max-width: 1232px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.agency-marketing-section .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: -15px;
+}
+
+.agency-marketing-section .col {
+    padding: 15px;
+}
+
+.agency-marketing-section .col-md-50 {
+    flex: 0 0 50%;
+    max-width: 50%;
+}
+
+.agency-marketing-section .col-md-33 {
+    flex: 0 0 33.33%;
+    max-width: 33.33%;
+}
+
+/* Spacing Elements */
+.agency-marketing-section .spacer-10 {
+    height: 10px;
+}
+
+.agency-marketing-section .spacer-14 {
+    height: 14px;
+}
+
+.agency-marketing-section .spacer-24 {
+    height: 24px;
+}
+
+.agency-marketing-section .spacer-40 {
+    height: 40px;
+}
+
+/* Typography */
+.agency-marketing-section h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.agency-marketing-section h5 {
+    font-size: 18px;
+    line-height: 1.4;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.agency-marketing-section p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.agency-marketing-section .text-center {
+    text-align: center;
+}
+
+.agency-marketing-section .subtitle {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.agency-marketing-section .description {
+    color: #333;
+}
+
+.agency-marketing-section .section-title {
+    font-size: 32px;
+    line-height: 1.3;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+/* Website Section */
+.agency-marketing-section .website-section {
+    background-image: url('https://lh3.googleusercontent.com/AdLfMS-rZNsSGt7IEQ4j2wF2ZtUgVi729qRR067VWPLheRsH5MsJDxnCHenmZr3GWnd3eW1OrpUkWu0cUn-ImEA6ukmFRIwW');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    padding: 50px 16px;
+    color: var(--white);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Loại bỏ background khi sử dụng Portfolio background */
+.agency-marketing-section.agency-no-bg .website-section {
+    background-image: none;
+    background: transparent;
+    padding: 30px 16px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Đảm bảo nội dung hiển thị rõ trên Portfolio background */
+.agency-marketing-section.agency-no-bg .website-section .container {
+    position: relative;
+    z-index: 11;
+}
+
+/* Section title sử dụng font từ about-section */
+.agency-marketing-section.agency-no-bg .section-title {
+    color: #2a2a2a;
+    font-family: 'Poppins', sans-serif;
+    font-size: 35px;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+    text-transform: capitalize;
+}
+
+.agency-marketing-section.agency-no-bg .subtitle {
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    color: #4da6e7;
+    display: inline-block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.agency-marketing-section.agency-no-bg .description {
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    color: #2a2a2a;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    line-height: 30px;
+    font-weight: 300;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.agency-marketing-section .website-image {
+    width: 90%;
+    height: auto;
+    min-height: 400px;
+    display: block;
+    margin: 0 auto;
+    object-fit: cover;
+}
+
+/* Animation styles */
+/* Animation for left-to-right slide */
+.agency-marketing-section .animate-image {
+    opacity: 0;
+    transform: translateX(-100px);
+    transition: all 1.2s cubic-bezier(0.17, 0.67, 0.43, 0.99);
+}
+
+.agency-marketing-section .animate-image.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Animation for fade in from behind */
+.agency-marketing-section .animate-content {
+    perspective: 1000px;
+}
+
+.agency-marketing-section .animate-item {
+    opacity: 0;
+    transform: translateZ(-100px) scale(0.9);
+    transform-origin: center;
+    transition: all 0.8s cubic-bezier(0.17, 0.85, 0.43, 0.99);
+}
+
+.agency-marketing-section .animate-content .animate-item:nth-child(1) {
+    transition-delay: 0.2s;
+}
+
+.agency-marketing-section .animate-content .animate-item:nth-child(2) {
+    transition-delay: 0.4s;
+}
+
+.agency-marketing-section .animate-content .animate-item:nth-child(3) {
+    transition-delay: 0.6s;
+}
+
+.agency-marketing-section .animate-content .animate-item:nth-child(4) {
+    transition-delay: 0.8s;
+}
+
+.agency-marketing-section .animate-item.visible {
+    opacity: 1;
+    transform: translateZ(0) scale(1);
+}
+
+/* Biểu đồ tệ nạn xã hội */
+.agency-marketing-section .chart-container {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 24px;
+    width: 100%;
+    margin: 0 auto;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transform: translateZ(0);
+}
+
+.agency-marketing-section .chart-container:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+    transition: box-shadow 0.3s ease;
+}
+
+/* Bỏ nền chart khi sử dụng Portfolio background */
+.agency-marketing-section.agency-no-bg .chart-container {
+    background-color: transparent;
+    backdrop-filter: none;
+    border: none;
+    box-shadow: none;
+    padding: 20px 0;
+}
+
+.agency-marketing-section.agency-no-bg .chart-container:hover {
+    box-shadow: none;
+}
+
+.agency-marketing-section .chart-canvas-container {
+    height: 320px;
+    position: relative;
+    margin: 10px 0 25px;
+}
+
+.agency-marketing-section .chart-title {
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.agency-marketing-section .chart-legend {
+    text-align: center;
+    color: var(--white);
+    margin-top: 15px;
+    font-size: 13px;
+    background-color: rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Bỏ nền legend khi sử dụng Portfolio background - sử dụng màu từ about-section */
+.agency-marketing-section.agency-no-bg .chart-legend {
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid #4da6e7;
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+    color: #2a2a2a;
+}
+
+.agency-marketing-section.agency-no-bg .chart-source {
+    color: #afafaf;
+}
+
+/* Chart title sử dụng font từ about-section, không có khung */
+.agency-marketing-section.agency-no-bg .chart-title {
+    color: #2a2a2a;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    display: block;
+    text-align: center;
+    margin: 0 auto 20px auto;
+    border: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.agency-marketing-section .chart-source {
+    font-style: italic;
+    font-size: 12px;
+    margin-top: 10px;
+    text-align: right;
+    opacity: 0.85;
+    padding-right: 5px;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .agency-marketing-section .col-xs-100 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .agency-marketing-section h1 {
+        font-size: 36px;
+    }
+    
+    .agency-marketing-section .section-title {
+        font-size: 28px;
+    }
+    
+    .agency-marketing-section.agency-no-bg .section-title {
+        font-size: 28px;
+    }
+    
+    .agency-marketing-section .website-section {
+        padding: 30px 16px;
+    }
+    
+    .agency-marketing-section .chart-canvas-container {
+        height: 250px;
+    }
+    
+    /* Mobile styles cho agency-no-bg */
+    .agency-marketing-section.agency-no-bg .website-section {
+        padding: 20px 16px;
+    }
+    
+    .agency-marketing-section.agency-no-bg .description {
+        padding: 0;
+        font-size: 14px;
+        line-height: 26px;
+    }
+    
+    .agency-marketing-section.agency-no-bg .chart-title {
+        font-size: 16px;
+        padding: 0;
+        margin-bottom: 15px;
+    }
+    
+    .agency-marketing-section.agency-no-bg .chart-legend {
+        font-size: 12px;
+        padding: 10px;
+        background-color: rgba(255, 255, 255, 0.98);
+    }
+    
+    .agency-marketing-section.agency-no-bg .chart-title {
+        background-color: transparent;
+        border: none;
+    }
+    
+    /* Responsive cho ảnh trên mobile */
+    .agency-marketing-section .website-image {
+        width: 85%;
+        min-height: 280px;
+    }
+} 

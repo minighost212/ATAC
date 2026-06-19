@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Airplane Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+        
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+        }
+        
+        /* Simple Airplane Animation */
+        .airplane-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+            border: 2px solid rgba(255, 0, 0, 0.3);
+        }
+        
+        .airplane-main {
+            position: absolute;
+            width: 160px;
+            height: 110px;
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+            filter: drop-shadow(0 8px 25px rgba(0, 0, 0, 0.3));
+            animation: airplane-flight-right-to-left 18s ease-in-out infinite;
+            animation-delay: 2s;
+            z-index: 10;
+            border: 2px solid rgba(0, 255, 0, 0.5);
+        }
+        
+        .airplane-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: brightness(1.1) contrast(1.2) saturate(1.3);
+        }
+        
+                 .airplane-propeller {
+             position: absolute;
+             left: -12px;
+             top: 50%;
+             width: 20px;
+             height: 20px;
+            transform: translateY(-50%);
+            z-index: 11;
+            opacity: 1;
+        }
+        
+        .airplane-propeller::before {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 2px;
+            background: rgba(200, 200, 200, 0.8);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 1px;
+            animation: propeller-spin 0.05s linear infinite;
+        }
+        
+        .airplane-propeller::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 16px;
+            background: rgba(200, 200, 200, 0.8);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 1px;
+            animation: propeller-spin 0.05s linear infinite;
+        }
+        
+        @keyframes propeller-spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        @keyframes airplane-flight-right-to-left {
+            0% {
+                right: -150px;
+                top: 60%;
+                transform: scale(0.8) rotate(-5deg);
+                opacity: 0;
+            }
+            
+            10% {
+                opacity: 1;
+                transform: scale(0.9) rotate(0deg);
+            }
+            
+            25% {
+                right: 75%;
+                top: 55%;
+                transform: scale(1) rotate(2deg);
+                opacity: 1;
+            }
+            
+            50% {
+                right: 50%;
+                top: 50%;
+                transform: scale(1.1) rotate(0deg);
+                opacity: 1;
+            }
+            
+            75% {
+                right: 25%;
+                top: 45%;
+                transform: scale(1) rotate(-2deg);
+                opacity: 1;
+            }
+            
+            90% {
+                right: 10%;
+                top: 40%;
+                transform: scale(0.9) rotate(-5deg);
+                opacity: 0.8;
+            }
+            
+            100% {
+                right: 110%;
+                top: 35%;
+                transform: scale(0.8) rotate(-10deg);
+                opacity: 0;
+            }
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff6b9d;
+            font-size: 20px;
+            opacity: 1;
+            z-index: 7;
+            animation: heart-drop 4s ease-out forwards;
+        }
+        
+        @keyframes heart-drop {
+            0% {
+                opacity: 1;
+                transform: translateY(0px) rotate(0deg) scale(1);
+            }
+            
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(360deg) scale(0.5);
+            }
+        }
+        
+        .heart-rain-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 6;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>🛩️ Simple Airplane Test</h1>
+            <p>Máy bay bay từ phải qua trái</p>
+        </div>
+        
+        <!-- Manual Airplane Container -->
+        <div class="airplane-container">
+            <div class="airplane-main">
+                <img src="maybay.svg" alt="Máy bay" class="airplane-svg">
+                <div class="airplane-propeller"></div>
+            </div>
+            <div class="heart-rain-container"></div>
+        </div>
+    </div>
+
+    <script>
+        console.log('🚀 Simple test page loaded');
+        
+        // Simple heart dropping
+        function dropHeart() {
+            const container = document.querySelector('.heart-rain-container');
+            if (!container) return;
+            
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '❤️';
+            
+            // Random position
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = '0px';
+            
+            container.appendChild(heart);
+            
+            // Remove after animation
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.parentNode.removeChild(heart);
+                }
+            }, 4000);
+            
+            console.log('💕 Heart dropped');
+        }
+        
+        // Drop hearts periodically
+        setInterval(dropHeart, 500);
+        
+        // Check if airplane is visible
+        setTimeout(() => {
+            const airplane = document.querySelector('.airplane-main');
+            if (airplane) {
+                console.log('✅ Airplane found:', airplane);
+                const rect = airplane.getBoundingClientRect();
+                console.log('📍 Airplane position:', rect);
+            } else {
+                console.log('❌ Airplane not found');
+            }
+        }, 2000);
+    </script>
+</body>
+</html> 

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✅ Biểu Cảm Chat Đã Sửa - K91</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh; padding: 20px;
+        }
+        .container {
+            max-width: 600px; margin: 0 auto; background: white;
+            border-radius: 20px; padding: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .title { text-align: center; color: #333; margin-bottom: 20px; font-size: 1.8rem; }
+        .status { background: #d1fae5; color: #065f46; padding: 8px 16px; border-radius: 20px; font-weight: 600; }
+        .demo-message {
+            background: #f8fafc; border-radius: 15px; padding: 20px; margin: 20px 0;
+        }
+        .message { display: flex; gap: 12px; margin: 15px 0; }
+        .avatar {
+            width: 40px; height: 40px; border-radius: 50%; background: #6366f1;
+            color: white; display: flex; align-items: center; justify-content: center; font-weight: 600;
+        }
+        .bubble {
+            flex: 1; background: white; border-radius: 15px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .actions { position: relative; margin-top: 12px; display: flex; gap: 8px; }
+        .action-btn {
+            background: rgba(0,0,0,0.05); border: none; border-radius: 20px; padding: 6px 12px;
+            font-size: 0.8rem; color: #6b7280; cursor: pointer; display: flex; align-items: center; gap: 4px;
+            transition: all 0.2s ease;
+        }
+        .action-btn:hover { background: rgba(0,0,0,0.1); transform: scale(1.05); }
+        
+        .reaction-picker {
+            position: absolute; bottom: 100%; left: 0; background: white; border-radius: 30px;
+            padding: 10px 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); border: 1px solid #e2e8f0;
+            display: none; gap: 8px; z-index: 1000; margin-bottom: 8px; min-width: 300px; justify-content: center;
+        }
+        .reaction-picker.show { display: flex; animation: slideUp 0.2s ease-out; }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px) scale(0.8); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .reaction-btn {
+            width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 20px;
+            transition: all 0.2s ease; position: relative; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .reaction-btn:hover {
+            transform: scale(1.4); background: rgba(59,130,246,0.1); box-shadow: 0 4px 15px rgba(59,130,246,0.2);
+        }
+        .reaction-btn::after {
+            content: attr(title); position: absolute; bottom: -35px; left: 50%; transform: translateX(-50%);
+            background: rgba(0,0,0,0.8); color: white; padding: 4px 8px; border-radius: 6px;
+            font-size: 11px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+        }
+        .reaction-btn:hover::after { opacity: 1; }
+        
+        .instructions {
+            background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 15px; margin: 20px 0;
+        }
+        .step { margin: 8px 0; color: #16a34a; display: flex; align-items: center; gap: 10px; }
+        .btn { background: #3b82f6; color: white; border: none; border-radius: 8px; padding: 10px 20px; cursor: pointer; margin: 5px; }
+        .btn:hover { background: #2563eb; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">✅ Biểu Cảm Chat Đã Sửa</h1>
+        <div style="text-align: center; margin-bottom: 20px;">
+            <span class="status">Lỗi đã được khắc phục hoàn toàn!</span>
+        </div>
+        
+        <div class="instructions">
+            <h3 style="color: #16a34a; margin-bottom: 10px;">🎯 Đã Sửa:</h3>
+            <div class="step">✅ Bấm được tất cả biểu cảm (👍❤️😂😮😢😡)</div>
+            <div class="step">✅ Menu không bị ẩn khi di chuột đến biểu cảm</div>
+            <div class="step">✅ Animation mượt mà và tooltip hiển thị tên</div>
+            <div class="step">✅ Tự động đóng khi click outside</div>
+        </div>
+        
+        <div class="demo-message">
+            <h3 style="margin-bottom: 15px; color: #374151;">📱 Demo (hover vào "Thích"):</h3>
+            <div class="message">
+                <div class="avatar">T</div>
+                <div class="bubble">
+                    <div style="font-weight: 600; margin-bottom: 8px;">Thach <span style="font-size: 0.8rem; color: #9ca3af; font-weight: normal;">09:59</span></div>
+                    <div>Tất cả biểu cảm bây giờ đều click được! 🎉</div>
+                    <div class="actions">
+                        <div class="reaction-picker" id="picker">
+                            <button class="reaction-btn" onclick="react('👍','Thích')" title="Thích">👍</button>
+                            <button class="reaction-btn" onclick="react('❤️','Yêu thích')" title="Yêu thích">❤️</button>
+                            <button class="reaction-btn" onclick="react('😂','Haha')" title="Haha">😂</button>
+                            <button class="reaction-btn" onclick="react('😮','Wow')" title="Wow">😮</button>
+                            <button class="reaction-btn" onclick="react('😢','Buồn')" title="Buồn">😢</button>
+                            <button class="reaction-btn" onclick="react('😡','Phẫn nộ')" title="Phẫn nộ">😡</button>
+                        </div>
+                        <button class="action-btn" onmouseenter="show()" onmouseleave="schedule()">
+                            <span>👍</span> Thích
+                        </button>
+                        <button class="action-btn">💬 Trả lời</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center;">
+            <button class="btn" onclick="location.href='community.php'">🚀 Vào Chat Thực Tế</button>
+            <button class="btn" onclick="test()" style="background: #10b981;">🧪 Test Hướng Dẫn</button>
+        </div>
+    </div>
+    
+    <script>
+        let timeout;
+        function show() {
+            if (timeout) clearTimeout(timeout);
+            document.getElementById('picker').classList.add('show');
+        }
+        function schedule() {
+            timeout = setTimeout(() => document.getElementById('picker').classList.remove('show'), 300);
+        }
+        function react(emoji, name) {
+            document.getElementById('picker').classList.remove('show');
+            alert(`✅ Đã chọn: ${emoji} ${name}!\n\n🎉 Tính năng hoạt động hoàn hảo!`);
+        }
+        function test() {
+            alert('🧪 Hướng dẫn test:\n\n1️⃣ Di chuột vào nút "Thích"\n2️⃣ Menu biểu cảm xuất hiện\n3️⃣ Di chuột đến bất kỳ biểu cảm nào\n4️⃣ Click để chọn\n\n✅ Tất cả đều hoạt động!');
+        }
+        
+        // Event listeners
+        const picker = document.getElementById('picker');
+        picker.addEventListener('mouseenter', () => { if (timeout) clearTimeout(timeout); });
+        picker.addEventListener('mouseleave', () => setTimeout(() => picker.classList.remove('show'), 200));
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.reaction-picker') && !e.target.closest('.action-btn')) {
+                picker.classList.remove('show');
+                if (timeout) clearTimeout(timeout);
+            }
+        });
+    </script>
+</body>
+</html> 

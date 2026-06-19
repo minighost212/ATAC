@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Theft Test</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/theft_robbery_info.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        .test-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+        }
+        .test-result {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simple Theft Test</h1>
+    
+    <button class="test-btn" onclick="testData()">Test Data</button>
+    <button class="test-btn" onclick="testInit()">Test Init</button>
+    <button class="test-btn" onclick="openTheftMenu()">Open Menu</button>
+    
+    <div id="test-results"></div>
+    
+    <script src="../javaScript/theft_robbery_info.js"></script>
+    <script>
+        function testData() {
+            const resultsDiv = document.getElementById('test-results');
+            let html = '<div class="test-result"><h3>Data Test Results:</h3>';
+            
+            // Test if data exists
+            if (typeof theftRobberyData !== 'undefined') {
+                html += '<p>✅ theftRobberyData exists</p>';
+                
+                // Test theft types
+                if (theftRobberyData.theftTypes && theftRobberyData.theftTypes.length > 0) {
+                    html += `<p>✅ ${theftRobberyData.theftTypes.length} theft types found</p>`;
+                    
+                    theftRobberyData.theftTypes.forEach((type, index) => {
+                        html += `<p><strong>${type.name}:</strong></p>`;
+                        if (type.prevention && type.prevention.length > 0) {
+                            html += `<p>✅ ${type.prevention.length} prevention methods</p>`;
+                            html += '<ul>';
+                            type.prevention.forEach(method => {
+                                html += `<li>${method}</li>`;
+                            });
+                            html += '</ul>';
+                        } else {
+                            html += '<p>❌ No prevention methods found</p>';
+                        }
+                    });
+                } else {
+                    html += '<p>❌ No theft types found</p>';
+                }
+                
+                // Test robbery types
+                if (theftRobberyData.robberyTypes && theftRobberyData.robberyTypes.length > 0) {
+                    html += `<p>✅ ${theftRobberyData.robberyTypes.length} robbery types found</p>`;
+                    
+                    theftRobberyData.robberyTypes.forEach((type, index) => {
+                        html += `<p><strong>${type.name}:</strong></p>`;
+                        if (type.prevention && type.prevention.length > 0) {
+                            html += `<p>✅ ${type.prevention.length} prevention methods</p>`;
+                            html += '<ul>';
+                            type.prevention.forEach(method => {
+                                html += `<li>${method}</li>`;
+                            });
+                            html += '</ul>';
+                        } else {
+                            html += '<p>❌ No prevention methods found</p>';
+                        }
+                    });
+                } else {
+                    html += '<p>❌ No robbery types found</p>';
+                }
+                
+            } else {
+                html += '<p>❌ theftRobberyData not found</p>';
+            }
+            
+            html += '</div>';
+            resultsDiv.innerHTML = html;
+        }
+        
+        function testInit() {
+            const resultsDiv = document.getElementById('test-results');
+            let html = '<div class="test-result"><h3>Init Test Results:</h3>';
+            
+            // Check if container exists
+            const container = document.querySelector('.theft-menu-container');
+            if (container) {
+                html += '<p>✅ Theft menu container found</p>';
+                
+                // Check for grids
+                const theftGrid = document.getElementById('theft-types-grid');
+                const robberyGrid = document.getElementById('robbery-types-grid');
+                
+                if (theftGrid) {
+                    html += `<p>✅ Theft grid found with ${theftGrid.children.length} items</p>`;
+                    
+                    // Check for prevention sections
+                    const preventionSections = theftGrid.querySelectorAll('.prevention-section');
+                    html += `<p>Prevention sections in theft grid: ${preventionSections.length}</p>`;
+                    
+                    if (preventionSections.length > 0) {
+                        html += '<p>✅ Prevention sections found!</p>';
+                        
+                        // Show first prevention section content
+                        const firstSection = preventionSections[0];
+                        const preventionList = firstSection.querySelector('.prevention-list');
+                        if (preventionList) {
+                            html += `<p>First prevention section has ${preventionList.children.length} items:</p>`;
+                            html += '<ul>';
+                            Array.from(preventionList.children).forEach(item => {
+                                html += `<li>${item.textContent}</li>`;
+                            });
+                            html += '</ul>';
+                        }
+                    } else {
+                        html += '<p>❌ No prevention sections found in theft grid</p>';
+                    }
+                } else {
+                    html += '<p>❌ Theft grid not found</p>';
+                }
+                
+                if (robberyGrid) {
+                    html += `<p>✅ Robbery grid found with ${robberyGrid.children.length} items</p>`;
+                    
+                    // Check for prevention sections
+                    const preventionSections = robberyGrid.querySelectorAll('.prevention-section');
+                    html += `<p>Prevention sections in robbery grid: ${preventionSections.length}</p>`;
+                } else {
+                    html += '<p>❌ Robbery grid not found</p>';
+                }
+                
+            } else {
+                html += '<p>❌ Theft menu container not found</p>';
+            }
+            
+            html += '</div>';
+            resultsDiv.innerHTML = html;
+        }
+        
+        // Auto-run tests
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                testData();
+                setTimeout(() => {
+                    testInit();
+                }, 500);
+            }, 1000);
+        });
+    </script>
+</body>
+</html> 

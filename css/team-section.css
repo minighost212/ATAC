@@ -1,0 +1,305 @@
+/* 
+CSS riêng cho Team Section 
+Chỉ áp dụng cho phần có class team-section-wrapper
+*/
+
+.team-section-wrapper {
+  font-family: 'Open Sans', sans-serif;
+}
+
+.team-section-wrapper * {
+  box-sizing: border-box;
+}
+
+/* Section Base - từ 561/style.css */
+.team-section-wrapper .section {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    padding: 70px 0;
+}
+
+.team-section-wrapper .section.wb {
+    background-color: #ffffff;
+}
+
+/* Section Title - từ 561/style.css */
+.team-section-wrapper .section-title {
+    display: block;
+    position: relative;
+    margin-bottom: 60px;
+}
+
+.team-section-wrapper .section-title p {
+    color: #999;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 23px;
+    margin: 0;
+}
+
+.team-section-wrapper .section-title h3 {
+    font-size: 38px;
+    font-weight: 500;
+    line-height: 62px;
+    margin: 0 0 25px;
+    padding: 0;
+    text-transform: none;
+}
+
+.team-section-wrapper .text-center {
+    text-align: center;
+}
+
+/* Our Team Styles - từ 561/style.css */
+.team-section-wrapper .our-team {
+    text-align: center;
+    width: 100%;
+    min-width: 250px;
+}
+
+.team-section-wrapper .our-team .pic {
+    border-top: none;
+    border-bottom: 5px solid #28a9e2;
+    border-radius: 50% 50% 0 50%;
+    overflow: hidden;
+    transition: all 0.5s ease 0s;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 20px;
+    position: relative;
+}
+
+.team-section-wrapper .our-team:hover .pic {    
+    border-bottom-color: #1c142b;
+    border-radius: 0 50%;
+}
+
+.team-section-wrapper .our-team .pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.5s ease 0s;
+}
+
+.team-section-wrapper .our-team .team-content { 
+    padding: 20px 0; 
+}
+
+.team-section-wrapper .our-team .title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #28a9e2;
+    text-transform: uppercase;
+    margin: 0 0 5px 0;
+}
+
+.team-section-wrapper .our-team .post {
+    display: block;
+    font-size: 17px;
+    color: #878484;
+    text-transform: capitalize;
+    margin-bottom: 10px;
+}
+
+.team-section-wrapper .our-team .social {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.team-section-wrapper .our-team .social li { 
+    display: inline-block; 
+}
+
+.team-section-wrapper .our-team .social li a {
+    display: block;
+    width: 35px;
+    height: 35px;
+    line-height: 35px;
+    border-radius: 50%;
+    border: 1px solid #28a9e2;
+    background: #fff;
+    font-size: 17px;
+    color: #28a9e2;
+    text-align: center;
+    transition: all 0.5s ease 0s;
+    text-decoration: none;
+}
+
+.team-section-wrapper .our-team:hover .social li a {
+    background: #1c142b;
+    color: #fff;
+}
+
+/* Bootstrap Grid Classes */
+.team-section-wrapper .container {
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+@media (min-width: 576px) {
+    .team-section-wrapper .container {
+        max-width: 540px;
+    }
+}
+
+@media (min-width: 768px) {
+    .team-section-wrapper .container {
+        max-width: 750px;
+    }
+}
+
+@media (min-width: 992px) {
+    .team-section-wrapper .container {
+        max-width: 850px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .team-section-wrapper .container {
+        max-width: 900px;
+    }
+}
+
+.team-section-wrapper .row {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-right: -8px;
+    margin-left: -8px;
+    justify-content: center;
+}
+
+/* Force 3 columns on desktop */
+@media (min-width: 992px) {
+    .team-section-wrapper .row {
+        -ms-flex-wrap: nowrap;
+        flex-wrap: nowrap;
+        justify-content: center;
+    }
+}
+
+.team-section-wrapper .col-md-4 {
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 22%;
+    flex: 0 0 22%;
+    max-width: 22%;
+    position: relative;
+    width: 100%;
+    min-height: 1px;
+    padding-right: 8px;
+    padding-left: 8px;
+}
+
+.team-section-wrapper .col-sm-6 {
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 50%;
+    flex: 0 0 50%;
+    max-width: 50%;
+}
+
+/* Responsive - Đảm bảo 3 columns trên desktop (compact) */
+@media (min-width: 992px) {
+    .team-section-wrapper .col-md-4 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 22%;
+        flex: 0 0 22%;
+        max-width: 22%;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    .team-section-wrapper .col-md-4 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 50%;
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+    
+    .team-section-wrapper .our-team { 
+        margin-bottom: 30px; 
+    }
+}
+
+@media (max-width: 767px) {
+    .team-section-wrapper .col-md-4,
+    .team-section-wrapper .col-sm-6 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 100%;
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    
+    .team-section-wrapper .our-team { 
+        margin-bottom: 30px; 
+    }
+    
+    .team-section-wrapper .section-title h3 {
+        font-size: 32px;
+        line-height: 40px;
+    }
+    
+    .team-section-wrapper .section-title p {
+        font-size: 16px;
+        line-height: 22px;
+        padding: 0 20px;
+    }
+    
+    .team-section-wrapper .section {
+        padding: 50px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .team-section-wrapper .section-title h3 {
+        font-size: 28px;
+        line-height: 36px;
+    }
+    
+    .team-section-wrapper .our-team .title {
+        font-size: 20px;
+    }
+    
+    .team-section-wrapper .our-team .post {
+        font-size: 15px;
+    }
+    
+    .team-section-wrapper .our-team .social li a {
+        width: 32px;
+        height: 32px;
+        line-height: 32px;
+        font-size: 15px;
+    }
+    
+    .team-section-wrapper .our-team .pic {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+/* Additional styling to ensure proper layout */
+.team-section-wrapper .col-md-4.col-sm-6 {
+    margin-bottom: 0;
+}
+
+@media (min-width: 992px) {
+    .team-section-wrapper .col-md-4.col-sm-6 {
+        margin-bottom: 0 !important;
+    }
+    
+    /* Compact layout - 3 members close together */
+    .team-section-wrapper .row {
+        max-width: 750px;
+        margin: 0 auto;
+    }
+    
+    .team-section-wrapper .our-team {
+        margin: 0 auto;
+    }
+}

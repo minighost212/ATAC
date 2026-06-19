@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WellNet - Vì Cộng Đồng Khỏe Mạnh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/airplane.css">
+    <style>
+        :root {
+            --primary-color: #1a9ad7;
+            --secondary-color: #e67e5a;
+            --text-color: #ffffff;
+            --dark-text: #333333;
+            --light-bg: #f5f5f5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            background-color: var(--primary-color);
+            color: var(--text-color);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header styles */
+        header {
+            padding: 20px 0;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 2rem;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-menu li {
+            margin-left: 30px;
+        }
+        
+        .nav-menu a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-menu a:hover {
+            opacity: 0.8;
+        }
+        
+        .cta-button {
+            background-color: var(--text-color);
+            color: var(--primary-color);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Hero section styles */
+        .hero {
+            position: relative;
+            padding: 80px 0;
+            min-height: calc(100vh - 100px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .announcement {
+            background-color: rgba(0, 0, 0, 0.2);
+            color: var(--text-color);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            max-width: max-content;
+        }
+        
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            line-height: 1.1;
+            max-width: 800px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+        
+        .email-form {
+            display: flex;
+            max-width: 500px;
+            background-color: var(--text-color);
+            border-radius: 50px;
+            overflow: hidden;
+            margin-bottom: 50px;
+        }
+        
+        .email-input {
+            flex: 1;
+            padding: 15px 25px;
+            border: none;
+            font-size: 1rem;
+            font-family: 'Nunito', sans-serif;
+        }
+        
+        .email-input:focus {
+            outline: none;
+        }
+        
+        .submit-button {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            border: none;
+            padding: 15px 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .submit-button:hover {
+            background-color: #d86a46;
+        }
+        
+        .submit-button i {
+            margin-left: 10px;
+        }
+        
+        /* Farm illustration */
+        .farm-illustration {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50vh;
+            z-index: 1;
+        }
+        
+        /* Decorative elements */
+        .cloud {
+            position: absolute;
+            z-index: 1;
+        }
+        
+        .cloud-1 {
+            top: 15%;
+            left: 10%;
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .cloud-2 {
+            top: 30%;
+            right: 15%;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Farm elements */
+        .barn {
+            position: absolute;
+            bottom: 20%;
+            left: 10%;
+            width: 300px;
+            height: 250px;
+            background-color: #c63d3d;
+            border-radius: 10px;
+            z-index: 2;
+        }
+        
+        .barn-roof {
+            position: absolute;
+            top: -50px;
+            left: -20px;
+            width: 340px;
+            height: 100px;
+            background-color: #9e2b2b;
+            clip-path: polygon(0 100%, 50% 0, 100% 100%);
+        }
+        
+        .barn-door {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 120px;
+            background-color: #e6c35a;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .tractor {
+            position: absolute;
+            bottom: 15%;
+            left: 35%;
+            z-index: 3;
+        }
+        
+        .fields {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60%;
+            height: 30%;
+            background: linear-gradient(to right, #8dc63f, #c6b93f);
+            z-index: 2;
+            transform: perspective(500px) rotateX(30deg);
+        }
+        
+        .field-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(0,0,0,0.1) 20px, rgba(0,0,0,0.1) 40px);
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 4rem;
+            }
+            
+            .barn {
+                left: 5%;
+                width: 250px;
+                height: 200px;
+            }
+            
+            .barn-roof {
+                width: 290px;
+                top: -40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-menu {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            .nav-menu li:first-child {
+                margin-left: 0;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+                text-align: center;
+                margin: 0 auto 30px;
+            }
+            
+            .hero-subtitle {
+                text-align: center;
+                margin: 0 auto 40px;
+            }
+            
+            .email-form {
+                margin: 0 auto 50px;
+            }
+            
+            .announcement {
+                margin: 0 auto 30px;
+            }
+            
+            .barn {
+                display: none;
+            }
+            
+            .tractor {
+                left: 10%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .email-form {
+                flex-direction: column;
+                border-radius: 20px;
+            }
+            
+            .email-input {
+                width: 100%;
+                padding: 15px;
+                text-align: center;
+            }
+            
+            .submit-button {
+                width: 100%;
+                justify-content: center;
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .tractor {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">WellNet</a>
+                <ul class="nav-menu">
+                    <li><a href="#">Trang Chủ</a></li>
+                    <li><a href="#">Thông Tin</a></li>
+                    <li><a href="#">Trải Nghiệm</a></li>
+                    <li><a href="#">Hỗ Trợ</a></li>
+                </ul>
+                <button class="cta-button">Đăng Nhập</button>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <div class="announcement">CHÚNG TÔI NHẬN ĐƯỢC TÀI TRỢ 15 TỶ ĐỒNG</div>
+            <h1 class="hero-title">Đầu tư vào sức khỏe cộng đồng.</h1>
+            <p class="hero-subtitle">Đa dạng hóa với một tài sản mang lại lợi ích trung bình 15% hàng năm cho cộng đồng.</p>
+            
+            <form class="email-form">
+                <input type="email" class="email-input" placeholder="Email của bạn">
+                <button type="submit" class="submit-button">Bắt Đầu Ngay <i class="fas fa-arrow-right"></i></button>
+            </form>
+        </div>
+        
+        <!-- Decorative elements -->
+        <div class="cloud cloud-1">
+            <svg width="200" height="100" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 30C50 13.4315 63.4315 0 80 0H120C136.569 0 150 13.4315 150 30V30C166.569 30 180 43.4315 180 60V60C180 76.5685 166.569 90 150 90H50C33.4315 90 20 76.5685 20 60V60C20 43.4315 33.4315 30 50 30V30Z" fill="white" fill-opacity="0.8"/>
+            </svg>
+        </div>
+        
+        <div class="cloud cloud-2">
+            <svg width="150" height="80" viewBox="0 0 150 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M37.5 24C37.5 10.7452 48.2452 0 61.5 0H90C103.255 0 114 10.7452 114 24V24C127.255 24 138 34.7452 138 48V48C138 61.2548 127.255 72 114 72H37.5C24.2452 72 13.5 61.2548 13.5 48V48C13.5 34.7452 24.2452 24 37.5 24V24Z" fill="white" fill-opacity="0.8"/>
+            </svg>
+        </div>
+        
+        <!-- Farm illustration -->
+        <div class="farm-illustration">
+            <!-- Barn -->
+            <div class="barn">
+                <div class="barn-roof"></div>
+                <div class="barn-door"></div>
+            </div>
+            
+            <!-- Tractor -->
+            <div class="tractor">
+                <svg width="150" height="100" viewBox="0 0 150 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="40" width="70" height="30" rx="5" fill="#FF9933"/>
+                    <circle cx="30" cy="70" r="20" fill="#333333"/>
+                    <circle cx="30" cy="70" r="10" fill="#666666"/>
+                    <circle cx="100" cy="70" r="15" fill="#333333"/>
+                    <circle cx="100" cy="70" r="7" fill="#666666"/>
+                    <rect x="70" y="25" width="30" height="15" fill="#FF9933"/>
+                </svg>
+            </div>
+            
+            <!-- Fields -->
+            <div class="fields">
+                <div class="field-lines"></div>
+            </div>
+        </div>
+    </section>
+    
+    <script src="js/airplane.js"></script>
+    <script>
+        // Hiệu ứng parallax khi cuộn trang
+        window.addEventListener('scroll', function() {
+            const scrollY = window.scrollY;
+            
+            // Hiệu ứng parallax cho các phần tử
+            document.querySelector('.hero-title').style.transform = `translateY(${scrollY * 0.2}px)`;
+            document.querySelector('.hero-subtitle').style.transform = `translateY(${scrollY * 0.1}px)`;
+        });
+    </script>
+</body>
+</html>

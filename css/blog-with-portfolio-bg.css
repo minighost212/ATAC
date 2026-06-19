@@ -1,0 +1,55 @@
+/* 
+CSS để thêm Portfolio background cho Blog section
+Chỉ áp dụng cho phần có class blog-portfolio-wrapper
+*/
+
+.blog-portfolio-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Thêm decorative backgrounds từ Portfolio */
+.blog-portfolio-wrapper:before {
+  content: '';
+  background-image: url(../568/assets/images/portfolio-right-dec.jpg);
+  background-repeat: no-repeat;
+  position: absolute;
+  right: 0;
+  top: 0px;
+  width: 414px;
+  height: 861px;
+  z-index: 0;
+  opacity: 0.7; /* Làm mờ một chút để không che khuất nội dung */
+}
+
+.blog-portfolio-wrapper:after {
+  content: '';
+  background-image: url(../568/assets/images/portfolio-left-dec.jpg);
+  background-repeat: no-repeat;
+  position: absolute;
+  left: 0;
+  top: 0px;
+  width: 677px;
+  height: 759px;
+  z-index: 0;
+  opacity: 0.7; /* Làm mờ một chút để không che khuất nội dung */
+}
+
+/* Đảm bảo nội dung blog hiển thị trên background decorative */
+.blog-portfolio-wrapper > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Responsive: Ẩn decorative backgrounds trên mobile để tránh làm rối giao diện */
+@media (max-width: 768px) {
+  .blog-portfolio-wrapper:before,
+  .blog-portfolio-wrapper:after {
+    display: none;
+  }
+}
+
+/* Tùy chỉnh thêm để background hài hòa hơn */
+.blog-portfolio-wrapper {
+  background: linear-gradient(rgba(255,255,255,0.95), rgba(255,255,255,0.95));
+}

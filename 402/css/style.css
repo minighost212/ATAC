@@ -1,0 +1,439 @@
+/*--------------------------------------------------------------------- File Name: style.css ---------------------------------------------------------------------*/
+
+
+/*--------------------------------------------------------------------- import Fonts ---------------------------------------------------------------------*/
+
+@import url('https://fonts.googleapis.com/css?family=Rajdhani:300,400,500,600,700');
+@import url('https://fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i');
+
+/*****---------------------------------------- 1) font-family: 'Rajdhani', sans-serif;
+ 2) font-family: 'Poppins', sans-serif;
+ ----------------------------------------*****/
+
+/*--------------------------------------------------------------------- import Files ---------------------------------------------------------------------*/
+
+@import url(animate.min.css);
+@import url(normalize.css);
+@import url(icomoon.css);
+@import url(font-awesome.min.css);
+@import url(meanmenu.css);
+@import url(owl.carousel.min.css);
+@import url(swiper.min.css);
+@import url(slick.css);
+@import url(jquery.fancybox.min.css);
+@import url(jquery-ui.css);
+@import url(nice-select.css);
+
+/*--------------------------------------------------------------------- skeleton ---------------------------------------------------------------------*/
+
+* {
+     box-sizing: border-box !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+     color: #666666;
+     font-size: 14px;
+     font-family: poppins;
+     line-height: 1.80857;
+     font-weight: normal;
+     overflow-x: hidden;
+}
+
+ 
+*::after,
+*::before {
+     -webkit-box-sizing: border-box;
+     -moz-box-sizing: border-box;
+     box-sizing: border-box;
+}
+
+ 
+
+button:focus {
+     outline: none;
+}
+ 
+.btn {
+     text-decoration: none !important;
+     outline: none !important;
+     -webkit-transition: all .3s ease-in-out;
+     -moz-transition: all .3s ease-in-out;
+     -ms-transition: all .3s ease-in-out;
+     -o-transition: all .3s ease-in-out;
+     transition: all .3s ease-in-out;
+}
+
+ 
+
+ :focus {
+     outline: 0;
+}
+
+.btn-custom {
+     margin-top: 20px;
+     background-color: transparent !important;
+     border: 2px solid #ddd;
+     padding: 12px 40px;
+     font-size: 16px;
+}
+
+.lead {
+     font-size: 18px;
+     line-height: 30px;
+     color: #767676;
+     margin: 0;
+     padding: 0;
+}
+
+.form-control:focus {
+     border-color: #ffffff !important;
+     box-shadow: 0 0 0 .2rem rgba(255, 255, 255, .25);
+}
+
+.navbar-form input {
+     border: none !important;
+}
+
+.badge {
+     font-weight: 500;
+}
+
+blockquote {
+     margin: 20px 0 20px;
+     padding: 30px;
+}
+
+button {
+     border: 0;
+     margin: 0;
+     padding: 0;
+     cursor: pointer;
+}
+
+.full {
+     float: left;
+     width: 100%;
+}
+
+.layout_padding {
+     padding-top: 90px;
+     padding-bottom: 90px;
+}
+
+.layout_padding_2 {
+     padding-top: 75px;
+     padding-bottom: 75px;
+}
+
+.light_silver {
+     background: #f9f9f9;
+}
+
+.theme_bg {
+     background: #38c8a8;
+}
+
+.margin_top_30 {
+     margin-top: 30px !important;
+}
+
+.full {
+     width: 100%;
+     float: left;
+     margin: 0;
+     padding: 0;
+}
+
+
+/**-- heading section --**/
+
+.main_heading {
+     text-align: center;
+     display: flex;
+     justify-content: center;
+     position: relative;
+     margin-bottom: 50px;
+}
+
+.main_heading h2 {
+     padding: 0;
+     font-size: 48px;
+     line-height: 60px;
+     font-weight: 400;
+     position: relative;
+     letter-spacing: -0.5px;
+     color: #114c7d;
+     border-left: solid #38c8a8 10px;
+     padding-left: 15px;
+}
+
+.main_heading h2 strong {
+     background: #38c8a8;
+     color: #fff;
+     font-weight: 600;
+     padding: 0 15px;
+     line-height: 68px;
+}
+
+.white_heading_main h2 {
+     color: #fff;
+}
+
+.small_main_heading {
+     margin-top: 25px;
+     float: left;
+     width: 100%;
+     border-bottom: solid rgba(0, 0, 0, 0.07) 1px;
+     margin-bottom: 25px;
+}
+
+.small_main_heading h2 {
+     padding: 2px 0 20px 0;
+     color: #114c7d;
+     font-weight: 400;
+     font-size: 28px;
+     background-image: url('../images/fevicon.png');
+     background-repeat: no-repeat;
+     padding-left: 55px;
+     letter-spacing: -0.5px;
+}
+
+.small_main_heading h2 strong {
+     color: #38c8a8;
+     font-weight: 600;
+}
+
+.main_bt {
+     background: #1e88e5;
+     color: #fff;
+     padding: 15px 60px 15px 60px;
+     float: left;
+     font-size: 15px;
+     font-weight: 400;
+     border: solid #1e88e5 2px;
+     border-radius: 30px;
+     margin: 15px 0px 60px 0px;
+}
+
+a.readmore_bt {
+     color: #fff;
+     font-weight: 300;
+     text-decoration: underline !important;
+}
+
+.main_bt:hover,
+.main_bt:focus {
+     background: #000;
+     border: solid #000 2px;
+     color: #fff;
+}
+
+
+/**-- list icon --**/
+
+.ul_list_info_icon ul {
+     list-style: none;
+}
+
+.ul_list_info_icon ul li {
+     display: inline;
+     float: left;
+     width: 100%;
+}
+
+.ul_list_info_icon ul li img {
+     width: 75px;
+}
+
+ 
+
+ 
+ 
+
+/*--------------------------------------------------------------------- top banner area ---------------------------------------------------------------------*/
+.top-banner-slider {
+     overflow: hidden;
+     clear: both;
+     height: 600px;
+}
+.top-banner-slider .heroslider {
+     margin: 0px;
+     padding: 0px;
+     border: none;
+     position: relative;
+     border-radius: 0;
+}
+.swiper-overlay {
+     height: 100%;
+     position: relative;
+}
+.swiper-overlay {
+     background: rgba(0, 0, 0, 0.5);
+     content: "";
+     width: 100%;
+     height: 100%;
+     left: 0px;
+     top: 0px;
+}
+ 
+.top-banner-slider .heroslider .slides li::before {
+     content: "";
+     position: absolute;
+     background: rgba(0, 0, 0, 0.4);
+     height: 100%;
+     width: 100%;
+     left: 0px;
+     top: 0px;
+}
+.top-banner-slider .flex_caption3 {
+     position: absolute;
+     z-index: 30;
+     left: 0;
+     right: 0;
+     bottom: 50px;
+     margin: 0 -15px;
+     display: flex;
+}
+a.slide_banner {
+     position: relative;
+     display: inline-block;
+     margin: 0 12px 0 15px;
+}
+.slide1_banner1 {
+     width: 570px;
+}
+.slide1_banner2 {
+     width: 270px;
+}
+.slide1_banner3 {
+     width: 270px;
+}
+.top-banner-slider .flex_caption1 {
+     text-align: center;
+     position: absolute;
+     z-index: 30;
+     left: 0;
+     right: 0;
+     margin: 0 auto;
+     top: 31%;
+     max-width: 720px;
+     width: 100%;
+     text-transform: uppercase;
+     color: #333;
+}
+.top-banner-slider .flex_caption1 .title1 {
+     font-size: 36px;
+     font-weight: 300;
+     color: #ffffff;
+}
+.top-banner-slider .flex_caption1 .title2 {
+     font-size: 60px;
+     font-weight: 900;
+     color: #ffffff;
+}
+.top-banner-slider .flex_caption2 {
+     text-align: center;
+}
+.top-banner-slider .flex_caption2 {
+     position: absolute;
+     z-index: 30;
+     left: 0;
+     top: 20%;
+     display: table;
+     width: 177px;
+     height: 177px;
+     background-color: #242424;
+}
+.top-banner-slider .flex_caption2 .middle {
+     display: table-cell;
+     vertical-align: middle;
+     text-transform: uppercase;
+     text-align: center;
+     font-weight: 700;
+     line-height: 31px;
+     font-size: 26px;
+     color: #fff;
+     transition: all 0.1s ease-in-out;
+     -webkit-transition: all 0.1s ease-in-out;
+}
+.top-banner-slider .flex_caption2 .middle:hover {
+     background: #38c8a8;
+}
+.top-banner-slider .flex_caption2 span {
+     display: block;
+     font-weight: 100;
+     line-height: 36px;
+     font-size: 34px;
+}
+a.slide_banner::before {
+     content: '';
+     position: absolute;
+     left: 0;
+     top: 0;
+     right: 0;
+     bottom: 0;
+     opacity: 0;
+     border: 2px solid #ffffff;
+     transition: all 0.1s ease-in-out;
+     -webkit-transition: all 0.1s ease-in-out;
+}
+a.slide_banner:hover::before {
+     left: -7px;
+     top: -7px;
+     right: -7px;
+     bottom: -7px;
+     opacity: 1;
+}
+ 
+ 
+/*--------------------------------------------------------------------- layout new css ---------------------------------------------------------------------*/
+ 
+.text-bg {
+     position: absolute;
+     right: 0;
+     top: 50%;
+     transform: translateY(-50%);
+     bottom: auto;
+     padding: 0;
+     left: 0;
+     text-align: center;
+}
+.banner-main {
+     position: relative;
+}
+.banner-main .text-bg h1 {
+     font-size: 90px;
+     line-height: 108px;
+     text-transform: uppercase;
+     color: #0adef8;
+     font-weight: bold;
+     padding-bottom: 35px;
+     padding-top: 25px;
+}
+.white {
+     color: #fff;
+}
+.main-form h3 {
+     float: left;
+     margin-top: -82px;
+     background: #fff;
+     padding: 10px 28px;
+     margin-left: -35px;
+     color: #0a4668;
+     font-size: 18px;
+     font-weight: 600;
+}
+ 
+.main-form {
+     background: #ffffffe8;
+     padding: 35px 35px;
+}
+ 
+ 
+ 
+ 
+ 

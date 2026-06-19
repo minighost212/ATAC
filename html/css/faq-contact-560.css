@@ -1,0 +1,302 @@
+/* CSS riêng cho phần FAQ và Contact - chỉ áp dụng trong .faq-contact-560-scope */
+
+.faq-contact-560-scope {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Import fonts cần thiết */
+@import url('https://fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i');
+
+/* Background và layout */
+.faq-contact-560-scope .bg_ba {
+    font-family: Poppins;
+    background: url(../560/images/bg.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.faq-contact-560-scope .asked_main {
+    padding-top: 90px;
+}
+
+.faq-contact-560-scope .d_flexw {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Title page */
+.faq-contact-560-scope .titlepage {
+    text-align: center;
+    padding-bottom: 60px;
+}
+
+.faq-contact-560-scope .titlepage h2 {
+    font-size: 50px;
+    color: #6e6d70;
+    line-height: 60px;
+    padding: 0;
+    letter-spacing: 0;
+    font-weight: normal;
+    position: relative;
+    margin: 0;
+}
+
+/* FAQ styles */
+.faq-contact-560-scope .ask_box {
+    max-width: 539px;
+    width: 100%;
+    float: left;
+}
+
+.faq-contact-560-scope .simpaly {
+    padding: 10px 10px 10px 20px;
+    border: #fa7528 solid 2px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+.faq-contact-560-scope .slider {
+    font: 1.1em 'News Cycle', sans-serif;
+    padding: 1%;
+    background: #999;
+    color: #fff;
+    margin-bottom: 1%;
+}
+
+.faq-contact-560-scope .slider span {
+    float: right;
+    cursor: pointer;
+    font-size: 30px;
+    line-height: 29px;
+    color: #fa7528;
+    margin-right: 0.3%;
+}
+
+.faq-contact-560-scope .slider a {
+    color: #272827;
+    font-size: 17px;
+    line-height: 20px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.faq-contact-560-scope .content {
+    font: 1em 'News Cycle', sans-serif;
+    padding: 1%;
+}
+
+.faq-contact-560-scope .content p {
+    margin-bottom: 1%;
+    margin: 0px;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 24px;
+}
+
+/* Contact styles */
+.faq-contact-560-scope .contact {
+    padding: 90px 0px;
+    font-family: Poppins;
+    padding-top: 252px;
+}
+
+.faq-contact-560-scope .contact .titlepage {
+    text-align: left;
+    padding-top: 20px;
+}
+
+.faq-contact-560-scope .contact .titlepage h2 {
+    color: #fff;
+    font-weight: bold;
+    text-align: left;
+}
+
+.faq-contact-560-scope .main_form {
+    padding-top: 137px;
+}
+
+.faq-contact-560-scope .contact .main_form .contactus {
+    border: #8c8c8b solid 1px;
+    padding: 0px 1px;
+    margin-bottom: 20px;
+    width: 100%;
+    height: 42px;
+    background: transparent;
+    color: #8c8c8b;
+    font-size: 16px;
+    border-top: inherit;
+    border-right: inherit;
+    border-left: inherit;
+}
+
+.faq-contact-560-scope .contact .main_form .textarea {
+    margin-bottom: 25px;
+    color: #8c8c8b !important;
+    width: 100%;
+    border: #8c8c8b solid 1px;
+    padding: 0px 1px;
+    padding-top: 38px;
+    background: transparent;
+    border-top: inherit;
+    border-right: inherit;
+    border-left: inherit;
+}
+
+.faq-contact-560-scope .contact .main_form .send {
+    font-size: 16px;
+    transition: ease-in all 0.5s;
+    background-color: #000;
+    color: #fff;
+    padding: 12px 70px;
+    margin: 0 auto;
+    display: block;
+    border: 0;
+    cursor: pointer;
+}
+
+.faq-contact-560-scope .contact .main_form .send:hover {
+    background-color: #fd882f;
+    transition: ease-in all 0.5s;
+    color: #fff;
+}
+
+.faq-contact-560-scope #contact *::placeholder {
+    color: #8c8c8b;
+    opacity: 1;
+}
+
+.faq-contact-560-scope .white {
+    color: #fe9e37;
+}
+
+.faq-contact-560-scope .cont {
+    text-align: left;
+}
+
+.faq-contact-560-scope .cont span {
+    color: #fff;
+    font-size: 50px;
+    line-height: 70px;
+    padding: 70px 0px 65px 0px;
+    display: inline-block;
+    font-weight: 500;
+}
+
+.faq-contact-560-scope .cont a {
+    font-size: 20px;
+    transition: ease-in all 0.5s;
+    background-color: #fff;
+    color: #fd882f;
+    width: 100%;
+    max-width: 275px;
+    padding: 7px 0px;
+    text-align: center;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.faq-contact-560-scope .cont a:hover {
+    background-color: #fd882f;
+    transition: ease-in all 0.5s;
+    color: #fff;
+}
+
+/* Reset styles để không ảnh hưởng từ CSS khác */
+.faq-contact-560-scope * {
+    box-sizing: border-box;
+}
+
+.faq-contact-560-scope ul,
+.faq-contact-560-scope li,
+.faq-contact-560-scope ol {
+    margin: 0px;
+    padding: 0px;
+    list-style: none;
+}
+
+.faq-contact-560-scope a {
+    color: #222222;
+    text-decoration: none;
+    outline: none !important;
+    -webkit-transition: all .3s ease-in-out;
+    -moz-transition: all .3s ease-in-out;
+    -ms-transition: all .3s ease-in-out;
+    -o-transition: all .3s ease-in-out;
+    transition: all .3s ease-in-out;
+}
+
+.faq-contact-560-scope img {
+    max-width: 100%;
+    height: auto;
+}
+
+.faq-contact-560-scope :focus {
+    outline: 0;
+}
+
+.faq-contact-560-scope .full {
+    float: left;
+    width: 100%;
+}
+
+/* Bootstrap compatibility */
+.faq-contact-560-scope .container {
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.faq-contact-560-scope .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -15px;
+    margin-left: -15px;
+}
+
+.faq-contact-560-scope .col-md-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+    position: relative;
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+.faq-contact-560-scope .col-md-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+    position: relative;
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+.faq-contact-560-scope .col-sm-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+    position: relative;
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .faq-contact-560-scope .col-md-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    
+    .faq-contact-560-scope .titlepage h2 {
+        font-size: 35px;
+        line-height: 45px;
+    }
+    
+    .faq-contact-560-scope .cont span {
+        font-size: 35px;
+        line-height: 50px;
+    }
+}

@@ -1,0 +1,727 @@
+/* OLD Airplane Animation Styles - DISABLED */
+/*
+.airplane-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.airplane {
+    position: absolute;
+    transform-origin: center;
+}
+
+.airplane-svg {
+    width: 120px;
+    height: auto;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+    transition: all 0.3s ease;
+}
+
+.airplane-main {
+    left: -150px;
+    top: 60%;
+    animation: flyMainPath 25s linear infinite;
+}
+
+.airplane-main .airplane-svg {
+    width: 140px;
+    filter: drop-shadow(0 8px 20px rgba(255, 215, 0, 0.4)) 
+            drop-shadow(0 0 30px rgba(255, 255, 255, 0.2));
+}
+*/
+
+/* OLD Secondary and Tertiary Airplanes - DISABLED */
+/*
+.airplane-secondary {
+    left: -120px;
+    top: 80%;
+    animation: flySecondaryPath 20s linear infinite 5s;
+}
+
+.airplane-secondary .airplane-svg {
+    width: 80px;
+    opacity: 0.7;
+    filter: drop-shadow(0 5px 15px rgba(100, 181, 246, 0.4));
+}
+
+.airplane-tertiary {
+    left: -100px;
+    top: 20%;
+    animation: flyTertiaryPath 30s linear infinite 10s;
+}
+
+.airplane-tertiary .airplane-svg {
+    width: 100px;
+    opacity: 0.6;
+    filter: drop-shadow(0 5px 15px rgba(46, 204, 113, 0.4));
+}
+*/
+
+/* OLD Keyframes - DISABLED */
+/*
+@keyframes flyMainPath {
+    0% { left: -150px; top: 60%; transform: rotate(-15deg) scale(0.8); opacity: 0; }
+    10% { opacity: 1; }
+    25% { left: 25%; top: 45%; transform: rotate(-5deg) scale(1); }
+    50% { left: 50%; top: 30%; transform: rotate(5deg) scale(1.1); }
+    75% { left: 75%; top: 15%; transform: rotate(15deg) scale(1); }
+    90% { opacity: 1; }
+    100% { left: calc(100% + 150px); top: 5%; transform: rotate(25deg) scale(0.8); opacity: 0; }
+}
+
+@keyframes flySecondaryPath {
+    0% { left: -120px; top: 80%; transform: rotate(-20deg) scale(0.6); opacity: 0; }
+    15% { opacity: 0.7; }
+    30% { left: 30%; top: 65%; transform: rotate(-10deg) scale(0.8); }
+    60% { left: 60%; top: 50%; transform: rotate(0deg) scale(0.9); }
+    85% { opacity: 0.7; }
+    100% { left: calc(100% + 120px); top: 40%; transform: rotate(10deg) scale(0.6); opacity: 0; }
+}
+
+@keyframes flyTertiaryPath {
+    0% { left: -100px; top: 20%; transform: rotate(-25deg) scale(0.7); opacity: 0; }
+    12% { opacity: 0.6; }
+    35% { left: 35%; top: 40%; transform: rotate(-15deg) scale(0.8); }
+    65% { left: 65%; top: 60%; transform: rotate(-5deg) scale(0.9); }
+    88% { opacity: 0.6; }
+    100% { left: calc(100% + 100px); top: 85%; transform: rotate(5deg) scale(0.7); opacity: 0; }
+}
+*/
+
+/* OLD Trail Styles - DISABLED */
+/*
+.airplane-trail {
+    position: absolute;
+    top: 50%;
+    left: -80px;
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.6) 20%, rgba(255, 215, 0, 0.4) 50%, rgba(255, 255, 255, 0.3) 80%, transparent 100%);
+    transform: translateY(-50%);
+    border-radius: 2px;
+    animation: trailPulse 2s ease-in-out infinite;
+}
+
+.airplane-secondary .airplane-trail {
+    background: linear-gradient(90deg, transparent 0%, rgba(100, 181, 246, 0.5) 20%, rgba(33, 150, 243, 0.3) 50%, rgba(100, 181, 246, 0.2) 80%, transparent 100%);
+}
+
+.airplane-tertiary .airplane-trail {
+    background: linear-gradient(90deg, transparent 0%, rgba(46, 204, 113, 0.5) 20%, rgba(39, 174, 96, 0.3) 50%, rgba(46, 204, 113, 0.2) 80%, transparent 100%);
+}
+
+@keyframes trailPulse {
+    0%, 100% { opacity: 0.4; transform: translateY(-50%) scaleX(1); }
+    50% { opacity: 0.8; transform: translateY(-50%) scaleX(1.2); }
+}
+*/
+
+/* OLD Cloud and Shooting Star Styles - DISABLED */
+/*
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    opacity: 0.6;
+    animation: cloudFloat 20s linear infinite;
+}
+
+.cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+}
+
+.cloud-1 { width: 100px; height: 40px; top: 25%; left: -150px; animation-duration: 25s; }
+.cloud-1::before { width: 50px; height: 50px; top: -25px; left: 10px; }
+.cloud-1::after { width: 60px; height: 35px; top: -15px; right: 10px; }
+
+.cloud-2 { width: 80px; height: 35px; top: 70%; left: -120px; animation-duration: 30s; animation-delay: 8s; }
+.cloud-2::before { width: 40px; height: 40px; top: -20px; left: 15px; }
+.cloud-2::after { width: 50px; height: 30px; top: -10px; right: 15px; }
+
+.cloud-3 { width: 120px; height: 45px; top: 40%; left: -180px; animation-duration: 35s; animation-delay: 15s; }
+.cloud-3::before { width: 60px; height: 60px; top: -30px; left: 20px; }
+.cloud-3::after { width: 70px; height: 40px; top: -20px; right: 20px; }
+
+@keyframes cloudFloat {
+    0% { left: -200px; opacity: 0; }
+    10% { opacity: 0.3; }
+    90% { opacity: 0.3; }
+    100% { left: calc(100% + 200px); opacity: 0; }
+}
+
+.shooting-star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    animation: shootingStar 3s linear infinite;
+    opacity: 0;
+}
+
+.shooting-star::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 30px;
+    height: 1px;
+    background: linear-gradient(90deg, #fff, transparent);
+    transform: translateX(-30px);
+}
+
+@keyframes shootingStar {
+    0% { opacity: 0; transform: translateX(-100px) translateY(100px); }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(100px) translateY(-100px); }
+}
+
+@media (max-width: 768px) {
+    .airplane-svg { width: 80px; }
+    .airplane-main .airplane-svg { width: 100px; }
+    .airplane-secondary .airplane-svg { width: 60px; }
+    .airplane-tertiary .airplane-svg { width: 70px; }
+    .cloud { transform: scale(0.7); }
+}
+*/
+
+/* Airplane Flying Effect - Single Large Airplane with Heart Dropping */
+.airplane-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+    /* border: 2px solid rgba(255, 0, 0, 0.3); */ /* DEBUG: Red border removed */
+}
+
+/* Main Large Airplane */
+.airplane-main {
+    position: absolute;
+    width: 160px;
+    height: 110px;
+    opacity: 0;
+    transform: scale(0.8) rotate(0deg);
+    filter: drop-shadow(0 8px 25px rgba(0, 0, 0, 0.3));
+    animation: airplane-flight-right-to-left 18s ease-in-out 1;
+    animation-delay: 2s;
+    z-index: 10;
+    /* border: 2px solid rgba(0, 255, 0, 0.5); */ /* DEBUG: Green border removed */
+}
+
+.airplane-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: brightness(1.1) contrast(1.2) saturate(1.3);
+}
+
+/* Propeller Animation */
+.airplane-propeller {
+    position: absolute;
+    left: -12px;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    transform: translateY(-50%);
+    z-index: 11;
+}
+
+.airplane-propeller::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 3px;
+    background: rgba(200, 200, 200, 0.8);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 1px;
+    animation: propeller-spin 0.05s linear infinite;
+}
+
+.airplane-propeller::after {
+    content: '';
+    position: absolute;
+    width: 3px;
+    height: 20px;
+    background: rgba(200, 200, 200, 0.8);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 1px;
+    animation: propeller-spin 0.05s linear infinite;
+}
+
+@keyframes propeller-spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Airplane Flight Animation - From right to left */
+@keyframes airplane-flight-right-to-left {
+    0% {
+        right: -150px;
+        top: 60%;
+        transform: scale(0.8) rotate(-5deg);
+        opacity: 0;
+    }
+    
+    10% {
+        opacity: 1;
+        transform: scale(0.9) rotate(0deg);
+    }
+    
+    25% {
+        right: 75%;
+        top: 55%;
+        transform: scale(1) rotate(2deg);
+        opacity: 1;
+    }
+    
+    50% {
+        right: 50%;
+        top: 50%;
+        transform: scale(1.1) rotate(0deg);
+        opacity: 1;
+    }
+    
+    75% {
+        right: 25%;
+        top: 45%;
+        transform: scale(1) rotate(-2deg);
+        opacity: 1;
+    }
+    
+    90% {
+        right: 10%;
+        top: 40%;
+        transform: scale(0.9) rotate(-5deg);
+        opacity: 0.8;
+    }
+    
+    100% {
+        right: 110%;
+        top: 35%;
+        transform: scale(0.8) rotate(-10deg);
+        opacity: 0;
+    }
+}
+
+/* Airplane Trail Effect */
+.airplane-trail {
+    position: absolute;
+    width: 200px;
+    height: 6px;
+    background: linear-gradient(90deg, 
+        rgba(255, 255, 255, 0.4) 0%, 
+        rgba(135, 206, 235, 0.6) 20%, 
+        rgba(255, 255, 255, 0.8) 50%, 
+        transparent 100%);
+    border-radius: 2px;
+    opacity: 0;
+    animation: trail-follow-right-to-left 18s ease-in-out 1;
+    animation-delay: 2.5s;
+    z-index: 8;
+    filter: blur(1px);
+}
+
+@keyframes trail-follow-right-to-left {
+    0% {
+        right: -200px;
+        top: 60%;
+        transform: translateY(-50%) rotate(-5deg);
+        opacity: 0;
+        width: 80px;
+    }
+    
+    10% {
+        opacity: 0.6;
+        width: 120px;
+    }
+    
+    25% {
+        right: 75%;
+        top: 55%;
+        transform: translateY(-50%) rotate(2deg);
+        opacity: 0.8;
+        width: 150px;
+    }
+    
+    50% {
+        right: 50%;
+        top: 50%;
+        transform: translateY(-50%) rotate(0deg);
+        opacity: 1;
+        width: 180px;
+    }
+    
+    75% {
+        right: 25%;
+        top: 45%;
+        transform: translateY(-50%) rotate(-2deg);
+        opacity: 0.6;
+        width: 150px;
+    }
+    
+    90% {
+        right: 10%;
+        top: 40%;
+        transform: translateY(-50%) rotate(-5deg);
+        opacity: 0.3;
+        width: 120px;
+    }
+    
+    100% {
+        right: 150%;
+        top: 35%;
+        transform: translateY(-50%) rotate(-10deg);
+        opacity: 0;
+        width: 80px;
+    }
+}
+
+/* Heart Rain Container */
+.heart-rain-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 6;
+    overflow: hidden;
+}
+
+/* Individual Heart - Dropped by airplane */
+.heart {
+    position: absolute;
+    color: #ff6b9d;
+    font-size: 20px;
+    opacity: 0;
+    z-index: 7;
+    filter: drop-shadow(0 2px 8px rgba(255, 107, 157, 0.4));
+    animation: heart-drop-from-airplane 4s ease-out forwards;
+}
+
+/* Heart variations - Red/warm colors matching airplane */
+.heart:nth-child(2n) {
+    color: #ff0000;
+    font-size: 16px;
+}
+
+.heart:nth-child(3n) {
+    color: #dc143c;
+    font-size: 24px;
+}
+
+.heart:nth-child(4n) {
+    color: #b22222;
+    font-size: 18px;
+}
+
+.heart:nth-child(5n) {
+    color: #ff4500;
+    font-size: 22px;
+}
+
+.heart:nth-child(6n) {
+    color: #ff6347;
+    font-size: 20px;
+}
+
+.heart:nth-child(7n) {
+    color: #ff8c00;
+    font-size: 19px;
+}
+
+.heart:nth-child(8n) {
+    color: #ffd700;
+    font-size: 17px;
+}
+
+/* Heart dropping animation from airplane */
+@keyframes heart-drop-from-airplane {
+    0% {
+        opacity: 1;
+        transform: translateY(0px) rotate(0deg) scale(1);
+    }
+    
+    20% {
+        opacity: 1;
+        transform: translateY(50px) rotate(45deg) scale(1.1);
+    }
+    
+    40% {
+        opacity: 0.9;
+        transform: translateY(150px) rotate(90deg) scale(1);
+    }
+    
+    60% {
+        opacity: 0.7;
+        transform: translateY(300px) rotate(180deg) scale(0.9);
+    }
+    
+    80% {
+        opacity: 0.4;
+        transform: translateY(500px) rotate(270deg) scale(0.7);
+    }
+    
+    100% {
+        opacity: 0;
+        transform: translateY(100vh) rotate(360deg) scale(0.5);
+    }
+}
+
+/* Floating heart animation for variety */
+@keyframes heart-float-gentle {
+    0% {
+        opacity: 1;
+        transform: translateY(0px) translateX(0px) rotate(0deg) scale(1);
+    }
+    
+    25% {
+        transform: translateY(80px) translateX(20px) rotate(45deg) scale(1.1);
+    }
+    
+    50% {
+        transform: translateY(200px) translateX(-10px) rotate(90deg) scale(1);
+    }
+    
+    75% {
+        opacity: 0.6;
+        transform: translateY(350px) translateX(15px) rotate(180deg) scale(0.8);
+    }
+    
+    100% {
+        opacity: 0;
+        transform: translateY(100vh) translateX(0px) rotate(270deg) scale(0.5);
+    }
+}
+
+/* Some hearts use gentle floating animation */
+.heart.floating {
+    animation: heart-float-gentle 5s ease-out forwards;
+}
+
+/* Sparkle Effect */
+.sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: radial-gradient(circle, #fff 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    animation: sparkle-twinkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle-twinkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+/* Airplane Engine Sound Effect Visual */
+.airplane-main::before {
+    content: '';
+    position: absolute;
+    left: -35px;
+    top: 50%;
+    width: 28px;
+    height: 28px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    animation: engine-glow-right-to-left 18s ease-in-out 1;
+    animation-delay: 2s;
+}
+
+@keyframes engine-glow-right-to-left {
+    0%, 100% {
+        opacity: 0;
+        transform: translateY(-50%) scale(0.5);
+    }
+    
+    10%, 90% {
+        opacity: 0.8;
+        transform: translateY(-50%) scale(1);
+    }
+    
+    50% {
+        opacity: 1;
+        transform: translateY(-50%) scale(1.5);
+    }
+}
+
+/* Wind Effect */
+.wind-lines {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0%, transparent 50%, transparent 100%);
+    opacity: 0;
+    animation: wind-blow-right-to-left 18s ease-in-out 1;
+    animation-delay: 3s;
+}
+
+@keyframes wind-blow-right-to-left {
+    0%, 100% {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    
+    20%, 80% {
+        opacity: 0.6;
+        transform: translateX(0%);
+    }
+    
+    50% {
+        opacity: 1;
+        transform: translateX(-20%);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .airplane-main {
+        width: 120px;
+        height: 80px;
+    }
+    
+    .airplane-trail {
+        width: 150px;
+        height: 4px;
+    }
+    
+    .airplane-propeller {
+        width: 16px;
+        height: 16px;
+        left: -8px;
+    }
+    
+    .airplane-propeller::before,
+    .airplane-propeller::after {
+        width: 16px;
+        height: 2px;
+    }
+    
+    .airplane-propeller::after {
+        width: 2px;
+        height: 16px;
+    }
+    
+    .heart {
+        font-size: 16px;
+    }
+    
+    .heart:nth-child(2n) {
+        font-size: 14px;
+    }
+    
+    .heart:nth-child(3n) {
+        font-size: 18px;
+    }
+    
+    .heart:nth-child(4n) {
+        font-size: 15px;
+    }
+    
+    .heart:nth-child(5n) {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 480px) {
+    .airplane-main {
+        width: 100px;
+        height: 70px;
+    }
+    
+    .airplane-trail {
+        width: 120px;
+        height: 3px;
+    }
+    
+    .airplane-propeller {
+        width: 14px;
+        height: 14px;
+        left: -7px;
+    }
+    
+    .airplane-propeller::before,
+    .airplane-propeller::after {
+        width: 14px;
+        height: 2px;
+    }
+    
+    .airplane-propeller::after {
+        width: 2px;
+        height: 14px;
+    }
+    
+    .heart {
+        font-size: 14px;
+    }
+    
+    .heart:nth-child(2n) {
+        font-size: 12px;
+    }
+    
+    .heart:nth-child(3n) {
+        font-size: 16px;
+    }
+}
+
+/* Performance Optimization */
+.airplane-container * {
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+/* Pause animation on hover for better UX */
+.airplane-container:hover .airplane-main,
+.airplane-container:hover .airplane-trail {
+    animation-play-state: paused;
+}
+
+/* Hide propeller when airplane is not visible */
+.airplane-propeller {
+    opacity: 0;
+    animation: propeller-visibility 18s ease-in-out 1;
+    animation-delay: 2s;
+}
+
+@keyframes propeller-visibility {
+    0%, 10% {
+        opacity: 0;
+    }
+    
+    10%, 90% {
+        opacity: 1;
+    }
+    
+    90%, 100% {
+        opacity: 0;
+    }
+} 

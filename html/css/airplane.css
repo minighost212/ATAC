@@ -1,0 +1,286 @@
+/**
+ * Airplane Animation CSS
+ * Tạo hiệu ứng chuyển động cho máy bay và bướm
+ */
+
+/* Máy bay container */
+.airplane-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.1);
+    width: 200px;
+    height: 100px;
+    z-index: 100;
+    animation: flyTowardViewer 8s ease-in-out infinite;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+/* Máy bay */
+.airplane {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+/* SVG trong máy bay */
+.airplane svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-origin: center;
+    filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.5));
+}
+
+/* Fallback CSS cho máy bay nếu SVG không tải được */
+.airplane-body {
+    position: absolute;
+    width: 80%;
+    height: 30%;
+    background: linear-gradient(to bottom, #FFD700, #DAA520);
+    border-radius: 50% 50% 0 0;
+    top: 40%;
+    left: 10%;
+    transform-style: preserve-3d;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.airplane-wing {
+    position: absolute;
+    width: 120%;
+    height: 10%;
+    background: linear-gradient(to bottom, #FFD700, #DAA520);
+    top: 50%;
+    left: -10%;
+    border-radius: 50% 50% 0 0;
+    transform: rotate(-5deg);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.airplane-tail {
+    position: absolute;
+    width: 20%;
+    height: 25%;
+    background: linear-gradient(to bottom, #FFD700, #DAA520);
+    top: 30%;
+    left: 70%;
+    border-radius: 50% 50% 0 0;
+    transform: rotate(30deg);
+}
+
+.airplane-propeller {
+    position: absolute;
+    width: 10%;
+    height: 30%;
+    background: #333;
+    top: 40%;
+    left: -5%;
+    border-radius: 50% 50% 0 0;
+    animation: spin 0.1s linear infinite;
+}
+
+.airplane-shadow {
+    position: absolute;
+    width: 100%;
+    height: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    bottom: -20px;
+    left: 0;
+    border-radius: 50%;
+    filter: blur(5px);
+    transform: rotateX(60deg) scale(1, 0.5);
+}
+
+.airplane-windows {
+    position: absolute;
+    width: 60%;
+    height: 15%;
+    top: 45%;
+    left: 20%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.window {
+    width: 8px;
+    height: 8px;
+    background: rgba(173, 216, 230, 0.8);
+    border-radius: 50%;
+    box-shadow: 0 0 5px #fff;
+}
+
+/* Khói sau máy bay */
+.cloud-trail {
+    position: absolute;
+    width: 100%;
+    height: 20px;
+    left: -100%;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+}
+
+.cloud-puff {
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    animation: fadeOut 2s ease-out infinite;
+    opacity: 0.7;
+}
+
+.cloud-puff:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.cloud-puff:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.cloud-puff:nth-child(3) {
+    animation-delay: 1s;
+}
+
+.cloud-puff:nth-child(4) {
+    animation-delay: 1.5s;
+}
+
+/* Bướm */
+.butterfly {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    top: 20%;
+    left: 70%;
+    z-index: 5;
+    animation: butterflyFly 10s ease-in-out infinite alternate;
+}
+
+.butterfly-wing {
+    position: absolute;
+    width: 15px;
+    height: 20px;
+    background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+    border-radius: 50% 50% 50% 50%;
+}
+
+.butterfly-wing.left {
+    left: -10px;
+    transform-origin: right center;
+    animation: flapLeft 0.2s ease-in-out infinite alternate;
+}
+
+.butterfly-wing.right {
+    left: 10px;
+    transform-origin: left center;
+    animation: flapRight 0.2s ease-in-out infinite alternate;
+}
+
+.butterfly-body {
+    position: absolute;
+    width: 4px;
+    height: 20px;
+    background: #333;
+    left: 50%;
+    top: 5px;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+/* Animations */
+
+/* Hiệu ứng bay từ giữa ra ngoài và to dần */
+@keyframes flyTowardViewer {
+    0% {
+        transform: translate(-50%, -50%) scale(0.1);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-150%, -50%) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Hiệu ứng rung khi hover */
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    50% {
+        transform: translateX(5px);
+    }
+    75% {
+        transform: translateX(-5px);
+    }
+}
+
+/* Hiệu ứng quay cánh quạt */
+@keyframes spin {
+    0% {
+        transform: rotateY(0deg);
+    }
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+
+/* Hiệu ứng mờ dần của khói */
+@keyframes fadeOut {
+    0% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(2);
+    }
+}
+
+/* Hiệu ứng bay của bướm */
+@keyframes butterflyFly {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+        transform: translate(50px, -30px) rotate(10deg);
+    }
+    50% {
+        transform: translate(100px, 0) rotate(-5deg);
+    }
+    75% {
+        transform: translate(50px, 30px) rotate(10deg);
+    }
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+}
+
+/* Hiệu ứng vỗ cánh bướm */
+@keyframes flapLeft {
+    0% {
+        transform: rotateY(0deg);
+    }
+    100% {
+        transform: rotateY(60deg);
+    }
+}
+
+@keyframes flapRight {
+    0% {
+        transform: rotateY(0deg);
+    }
+    100% {
+        transform: rotateY(-60deg);
+    }
+} 

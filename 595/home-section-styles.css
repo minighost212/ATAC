@@ -1,0 +1,849 @@
+/*
+Home Section Standalone Styles
+Extracted from TemplateMo 595 3d coverflow
+Only includes styles needed for Home Section
+*/
+
+/* Reset và Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+    position: relative;
+    background: #000;
+    margin: 0;
+    padding: 0;
+}
+
+/* Section Container */
+.section {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#home {
+    background: radial-gradient(ellipse at center, #1a1a2e 0%, #0f0f0f 100%);
+}
+
+/* Home Section with Coverflow */
+.coverflow-wrapper {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 0;
+}
+
+.coverflow-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+    position: relative;
+}
+
+.coverflow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+    position: relative;
+    width: 100%;
+    height: 400px;
+}
+
+.coverflow-item {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    cursor: pointer;
+    user-select: none;
+}
+
+.coverflow-item .cover {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    background: #333;
+}
+
+.coverflow-item .cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Reflection */
+.coverflow-item .reflection {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    transform: scaleY(-1);
+    opacity: 0.2;
+    filter: blur(2px);
+    background: linear-gradient(to bottom, 
+        rgba(0, 0, 0, 0) 0%, 
+        rgba(0, 0, 0, 0.8) 50%, 
+        rgba(0, 0, 0, 1) 100%);
+    overflow: hidden;
+}
+
+/* Active item (center) */
+.coverflow-item.active {
+    z-index: 100;
+    transform: translateX(0) translateZ(0) rotateY(0deg);
+}
+
+.coverflow-item.active .cover {
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9);
+}
+
+/* Navigation */
+.nav-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    z-index: 200;
+}
+
+.nav-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.nav-button.prev {
+    left: 50px;
+}
+
+.nav-button.next {
+    right: 50px;
+}
+
+/* Dots indicator */
+.dots-container {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 200;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    background: rgba(255, 255, 255, 0.8);
+    transform: scale(1.3);
+}
+
+/* Info display */
+.info {
+    position: absolute;
+    top: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    text-align: center;
+    z-index: 200;
+}
+
+.info h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    opacity: 0;
+    animation: fadeIn 0.6s forwards;
+}
+
+.info p {
+    font-size: 16px;
+    opacity: 0.7;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Play/Pause Button */
+.play-pause-button {
+    position: absolute;
+    bottom: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    z-index: 200;
+}
+
+.play-pause-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(-50%) scale(1.1);
+}
+
+.play-pause-button .pause-icon {
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+/* Smooth image loading */
+.image-loading {
+    background: linear-gradient(45deg, #333, #555);
+    position: relative;
+}
+
+.image-loading::after {
+    content: '📷';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 48px;
+    opacity: 0.5;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .coverflow-wrapper {
+        padding: 20px;
+        height: 100vh;
+    }
+    
+    .coverflow {
+        height: 350px;
+    }
+    
+    .coverflow-item {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .info {
+        top: 100px;
+    }
+    
+    .info h2 {
+        font-size: 28px;
+    }
+    
+    .info p {
+        font-size: 15px;
+    }
+    
+    .nav-button {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+    
+    .nav-button.prev {
+        left: 30px;
+    }
+    
+    .nav-button.next {
+        right: 30px;
+    }
+    
+    .dots-container {
+        bottom: 80px;
+    }
+    
+    .play-pause-button {
+        bottom: 140px;
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .coverflow-wrapper {
+        padding: 15px;
+        height: 100vh;
+    }
+    
+    .coverflow {
+        height: 300px;
+    }
+    
+    .coverflow-item {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .info {
+        top: 80px;
+        padding: 0 20px;
+        max-width: 90%;
+    }
+    
+    .info h2 {
+        font-size: 24px;
+        margin-bottom: 8px;
+    }
+
+    .info p {
+        font-size: 14px;
+        margin-bottom: 0;
+    }
+    
+    .nav-button {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .nav-button.prev {
+        left: 20px;
+    }
+
+    .nav-button.next {
+        right: 20px;
+    }
+    
+    .dots-container {
+        bottom: 60px;
+        gap: 8px;
+    }
+    
+    .dot {
+        width: 8px;
+        height: 8px;
+    }
+    
+    .play-pause-button {
+        bottom: 120px;
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+    
+    .play-pause-button .pause-icon {
+        font-size: 14px;
+    }
+    
+    /* Mobile touch optimizations */
+    .coverflow-container {
+        touch-action: pan-x;
+    }
+    
+    .coverflow-item {
+        user-select: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .coverflow-wrapper {
+        padding: 10px;
+        height: 100vh;
+    }
+    
+    .coverflow {
+        height: 250px;
+    }
+    
+    .coverflow-item {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .info {
+        top: 60px;
+        padding: 0 15px;
+        max-width: 95%;
+    }
+    
+    .info h2 {
+        font-size: 20px;
+        margin-bottom: 6px;
+        line-height: 1.2;
+    }
+
+    .info p {
+        font-size: 12px;
+        margin-bottom: 0;
+        line-height: 1.3;
+    }
+    
+    .nav-button {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+
+    .nav-button.prev {
+        left: 15px;
+    }
+
+    .nav-button.next {
+        right: 15px;
+    }
+    
+    .dots-container {
+        bottom: 50px;
+        gap: 6px;
+    }
+    
+    .dot {
+        width: 6px;
+        height: 6px;
+    }
+    
+    .play-pause-button {
+        bottom: 100px;
+        width: 35px;
+        height: 35px;
+        font-size: 14px;
+    }
+    
+    .play-pause-button .pause-icon {
+        font-size: 12px;
+    }
+}
+
+/* Extra large devices */
+@media (min-width: 1440px) {
+    .coverflow-item {
+        width: 350px;
+        height: 350px;
+    }
+    
+    .coverflow {
+        height: 450px;
+    }
+    
+    .info h2 {
+        font-size: 38px;
+    }
+    
+    .info p {
+        font-size: 18px;
+    }
+    
+    .nav-button {
+        width: 70px;
+        height: 70px;
+        font-size: 28px;
+    }
+    
+    .nav-button.prev {
+        left: 60px;
+    }
+    
+    .nav-button.next {
+        right: 60px;
+    }
+}
+
+/* Large tablets in portrait */
+@media (max-width: 1024px) and (min-width: 769px) and (orientation: portrait) {
+    .coverflow-wrapper {
+        padding: 30px 20px;
+    }
+    
+    .coverflow {
+        height: 380px;
+    }
+    
+    .coverflow-item {
+        width: 280px;
+        height: 280px;
+    }
+    
+    .info {
+        top: 90px;
+        max-width: 80%;
+    }
+    
+    .nav-button.prev {
+        left: 40px;
+    }
+    
+    .nav-button.next {
+        right: 40px;
+    }
+}
+
+/* Medium devices (tablets in landscape) */
+@media (max-width: 1024px) and (orientation: landscape) {
+    .coverflow-wrapper {
+        padding: 15px;
+        height: 100vh;
+    }
+    
+    .coverflow {
+        height: 320px;
+    }
+    
+    .info {
+        top: 50px;
+        max-width: 70%;
+    }
+    
+    .info h2 {
+        font-size: 26px;
+        margin-bottom: 8px;
+    }
+    
+    .info p {
+        font-size: 14px;
+    }
+    
+    .dots-container {
+        bottom: 50px;
+    }
+    
+    .play-pause-button {
+        bottom: 100px;
+    }
+}
+
+/* Mobile landscape optimization */
+@media (max-width: 768px) and (orientation: landscape) {
+    .coverflow-wrapper {
+        height: 100vh;
+        padding: 10px;
+    }
+    
+    .coverflow {
+        height: 280px;
+    }
+    
+    .info {
+        top: 30px;
+        max-width: 60%;
+    }
+    
+    .info h2 {
+        font-size: 20px;
+        margin-bottom: 4px;
+    }
+    
+    .info p {
+        font-size: 12px;
+    }
+    
+    .dots-container {
+        bottom: 30px;
+        gap: 6px;
+    }
+    
+    .dot {
+        width: 6px;
+        height: 6px;
+    }
+    
+    .play-pause-button {
+        bottom: 60px;
+        width: 35px;
+        height: 35px;
+    }
+    
+    .nav-button {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+    
+    .nav-button.prev {
+        left: 10px;
+    }
+    
+    .nav-button.next {
+        right: 10px;
+    }
+}
+
+/* Ultra small devices */
+@media (max-width: 360px) {
+    .coverflow-wrapper {
+        padding: 8px;
+    }
+    
+    .coverflow {
+        height: 220px;
+    }
+    
+    .coverflow-item {
+        width: 160px;
+        height: 160px;
+    }
+    
+    .info {
+        top: 50px;
+        padding: 0 10px;
+        max-width: 98%;
+    }
+    
+    .info h2 {
+        font-size: 18px;
+        margin-bottom: 4px;
+        line-height: 1.1;
+    }
+
+    .info p {
+        font-size: 11px;
+        line-height: 1.2;
+    }
+    
+    .nav-button {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+
+    .nav-button.prev {
+        left: 10px;
+    }
+
+    .nav-button.next {
+        right: 10px;
+    }
+    
+    .dots-container {
+        bottom: 40px;
+        gap: 4px;
+    }
+    
+    .dot {
+        width: 5px;
+        height: 5px;
+    }
+    
+    .play-pause-button {
+        bottom: 80px;
+        width: 30px;
+        height: 30px;
+        font-size: 12px;
+    }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .coverflow-item .cover {
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.9);
+    }
+    
+    .nav-button, .play-pause-button {
+        backdrop-filter: blur(15px);
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .coverflow-item {
+        transition: all 0.3s ease;
+    }
+    
+    .info h2, .info p {
+        animation: none !important;
+    }
+    
+    @keyframes fadeIn {
+        to {
+            opacity: 1;
+        }
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: light) {
+    #home {
+        background: radial-gradient(ellipse at center, #f0f0f5 0%, #e8e8e8 100%);
+    }
+    
+    .info {
+        color: #333;
+    }
+    
+    .nav-button, .play-pause-button {
+        background: rgba(0, 0, 0, 0.1);
+        border-color: rgba(0, 0, 0, 0.2);
+        color: #333;
+    }
+    
+    .dot {
+        background: rgba(0, 0, 0, 0.3);
+    }
+    
+    .dot.active {
+        background: rgba(0, 0, 0, 0.8);
+    }
+}
+
+/* Performance optimizations for low-end devices */
+.low-performance-device .coverflow-item {
+    transition: transform 0.4s ease, opacity 0.3s ease;
+}
+
+.low-performance-device .coverflow-item .reflection {
+    display: none;
+}
+
+.low-performance-device .nav-button,
+.low-performance-device .play-pause-button {
+    backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.low-performance-device .coverflow-item .cover {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Responsive utilities */
+.mobile-hidden {
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .mobile-hidden {
+        display: none;
+    }
+}
+
+.desktop-hidden {
+    display: none;
+}
+
+@media (min-width: 769px) {
+    .desktop-hidden {
+        display: block;
+    }
+}
+
+/* Safe area support for devices with notches */
+@supports (padding: max(0px)) {
+    .coverflow-wrapper {
+        padding-left: max(15px, env(safe-area-inset-left));
+        padding-right: max(15px, env(safe-area-inset-right));
+        padding-top: max(0px, env(safe-area-inset-top));
+        padding-bottom: max(0px, env(safe-area-inset-bottom));
+    }
+}
+
+/* Touch target improvements */
+@media (max-width: 768px) {
+    .nav-button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    
+    .dot {
+        min-width: 12px;
+        min-height: 12px;
+        padding: 2px;
+    }
+    
+    .play-pause-button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
+
+/* Hover states only for non-touch devices */
+@media (hover: hover) and (pointer: fine) {
+    .coverflow-item:hover {
+        transform: scale(1.02);
+    }
+    
+    .nav-button:hover,
+    .play-pause-button:hover {
+        transform: translateY(-50%) scale(1.1);
+    }
+    
+    .dot:hover {
+        transform: scale(1.5);
+    }
+}
+
+/* Focus visible for keyboard users */
+.coverflow-container:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+
+.nav-button:focus-visible,
+.play-pause-button:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.8);
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .nav-button, .play-pause-button {
+        background: rgba(255, 255, 255, 0.9);
+        color: #000;
+        border: 2px solid #000;
+    }
+    
+    .dot {
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid #000;
+    }
+    
+    .info {
+        background: rgba(0, 0, 0, 0.8);
+        padding: 10px;
+        border-radius: 8px;
+    }
+}

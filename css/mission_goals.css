@@ -1,0 +1,453 @@
+.mission-section {
+    background-color: rgba(0, 0, 0, 0.5);
+    background-image: url('../images/mission.jpg');
+    background-blend-mode: overlay;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: white;
+    padding: 100px 0;
+    position: relative;
+    text-align: center;
+    transition: all 0.5s ease;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Animation effects triggered by JavaScript */
+.mission-section .mission-title {
+    opacity: 0;
+    transform: translateY(50px);
+    /* Move from further down */
+    transition: opacity 1.2s cubic-bezier(0.17, 0.84, 0.44, 1),
+        transform 1.2s cubic-bezier(0.17, 0.84, 0.44, 1);
+    /* Slower animation with enhanced easing */
+}
+
+.mission-section .mission-description {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1.2s cubic-bezier(0.17, 0.84, 0.44, 1) 0.3s,
+        transform 1.2s cubic-bezier(0.17, 0.84, 0.44, 1) 0.3s;
+    /* Slower with delay */
+}
+
+.mission-section .mission-btn {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1.2s cubic-bezier(0.17, 0.84, 0.44, 1) 0.6s,
+        transform 1.2s cubic-bezier(0.17, 0.84, 0.44, 1) 0.6s;
+}
+
+.mission-section .mission-values {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1.2s cubic-bezier(0.17, 0.84, 0.44, 1) 0.8s,
+        transform 1.2s cubic-bezier(0.17, 0.84, 0.44, 1) 0.8s;
+}
+
+.mission-section .mission-value-item {
+    opacity: 0;
+    transform: translateY(70px);
+    /* Start from further down */
+    transition: all 1.5s cubic-bezier(0.23, 1, 0.32, 1);
+    /* More dramatic easing curve */
+    will-change: transform, opacity;
+    /* Optimize for animation performance */
+}
+
+.mission-section .mission-value-item.animate {
+    animation: valueItemAppear 1.5s forwards;
+    /* Slower animation */
+}
+
+@keyframes valueItemAppear {
+    0% {
+        opacity: 0;
+        transform: translateY(70px) scale(0.8);
+        /* Start smaller and from further down */
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateY(-15px) scale(1.08);
+        /* More exaggerated bounce */
+    }
+
+    75% {
+        transform: translateY(8px) scale(0.95);
+        /* Additional bounce phase */
+    }
+
+    90% {
+        transform: translateY(-5px) scale(1.02);
+        /* Small bounce at end */
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.mission-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+.mission-section.visible .mission-title,
+.mission-section.visible .mission-description,
+.mission-section.visible .mission-btn,
+.mission-section.visible .mission-values,
+.mission-section.visible .mission-value-item {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.mission-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.3);
+    z-index: 1;
+}
+
+.mission-section::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.3);
+    z-index: 1;
+}
+
+.mission-title {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+}
+
+.mission-section.visible .mission-title:after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    /* Slightly lower */
+    left: 15%;
+    width: 70%;
+    /* Wider underline */
+    height: 6px;
+    /* Thicker underline */
+    background: linear-gradient(90deg, transparent, #2196F3 50%, rgba(255, 255, 255, 0.8), #2196F3, transparent);
+    animation: underlineExpand 2s cubic-bezier(0.19, 1, 0.22, 1) forwards, underlineFlow 3s linear infinite 2s;
+    /* Thêm hiệu ứng chuyển động liên tục */
+    transform-origin: center;
+    box-shadow: 0 0 15px rgba(33, 150, 243, 0.5);
+    /* Add glow */
+}
+
+/* Thêm hiệu ứng chuyển động liên tục cho đường gạch chân */
+@keyframes underlineFlow {
+    0% {
+        background-position: -200px;
+    }
+
+    100% {
+        background-position: 200px;
+    }
+}
+
+@keyframes underlineExpand {
+    0% {
+        transform: scaleX(0);
+        opacity: 0;
+        background-position: -200px;
+    }
+
+    50% {
+        transform: scaleX(1);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: scaleX(1);
+        opacity: 1;
+        background-position: 200px;
+    }
+}
+
+.mission-description {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto 50px;
+    line-height: 1.8;
+}
+
+.mission-btn {
+    background-color: #2196F3;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.mission-btn:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.2);
+    transition: width 0.5s ease;
+    z-index: -1;
+}
+
+.mission-btn:hover {
+    background-color: #0d8bf2;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+}
+
+.mission-btn:hover:before {
+    width: 100%;
+}
+
+.mission-section.visible .mission-btn {
+    animation: buttonPulse 2s infinite;
+}
+
+@keyframes buttonPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(33, 150, 243, 0.7);
+    }
+
+    50% {
+        box-shadow: 0 0 0 15px rgba(33, 150, 243, 0);
+        /* Wider pulse */
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(33, 150, 243, 0);
+    }
+}
+
+/* Add background animation for more drama */
+.mission-section.visible {
+    animation: sectionEnhancedFadeIn 2.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes sectionEnhancedFadeIn {
+    0% {
+        background-color: rgba(0, 0, 0, 0.9);
+    }
+
+    30% {
+        background-color: rgba(0, 0, 0, 0.7);
+    }
+
+    100% {
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+}
+
+/* Mission Values Styling */
+.mission-values {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.mission-value-item {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 25px;
+    display: flex;
+    align-items: flex-start;
+    max-width: 350px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.mission-value-item:hover {
+    transform: translateY(-5px);
+    background-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.mission-value-icon {
+    background-color: rgba(33, 150, 243, 0.8);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.mission-value-icon i {
+    font-size: 22px;
+}
+
+.mission-value-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.mission-value-content p {
+    font-size: 0.95rem;
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+
+/* Particle animation */
+.mission-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Cải thiện hiệu ứng hạt */
+.mission-particle {
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    opacity: 0;
+    animation: floatParticle 25s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+    /* Slower, smoother animation */
+    pointer-events: none;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    /* Add glow effect */
+    filter: blur(1px);
+    /* Thêm hiệu ứng mờ nhẹ */
+    will-change: transform, opacity;
+    /* Tối ưu hiệu suất chuyển động */
+}
+
+/* Tạo nhiều loại hạt khác nhau với hiệu ứng khác nhau */
+.mission-particle:nth-child(3n+1) {
+    background-color: rgba(33, 150, 243, 0.3);
+    /* Blue tint */
+    animation-duration: 28s;
+    /* Thời gian dài hơn */
+    animation-direction: alternate;
+    /* Chuyển hướng */
+}
+
+.mission-particle:nth-child(3n+2) {
+    background-color: rgba(255, 255, 255, 0.5);
+    /* Brighter white */
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.9);
+    /* Stronger glow */
+    animation-duration: 22s;
+    /* Thời gian ngắn hơn */
+}
+
+.mission-particle:nth-child(3n) {
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+    /* Đường cong khác */
+    animation-duration: 30s;
+    /* Thời gian dài nhất */
+}
+
+/* Additional mission value item hover effect */
+.mission-value-icon {
+    transition: transform 0.5s ease, background-color 0.5s ease;
+}
+
+.mission-value-item:hover .mission-value-icon {
+    transform: scale(1.2) rotate(10deg);
+    background-color: rgba(33, 150, 243, 1);
+}
+
+/* Additional scroll effect for the section */
+.mission-section.visible {
+    animation: sectionFadeIn 1s ease forwards;
+}
+
+@keyframes sectionFadeIn {
+    0% {
+        background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    100% {
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(0.8);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.9;
+    }
+
+    40% {
+        transform: translate(40%, -30%) rotate(180deg) scale(1.3);
+    }
+
+    70% {
+        transform: translate(70%, -10%) rotate(280deg) scale(1);
+        opacity: 0.8;
+    }
+
+    90% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translate(120%, -40%) rotate(360deg) scale(0.8);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .mission-title {
+        font-size: 3rem;
+    }
+
+    .mission-description {
+        font-size: 1rem;
+        padding: 0 15px;
+    }
+
+    .mission-values {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .mission-value-item {
+        width: 90%;
+        max-width: 90%;
+    }
+}

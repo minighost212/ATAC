@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🧪 Quick Test - Tenten Hosting Override</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .test-box { background: white; padding: 20px; margin: 10px 0; border-radius: 8px; border-left: 4px solid #4DD0E1; }
+        .success { border-left-color: #4CAF50; background: #f1f8e9; }
+        .error { border-left-color: #f44336; background: #ffebee; }
+        .info { border-left-color: #2196F3; background: #e3f2fd; }
+        button { background: #4DD0E1; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin: 5px; }
+        button:hover { background: #26C6DA; }
+        pre { background: #f5f5f5; padding: 10px; border-radius: 5px; overflow: auto; }
+        #results { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Quick Test - Tenten Hosting Override</h1>
+    
+    <div class="test-box info">
+        <h3>ℹ️ Test Environment</h3>
+        <p><strong>Hostname:</strong> <span id="hostname"></span></p>
+        <p><strong>URL:</strong> <span id="current-url"></span></p>
+        <p><strong>Hosting Detected:</strong> <span id="hosting-status"></span></p>
+    </div>
+    
+    <div class="test-box">
+        <h3>🧪 Test Cases</h3>
+        <button onclick="testLocalhostBlock()">1. Test Localhost Block</button>
+        <button onclick="testAPIProxy()">2. Test API Proxy</button>
+        <button onclick="testServerStatus()">3. Check Server Status</button>
+        <button onclick="clearResults()">Clear Results</button>
+    </div>
+    
+    <div id="results"></div>
+    
+    <script>
+        // Display environment info
+        document.getElementById('hostname').textContent = window.location.hostname;
+        document.getElementById('current-url').textContent = window.location.href;
+        
+        const isHosting = window.location.hostname.includes('vkuphinp.id.vn') || 
+                         (!window.location.hostname.includes('localhost') && 
+                          !window.location.hostname.includes('127.0.0.1'));
+        
+        document.getElementById('hosting-status').textContent = isHosting ? '✅ YES' : '❌ NO';
+        document.getElementById('hosting-status').style.color = isHosting ? 'green' : 'red';
+        
+        // Results container
+        const results = document.getElementById('results');
+        
+        function addResult(title, content, type = 'info') {
+            const div = document.createElement('div');
+            div.className = `test-box ${type}`;
+            div.innerHTML = `<h4>${title}</h4><pre>${content}</pre>`;
+            results.appendChild(div);
+        }
+        
+        function clearResults() {
+            results.innerHTML = '';
+        }
+        
+        // Test 1: Localhost Block
+        async function testLocalhostBlock() {
+            addResult('🧪 Test 1: Localhost Block', 'Testing if localhost:3004 calls are blocked...');
+            
+            try {
+                const response = await fetch('http://localhost:3004/api/ping');
+                addResult('❌ Test 1 FAILED', 'Localhost call was NOT blocked! Response: ' + response.status, 'error');
+            } catch (error) {
+                if (error.message.includes('BLOCKED') || error.message.includes('blocked')) {
+                    addResult('✅ Test 1 PASSED', 'Localhost call was successfully blocked: ' + error.message, 'success');
+                } else {
+                    addResult('⚠️ Test 1 UNCLEAR', 'Call failed but unclear if blocked: ' + error.message, 'info');
+                }
+            }
+        }
+        
+        // Test 2: API Proxy
+        async function testAPIProxy() {
+            addResult('🧪 Test 2: API Proxy', 'Testing API proxy functionality...');
+            
+            try {
+                const response = await fetch('/html/api-proxy.php?service=face-ai&endpoint=ping');
+                const data = await response.json();
+                
+                if (data.success) {
+                    addResult('✅ Test 2 PASSED', 'API Proxy working: ' + JSON.stringify(data, null, 2), 'success');
+                } else {
+                    addResult('❌ Test 2 FAILED', 'API Proxy error: ' + JSON.stringify(data, null, 2), 'error');
+                }
+            } catch (error) {
+                addResult('❌ Test 2 ERROR', 'API Proxy request failed: ' + error.message, 'error');
+            }
+        }
+        
+        // Test 3: Server Status
+        async function testServerStatus() {
+            addResult('🧪 Test 3: Server Status', 'Checking server status...');
+            
+            try {
+                const response = await fetch('/html/auto-start-servers.php?action=status');
+                const data = await response.json();
+                
+                let statusText = '';
+                statusText += `Face AI (port ${data.face_ai.port}): ${data.face_ai.status}\n`;
+                statusText += `Chatbot (port ${data.chatbot.port}): ${data.chatbot.status}\n`;
+                statusText += `Timestamp: ${data.timestamp}`;
+                
+                addResult('✅ Test 3 COMPLETED', statusText, 'success');
+            } catch (error) {
+                addResult('❌ Test 3 ERROR', 'Server status check failed: ' + error.message, 'error');
+            }
+        }
+        
+        // Auto-run basic checks on load
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                addResult('🔧 Auto Check', 'Running automatic checks...', 'info');
+                
+                // Check if override is working
+                if (window.TENTEN_HOSTING) {
+                    addResult('✅ Override Status', 'Tenten hosting override is ACTIVE', 'success');
+                } else if (isHosting) {
+                    addResult('⚠️ Override Status', 'Hosting detected but override not found', 'error');
+                } else {
+                    addResult('ℹ️ Override Status', 'Local environment - override not needed', 'info');
+                }
+                
+                // Check fetch override
+                if (window.fetch.toString().includes('BLOCKED') || window.fetch.toString().includes('localhost:3004')) {
+                    addResult('✅ Fetch Override', 'Fetch function has been overridden', 'success');
+                } else {
+                    addResult('❌ Fetch Override', 'Fetch function NOT overridden', 'error');
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,142 @@
+/* LAYOUT 3 CONTAINER OVERRIDE - ĐẢM BẢO HOẠT ĐỘNG NHƯ TEST-LAYOUT.HTML */
+
+/* Reset body và html hoàn toàn */
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+body {
+    font-family: Arial, sans-serif !important;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%) !important;
+}
+
+/* Container chính - layout 3 cột */
+.community-container {
+    display: flex !important;
+    height: 100vh !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    padding-top: 70px !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+}
+
+/* Container 1: Chat (Trái) - 300px */
+.chat-container {
+    width: 300px !important;
+    min-width: 300px !important;
+    max-width: 300px !important;
+    height: calc(100vh - 70px) !important;
+    background: #f8fafc !important;
+    border-right: 1px solid #e2e8f0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 20px !important;
+    flex-shrink: 0 !important;
+    position: relative !important;
+}
+
+/* Container 2: Posts (Giữa) - flex 1 */
+.posts-container {
+    flex: 1 !important;
+    height: calc(100vh - 70px) !important;
+    background: #f1f5f9 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 20px !important;
+    position: relative !important;
+}
+
+/* Container 3: Search (Phải) - 320px */
+.search-container {
+    width: 320px !important;
+    min-width: 320px !important;
+    max-width: 320px !important;
+    height: calc(100vh - 70px) !important;
+    background: #f8fafc !important;
+    border-left: 1px solid #e2e8f0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 20px !important;
+    flex-shrink: 0 !important;
+    position: relative !important;
+}
+
+/* Header cho mỗi container */
+.container-header {
+    position: sticky !important;
+    top: 0 !important;
+    background: #f8fafc !important;
+    padding: 15px 0 !important;
+    margin-bottom: 20px !important;
+    border-bottom: 2px solid #6366f1 !important;
+    z-index: 10 !important;
+}
+
+.posts-container .container-header {
+    background: #f1f5f9 !important;
+}
+
+.container-title {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    color: #1f2937 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+
+.container-title i {
+    color: #6366f1 !important;
+    font-size: 1.3rem !important;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .chat-container {
+        display: none !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .chat-container,
+    .search-container {
+        display: none !important;
+    }
+    
+    .posts-container {
+        width: 100% !important;
+        padding: 15px !important;
+    }
+}
+
+/* Custom scrollbar */
+.chat-container::-webkit-scrollbar,
+.posts-container::-webkit-scrollbar,
+.search-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-container::-webkit-scrollbar-track,
+.posts-container::-webkit-scrollbar-track,
+.search-container::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.chat-container::-webkit-scrollbar-thumb,
+.posts-container::-webkit-scrollbar-thumb,
+.search-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #6366f1, #a5b4fc);
+    border-radius: 4px;
+}
+
+/* Hide conflicting elements */
+.community-hero, .community-grid, .main-content, .left-sidebar, .right-sidebar {
+    display: none !important;
+} 

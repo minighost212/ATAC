@@ -1,0 +1,353 @@
+
+/* Thiết kế mới cho footer - màu xanh hi vọng */
+.footer {
+    background: linear-gradient(135deg, #1e88e5, #0d47a1);
+    color: white;
+    padding: 4rem 0 2rem;
+    position: relative;
+    overflow: hidden;
+    border-top: 5px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Hiệu ứng sóng nước */
+.wave-container {
+    position: absolute;
+    width: 100%;
+    top: -10px;
+    left: 0;
+    height: 50px;
+    overflow: hidden;
+}
+
+.wave {
+    position: absolute;
+    width: 200%;
+    height: 50px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z' opacity='.25' fill='%23FFFFFF'/%3E%3C/svg%3E");
+    background-size: 1200px 100%;
+    animation: wave-animation 25s infinite linear;
+}
+
+.wave1 {
+    z-index: 3;
+    opacity: 0.3;
+    bottom: 0;
+    animation-duration: 25s;
+}
+
+.wave2 {
+    z-index: 2;
+    opacity: 0.2;
+    bottom: 10px;
+    animation-duration: 20s;
+    animation-delay: -5s;
+}
+
+.wave3 {
+    z-index: 1;
+    opacity: 0.1;
+    bottom: 15px;
+    animation-duration: 30s;
+    animation-delay: -2s;
+}
+
+@keyframes wave-animation {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Hiệu ứng đốm sáng */
+.footer-dots {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.footer-dot {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    animation: float-up 15s infinite linear;
+}
+
+@keyframes float-up {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+}
+
+/* Tiêu đề footer */
+.footer-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    color: #ffffff;
+}
+
+/* Xóa gạch chân cho tiêu đề footer */
+.footer-title::after {
+    content: none;
+}
+
+/* Logo footer */
+.footer-brand {
+    margin-bottom: 1.5rem;
+}
+
+.footer-logo-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: #64B5F6;
+    border-radius: 50%;
+    margin-right: 10px;
+    box-shadow: 0 0 15px rgba(100, 181, 246, 0.8);
+    animation: pulse-logo 2s infinite alternate;
+}
+
+@keyframes pulse-logo {
+    0% { transform: scale(1); box-shadow: 0 0 15px rgba(100, 181, 246, 0.8); }
+    100% { transform: scale(1.1); box-shadow: 0 0 20px rgba(100, 181, 246, 1); }
+}
+
+.footer-logo-text {
+    background: linear-gradient(to right, #ffffff, #90CAF9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+}
+
+.footer-slogan {
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.footer-cta {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #90CAF9;
+    margin-top: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.footer-cta:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+/* Links */
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    padding: 8px 0;
+    transition: all 0.3s ease;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.footer-links a i {
+    margin-right: 10px;
+    font-size: 0.9rem;
+    color: #64B5F6;
+    transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: white;
+    transform: translateX(5px);
+}
+
+.footer-links a:hover i {
+    color: #ffffff;
+    transform: scale(1.2);
+}
+
+/* Điều chỉnh khoảng cách giữa các cột */
+.footer .row.justify-content-between > [class*="col-"] {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Đảm bảo các tiêu đề cùng chiều cao */
+.footer .footer-title {
+    height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+/* Social links */
+.social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.social-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #64B5F6, #1976D2);
+    opacity: 0;
+    z-index: -1;
+    transition: all 0.3s ease;
+    transform: scale(0);
+}
+
+.social-link:hover {
+    transform: translateY(-5px);
+    color: white;
+    border-color: transparent;
+}
+
+.social-link:hover::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Footer contact */
+.footer-contact {
+    margin-top: 1.5rem;
+}
+
+.footer-contact p {
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.footer-contact p i {
+    margin-right: 10px;
+    color: #64B5F6;
+}
+
+/* Footer divider */
+.footer-divider {
+    display: flex;
+    align-items: center;
+    margin: 2rem 0;
+}
+
+.footer-divider-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.footer-divider-icon {
+    padding: 0 15px;
+    color: #64B5F6;
+    animation: pulse-heart 2s infinite;
+}
+
+@keyframes pulse-heart {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* Footer bottom */
+.footer-bottom {
+    padding-top: 1rem;
+}
+
+.copyright {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+.footer-legal {
+    font-size: 0.9rem;
+}
+
+.footer-legal a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin: 0 5px;
+}
+
+.footer-legal a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.footer-legal-divider {
+    color: rgba(255, 255, 255, 0.4);
+    margin: 0 5px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .footer {
+        padding: 3rem 0 1.5rem;
+    }
+    
+    .footer-title {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-bottom {
+        text-align: center;
+    }
+    
+    .footer-legal {
+        margin-top: 1rem;
+        text-align: center;
+    }
+    
+    .text-md-end {
+        text-align: center !important;
+    }
+}

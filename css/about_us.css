@@ -1,0 +1,408 @@
+/* CSS cho phần Về chúng tôi */
+.about-us-section {
+    padding: 100px 0 80px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 0;
+    box-shadow: none;
+    border-radius: 0;
+    background: linear-gradient(180deg, #e3f2fd 0%, #ffffff 100%);
+    z-index: 10;
+}
+
+/* Decorative elements */
+.about-us-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(to right, #2196f3, #64b5f6);
+    z-index: 2;
+}
+
+.about-us-section::after {
+    content: '';
+    position: absolute;
+    top: 50px;
+    right: -100px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(76, 175, 80, 0.1) 0%, rgba(139, 195, 74, 0.05) 70%, rgba(255, 255, 255, 0) 100%);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.about-us-bg-circle {
+    position: absolute;
+    bottom: -150px;
+    left: -150px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(76, 175, 80, 0.08) 0%, rgba(139, 195, 74, 0.04) 70%, rgba(255, 255, 255, 0) 100%);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+/* Section badge */
+.section-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #2196f3, #64b5f6);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 10px rgba(76, 175, 80, 0.3);
+    position: relative;
+    overflow: hidden;
+    font-family: 'Nunito', sans-serif;
+    letter-spacing: 0.5px;
+    transform: translateY(0);
+    transition: all 0.3s ease;
+}
+
+.section-badge::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: skewX(-30deg);
+    transition: all 0.6s ease;
+}
+
+.section-badge:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+}
+
+.section-badge:hover::before {
+    left: 100%;
+}
+
+.about-us-title {
+    position: relative;
+    color: #1565c0;
+    font-size: 2.8rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 25px;
+    font-family: 'Montserrat', sans-serif;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.about-us-title::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #2196f3, #64b5f6);
+    border-radius: 2px;
+    box-shadow: 0 2px 5px rgba(76, 175, 80, 0.3);
+}
+
+.about-us-description {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 60px;
+    font-size: 1.2rem;
+    color: #444;
+    line-height: 1.8;
+    font-family: 'Nunito', sans-serif;
+}
+
+.team-members {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 5;
+}
+
+.team-member {
+    width: 320px;
+    background: linear-gradient(145deg, #ffffff, #f8f9fa);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 35px;
+    text-align: center;
+    transition: all 0.4s ease;
+    transform: translateY(0);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(76, 175, 80, 0.1);
+}
+
+.team-member::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #4caf50, #8bc34a);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.team-member:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.team-member:hover::before {
+    transform: scaleX(1);
+}
+
+.member-image {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 25px;
+    border: 6px solid #ffffff;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    transition: all 0.5s ease;
+}
+
+.member-image::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 0 rgba(76, 175, 80, 0.5);
+    transition: box-shadow 0.4s ease;
+}
+
+.team-member:hover .member-image {
+    border-color: #4caf50;
+    transform: scale(1.05);
+}
+
+.team-member:hover .member-image::after {
+    box-shadow: inset 0 0 0 6px rgba(76, 175, 80, 0.5);
+}
+
+.member-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.6s ease;
+}
+
+.team-member:hover .member-image img {
+    transform: scale(1.1);
+}
+
+.member-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.6rem;
+    font-style: italic;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    position: relative;
+    display: inline-block;
+}
+
+.member-name::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 2px;
+    background-color: #4caf50;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.team-member:hover .member-name::after {
+    opacity: 1;
+}
+
+.member-role {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    color: #2196f3;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+.member-desc {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.7;
+}
+
+.social-icons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.social-icons a {
+    width: 40px;
+    height: 40px;
+    background-color: #f5f5f5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.social-icons a:hover {
+    background: linear-gradient(135deg, #4caf50, #8bc34a);
+    color: white;
+    transform: translateY(-5px) rotate(10deg);
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+}
+
+/* Hero section connector */
+.hero-about-connector {
+    position: absolute;
+    top: -30px;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(232, 245, 233, 1) 100%);
+    z-index: 5;
+}
+
+/* Responsive styles */
+@media (max-width: 992px) {
+    .about-us-section {
+        padding: 80px 0 60px;
+    }
+    
+    .team-members {
+        gap: 30px;
+    }
+    
+    .team-member {
+        width: 300px;
+        padding: 30px;
+    }
+    
+    .about-us-title {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-us-section {
+        padding: 70px 0 50px;
+        border-radius: 30% 30% 0 0 / 5%;
+    }
+    
+    .about-us-title {
+        font-size: 2.2rem;
+    }
+    
+    .about-us-description {
+        font-size: 1.1rem;
+        padding: 0 20px;
+        margin-bottom: 40px;
+    }
+    
+    .team-member {
+        width: 100%;
+        max-width: 320px;
+    }
+    
+    .member-image {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+/* Animation classes */
+.fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-up.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-100 {
+    transition-delay: 100ms;
+}
+
+.delay-200 {
+    transition-delay: 200ms;
+}
+
+.delay-300 {
+    transition-delay: 300ms;
+}
+
+.delay-400 {
+    transition-delay: 400ms;
+}
+
+.delay-500 {
+    transition-delay: 500ms;
+}
+
+/* Floating animation for team members */
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.float-animation {
+    animation: float 5s ease-in-out infinite;
+}
+
+.float-animation-delay-1 {
+    animation-delay: 0.5s;
+}
+
+.float-animation-delay-2 {
+    animation-delay: 1s;
+}
+
+/* Pulse effect for member images */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(76, 175, 80, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+    }
+} 

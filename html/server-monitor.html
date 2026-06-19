@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Monitor - K91 Web Application</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .controls {
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary { background: #007bff; color: white; }
+        .btn-primary:hover { background: #0056b3; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-success:hover { background: #1e7e34; }
+        .btn-warning { background: #ffc107; color: #212529; }
+        .btn-warning:hover { background: #e0a800; }
+        
+        .servers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .server-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 4px solid #dee2e6;
+            transition: all 0.3s ease;
+        }
+        
+        .server-card.running { border-left-color: #28a745; }
+        .server-card.stopped { border-left-color: #dc3545; }
+        
+        .server-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .server-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #dee2e6;
+            animation: pulse 2s infinite;
+        }
+        
+        .status-indicator.running { background: #28a745; }
+        .status-indicator.stopped { background: #dc3545; }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .server-info {
+            color: #6c757d;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .server-info strong { color: #495057; }
+        
+        .mode-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .mode-badge.local-mode {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .mode-badge.external-mode {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .server-card.external-mode {
+            border-left: 4px solid #ffc107;
+        }
+        
+        .server-card.local-mode {
+            border-left: 4px solid #28a745;
+        }
+        
+        .alert {
+            padding: 15px;
+            margin: 20px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+        }
+        
+        .alert-warning {
+            background-color: #fff3cd;
+            border-color: #ffeaa7;
+            color: #856404;
+        }
+        
+        .alert h4 {
+            margin-top: 0;
+            color: inherit;
+        }
+        
+        .alert code {
+            background: rgba(0,0,0,0.1);
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        
+        .logs-section {
+            margin: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        
+        .logs-content {
+            background: #212529;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.4;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #6c757d;
+        }
+        
+        .loading .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #007bff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🖥️ Server Monitor</h1>
+            <p>Theo dõi trạng thái hoạt động của các server K91</p>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-primary" onclick="refreshStatus()">🔄 Làm mới</button>
+            <button class="btn btn-success" onclick="startAllServers()">🚀 Khởi động tất cả</button>
+            <button class="btn btn-warning" onclick="toggleAutoRefresh()">⏰ Tự động làm mới</button>
+            <button class="btn btn-info" onclick="checkApiStatus()">🔑 Kiểm tra API</button>
+        </div>
+        
+        <div id="api-notice" class="alert alert-warning" style="display: none;">
+            <h4>⚠️ Chế độ External API</h4>
+            <p>Hosting của bạn không hỗ trợ khởi động local servers. Đang sử dụng external APIs.</p>
+            <p><strong>Cần cấu hình:</strong> Tạo file <code>.env</code> với API keys từ 
+                <a href="https://replicate.com/account/api-tokens" target="_blank">Replicate</a> và 
+                <a href="https://ai.google.dev/gemini-api/docs/api-key" target="_blank">Gemini</a>
+            </p>
+            <button class="btn btn-sm btn-secondary" onclick="testExternalApis()">Test APIs</button>
+        </div>
+        
+        <div id="servers-container">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>Đang tải trạng thái server...</p>
+            </div>
+        </div>
+        
+        <div class="logs-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h3>📜 Logs</h3>
+                <button class="btn btn-primary" onclick="clearLogs()">Xóa logs</button>
+            </div>
+            <div id="logs-content" class="logs-content">Logs sẽ hiển thị ở đây...</div>
+        </div>
+    </div>
+
+    <script>
+        let autoRefreshInterval = null;
+        let isAutoRefreshEnabled = false;
+        
+        async function makeRequest(action) {
+            try {
+                const response = await fetch(`./auto-start-servers.php?action=${action}`);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                return await response.json();
+            } catch (error) {
+                console.error('Request failed:', error);
+                addLog(`❌ Lỗi request: ${error.message}`, 'error');
+                return { success: false, error: error.message };
+            }
+        }
+        
+        async function refreshStatus() {
+            addLog('🔄 Đang làm mới trạng thái server...', 'info');
+            
+            try {
+                const response = await makeRequest('status');
+                
+                if (response.success) {
+                    displayServers(response.status);
+                    addLog('✅ Đã cập nhật trạng thái server', 'success');
+                } else {
+                    throw new Error(response.error || 'Unknown error');
+                }
+            } catch (error) {
+                addLog(`❌ Lỗi khi làm mới: ${error.message}`, 'error');
+            }
+        }
+        
+        async function startAllServers() {
+            addLog('🚀 Đang khởi động tất cả server...', 'info');
+            
+            try {
+                const response = await makeRequest('start');
+                
+                if (response.success) {
+                    displayServers(response.status);
+                    addLog('✅ Đã khởi động thành công tất cả server', 'success');
+                } else {
+                    throw new Error(response.message || 'Unknown error');
+                }
+            } catch (error) {
+                addLog(`❌ Lỗi khi khởi động: ${error.message}`, 'error');
+            }
+        }
+        
+        function displayServers(status) {
+            const container = document.getElementById('servers-container');
+            
+            if (!status || Object.keys(status).length === 0) {
+                container.innerHTML = '<div class="loading"><p>Không có dữ liệu server</p></div>';
+                return;
+            }
+            
+            // Check if any server is in external mode
+            const hasExternalMode = Object.values(status).some(server => server.mode === 'external');
+            const apiNotice = document.getElementById('api-notice');
+            
+            if (hasExternalMode) {
+                apiNotice.style.display = 'block';
+            } else {
+                apiNotice.style.display = 'none';
+            }
+            
+            const serversGrid = document.createElement('div');
+            serversGrid.className = 'servers-grid';
+            
+            for (const [key, server] of Object.entries(status)) {
+                const serverCard = document.createElement('div');
+                const statusClass = server.running ? 'running' : 'stopped';
+                const statusText = server.running ? 'Đang chạy' : 'Đã dừng';
+                const statusIcon = server.running ? '🟢' : '🔴';
+                
+                const modeText = server.mode === 'external' ? '🌐 External API' : '🏠 Local Server';
+                const modeClass = server.mode === 'external' ? 'external-mode' : 'local-mode';
+                
+                serverCard.className = `server-card ${statusClass} ${modeClass}`;
+                serverCard.innerHTML = `
+                    <div class="server-header">
+                        <div class="server-name">${server.name}</div>
+                        <div class="status-indicator ${statusClass}"></div>
+                    </div>
+                    <div class="server-info">
+                        <strong>Trạng thái:</strong> ${statusIcon} ${statusText}<br>
+                        <strong>Port:</strong> ${server.port}<br>
+                        <strong>PID:</strong> ${server.pid || 'N/A'}<br>
+                        <strong>Mode:</strong> <span class="mode-badge ${modeClass}">${modeText}</span><br>
+                        <strong>URL:</strong> <a href="http://localhost:${server.port}" target="_blank">http://localhost:${server.port}</a>
+                    </div>
+                `;
+                
+                serversGrid.appendChild(serverCard);
+            }
+            
+            container.innerHTML = '';
+            container.appendChild(serversGrid);
+        }
+        
+        function addLog(message, type = 'info') {
+            const logsContent = document.getElementById('logs-content');
+            const timestamp = new Date().toLocaleTimeString();
+            const typeIcon = {
+                'info': 'ℹ️',
+                'success': '✅',
+                'error': '❌',
+                'warning': '⚠️'
+            }[type] || 'ℹ️';
+            
+            const logLine = `[${timestamp}] ${typeIcon} ${message}\n`;
+            logsContent.textContent += logLine;
+            logsContent.scrollTop = logsContent.scrollHeight;
+        }
+        
+        function clearLogs() {
+            document.getElementById('logs-content').textContent = '';
+            addLog('Logs đã được xóa', 'info');
+        }
+        
+        function toggleAutoRefresh() {
+            const button = event.target;
+            
+            if (isAutoRefreshEnabled) {
+                clearInterval(autoRefreshInterval);
+                isAutoRefreshEnabled = false;
+                button.textContent = '⏰ Tự động làm mới';
+                addLog('⏸️ Đã tắt tự động làm mới', 'info');
+            } else {
+                autoRefreshInterval = setInterval(refreshStatus, 10000);
+                isAutoRefreshEnabled = true;
+                button.textContent = '⏸️ Dừng tự động';
+                addLog('▶️ Đã bật tự động làm mới (10s)', 'info');
+            }
+        }
+        
+        async function checkApiStatus() {
+            addLog('🔑 Đang kiểm tra API status...', 'info');
+            
+            try {
+                const response = await fetch('./api-proxy.php?service=status');
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    const services = result.services;
+                    addLog('✅ API Status Check:', 'success');
+                    
+                    for (const [service, info] of Object.entries(services)) {
+                        const status = info.available ? '✅ Available' : '❌ Missing Key';
+                        addLog(`  - ${service}: ${status} (${info.status})`, info.available ? 'success' : 'error');
+                    }
+                } else {
+                    throw new Error(result.error || 'Unknown error');
+                }
+            } catch (error) {
+                addLog(`❌ Lỗi kiểm tra API: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testExternalApis() {
+            addLog('🧪 Đang test External APIs...', 'info');
+            
+            // Test Face AI
+            try {
+                const faceAiResponse = await fetch('./api-proxy.php?service=face-ai&endpoint=ping');
+                const faceAiResult = await faceAiResponse.json();
+                
+                if (faceAiResult.success) {
+                    addLog('✅ Face AI API: Working', 'success');
+                } else {
+                    addLog(`❌ Face AI API: ${faceAiResult.error}`, 'error');
+                }
+            } catch (error) {
+                addLog(`❌ Face AI API Test Failed: ${error.message}`, 'error');
+            }
+            
+            // Test Chatbot
+            try {
+                const chatbotResponse = await fetch('./api-proxy.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        service: 'chatbot',
+                        endpoint: 'chat',
+                        message: 'Hello, this is a test message'
+                    })
+                });
+                
+                const chatbotResult = await chatbotResponse.json();
+                
+                if (chatbotResult.success) {
+                    addLog('✅ Chatbot API: Working', 'success');
+                    addLog(`  Response: ${chatbotResult.reply.substring(0, 100)}...`, 'info');
+                } else {
+                    addLog(`❌ Chatbot API: ${chatbotResult.error}`, 'error');
+                }
+            } catch (error) {
+                addLog(`❌ Chatbot API Test Failed: ${error.message}`, 'error');
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            addLog('🎯 Server Monitor đã được khởi tạo', 'info');
+            refreshStatus();
+        });
+    </script>
+</body>
+</html>

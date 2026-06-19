@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mô Phỏng Khuôn Mặt Theo Thời Gian</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Mô Phỏng Khuôn Mặt Theo Thời Gian</h1>
+        <p class="subtitle">Xem khuôn mặt của bạn thay đổi theo thời gian với công nghệ AI</p>
+
+        <div class="upload-section">
+            <label for="imageUpload" class="upload-button">Tải ảnh lên</label>
+            <input type="file" id="imageUpload" accept="image/*">
+            <p class="hint">Hãy chọn ảnh khuôn mặt chính diện, rõ nét</p>
+        </div>
+
+        <div class="processing-section">
+            <div class="slider-container">
+                <label for="ageSlider">Tuổi: <span id="ageValue">25</span></label>
+                <input type="range" id="ageSlider" min="1" max="100" value="25">
+            </div>
+            <button id="processButton" disabled>Xử lý ảnh</button>
+        </div>
+
+        <div class="result-section">
+            <div class="image-container">
+                <div class="original-image">
+                    <h3>Ảnh gốc</h3>
+                    <img id="inputImage" src="#" alt="Ảnh gốc" style="display: none;">
+                    <canvas id="inputCanvas"></canvas>
+                </div>
+                <div class="processed-image">
+                    <h3>Khuôn mặt theo tuổi: <span id="resultAge">25</span></h3>
+                    <canvas id="outputCanvas"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading-overlay">
+            <div class="spinner"></div>
+            <p>Đang xử lý...</p>
+        </div>
+
+        <div class="info-section">
+            <h2>Hướng dẫn sử dụng</h2>
+            <ol>
+                <li>Tải lên ảnh có khuôn mặt rõ nét, chính diện</li>
+                <li>Di chuyển thanh trượt để chọn độ tuổi muốn mô phỏng</li>
+                <li>Nhấn nút "Xử lý ảnh" và đợi kết quả</li>
+            </ol>
+            <p class="disclaimer">Lưu ý: Kết quả mô phỏng chỉ mang tính tham khảo và có thể khác với thực tế.</p>
+        </div>
+    </div>
+
+    <!-- Tải thư viện face-api.js và TensorFlow từ CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.1/dist/face-api.min.js"></script>
+    <!-- Tải các module JavaScript của ứng dụng -->
+    <script src="../javaScript/face_detection.js"></script>
+    <script src="../javaScript/ai_face_transformer.js"></script>
+    <script src="../javaScript/main.js"></script>
+</body>
+</html> 

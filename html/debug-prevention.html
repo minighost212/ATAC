@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Prevention</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { padding: 20px; font-family: Arial, sans-serif; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+        .prevention-section { background: #f0fdf4; border: 2px solid #16a34a; padding: 16px; margin: 20px 0; }
+        .prevention-title { color: #16a34a; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+        .prevention-list { list-style: none; padding: 0; margin: 0; }
+        .prevention-list li { position: relative; padding-left: 24px; margin-bottom: 8px; color: #15803d; }
+        .prevention-list li::before { content: '✓'; position: absolute; left: 0; color: #16a34a; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Debug Prevention Sections</h1>
+    
+    <div class="test-section">
+        <h3>Manual HTML Test:</h3>
+        <div class="prevention-section">
+            <h5 class="prevention-title">
+                <i class="fas fa-shield-alt"></i>
+                Cách phòng tránh cụ thể:
+            </h5>
+            <ul class="prevention-list">
+                <li>Test prevention method 1</li>
+                <li>Test prevention method 2</li>
+                <li>Test prevention method 3</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h3>JavaScript Generated:</h3>
+        <div id="js-generated"></div>
+    </div>
+    
+    <script>
+        // Test data
+        const testData = {
+            prevention: [
+                'Luôn giữ túi xách, ví ở phía trước thân người',
+                'Sử dụng túi có khóa kéo và giữ chặt khi ở nơi đông người',
+                'Không để điện thoại, ví ở túi sau quần hoặc túi ngoài ba lô'
+            ]
+        };
+        
+        // Generate prevention HTML
+        function generatePreventionHTML(preventionArray) {
+            if (!preventionArray || !Array.isArray(preventionArray) || preventionArray.length === 0) {
+                return '<p>No prevention data</p>';
+            }
+            
+            return `
+                <div class="prevention-section">
+                    <h5 class="prevention-title">
+                        <i class="fas fa-shield-alt"></i>
+                        Cách phòng tránh cụ thể:
+                    </h5>
+                    <ul class="prevention-list">
+                        ${preventionArray.map(method => `<li>${method}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+        }
+        
+        // Render test
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.getElementById('js-generated');
+            const html = generatePreventionHTML(testData.prevention);
+            container.innerHTML = html;
+            
+            console.log('Generated HTML:', html);
+            console.log('Container content:', container.innerHTML);
+        });
+    </script>
+</body>
+</html> 

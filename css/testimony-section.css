@@ -1,0 +1,436 @@
+/* 
+CSS riêng cho Testimony Section 
+Chỉ áp dụng cho phần có class testimony-section-wrapper
+*/
+
+/* Import chỉ những CSS cần thiết cho Testimony Section */
+@import url('https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css');
+@import url('../212/css/animate.css');
+@import url('../212/css/owl.carousel.min.css');
+
+.testimony-section-wrapper {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+.testimony-section-wrapper * {
+  box-sizing: border-box;
+}
+
+/* Section Base */
+.testimony-section-wrapper .ftco-section {
+  padding: 6em 0;
+  position: relative;
+}
+
+@media (max-width: 767.98px) {
+  .testimony-section-wrapper .ftco-section {
+    padding: 6em 0;
+  }
+}
+
+/* Testimony Section Specific - từ 212/css/style.css */
+.testimony-section-wrapper .testimony-section {
+  position: relative;
+  z-index: 0;
+  background-position: center center !important;
+  background-attachment: fixed;
+}
+
+.testimony-section-wrapper .testimony-section .img-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  content: '';
+}
+
+.testimony-section-wrapper .testimony-section .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  content: '';
+  background: #000000;
+  opacity: .7;
+}
+
+.testimony-section-wrapper .testimony-section .owl-carousel {
+  margin: 0;
+}
+
+.testimony-section-wrapper .testimony-section .owl-carousel .owl-stage-outer {
+  padding: 1.5em 0 2em 0;
+  position: relative;
+}
+
+.testimony-section-wrapper .testimony-section .owl-nav {
+  position: absolute;
+  top: 100%;
+  width: 100%;
+}
+
+.testimony-section-wrapper .testimony-section .owl-nav .owl-prev,
+.testimony-section-wrapper .testimony-section .owl-nav .owl-next {
+  position: absolute;
+  -webkit-transform: translateY(-50%);
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);
+  margin-top: -10px;
+  outline: none !important;
+  -moz-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  -webkit-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+  opacity: 0;
+}
+
+.testimony-section-wrapper .testimony-section .owl-nav .owl-prev span:before,
+.testimony-section-wrapper .testimony-section .owl-nav .owl-next span:before {
+  font-size: 30px;
+  color: rgba(0, 0, 0, 0.5);
+  -moz-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  -webkit-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+}
+
+.testimony-section-wrapper .testimony-section .owl-nav .owl-prev:hover span:before,
+.testimony-section-wrapper .testimony-section .owl-nav .owl-prev:focus span:before,
+.testimony-section-wrapper .testimony-section .owl-nav .owl-next:hover span:before,
+.testimony-section-wrapper .testimony-section .owl-nav .owl-next:focus span:before {
+  color: #fff;
+}
+
+.testimony-section-wrapper .testimony-section .owl-nav .owl-prev {
+  left: 50%;
+  margin-left: -80px;
+}
+
+.testimony-section-wrapper .testimony-section .owl-nav .owl-next {
+  right: 50%;
+  margin-right: -80px;
+}
+
+.testimony-section-wrapper .testimony-section:hover .owl-nav .owl-prev,
+.testimony-section-wrapper .testimony-section:hover .owl-nav .owl-next {
+  opacity: 1;
+}
+
+.testimony-section-wrapper .testimony-section:hover .owl-nav .owl-prev {
+  left: 50%;
+  margin-left: -80px;
+}
+
+.testimony-section-wrapper .testimony-section:hover .owl-nav .owl-next {
+  right: 50%;
+  margin-right: -80px;
+}
+
+.testimony-section-wrapper .testimony-section .owl-dots {
+  text-align: center;
+}
+
+.testimony-section-wrapper .testimony-section .owl-dots .owl-dot {
+  width: 10px;
+  height: 10px;
+  margin: 5px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.testimony-section-wrapper .testimony-section .owl-dots .owl-dot.active {
+  background: #b7472a;
+}
+
+/* Heading Section */
+.testimony-section-wrapper .heading-section {
+  text-align: center;
+  margin: 0 auto;
+}
+
+.testimony-section-wrapper .heading-section .subheading {
+  font-size: 18px;
+  display: inline-block;
+  margin-bottom: 0;
+  color: #b7472a;
+  font-size: 16px;
+  text-transform: uppercase;
+  font-weight: 700;
+  position: relative;
+}
+
+.testimony-section-wrapper .heading-section h2 {
+  font-size: 40px;
+  font-weight: 700;
+}
+
+@media (max-width: 767.98px) {
+  .testimony-section-wrapper .heading-section h2 {
+    font-size: 28px;
+  }
+}
+
+.testimony-section-wrapper .heading-section.heading-section-white .subheading {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.testimony-section-wrapper .heading-section.heading-section-white h2 {
+  font-size: 40px;
+  color: #fff;
+}
+
+.testimony-section-wrapper .heading-section.heading-section-white p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Flexbox Utilities */
+.testimony-section-wrapper .d-flex {
+  display: -webkit-box !important;
+  display: -ms-flexbox !important;
+  display: flex !important;
+}
+
+.testimony-section-wrapper .justify-content-center {
+  -webkit-box-pack: center !important;
+  -ms-flex-pack: center !important;
+  justify-content: center !important;
+}
+
+.testimony-section-wrapper .align-items-center {
+  -webkit-box-align: center !important;
+  -ms-flex-align: center !important;
+  align-items: center !important;
+}
+
+/* Animation */
+.testimony-section-wrapper .ftco-animate {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.testimony-section-wrapper .ftco-animate.animated {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Additional animation classes */
+.testimony-section-wrapper .animated {
+  -webkit-animation-duration: 1s;
+  animation-duration: 1s;
+  -webkit-animation-fill-mode: both;
+  animation-fill-mode: both;
+}
+
+.testimony-section-wrapper .ftco-animated {
+  -webkit-animation-duration: .5s;
+  animation-duration: .5s;
+  -webkit-animation-fill-mode: both;
+  animation-fill-mode: both;
+}
+
+/* Owl Carousel - main.js sẽ tự khởi tạo carousel */
+
+/* Testimony Wrap */
+.testimony-section-wrapper .testimony-wrap {
+  display: block;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0 20px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.03);
+  -webkit-box-shadow: 0px 30px 33px -41px rgba(0, 0, 0, 0.24);
+  -moz-box-shadow: 0px 30px 33px -41px rgba(0, 0, 0, 0.24);
+  box-shadow: 0px 30px 33px -41px rgba(0, 0, 0, 0.24);
+}
+
+.testimony-section-wrapper .testimony-wrap .text p {
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.testimony-section-wrapper .testimony-wrap .icon {
+  position: absolute;
+  top: -20px;
+  left: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #b7472a;
+}
+
+.testimony-section-wrapper .testimony-wrap .icon span {
+  color: #fff;
+}
+
+.testimony-section-wrapper .user-img {
+  width: 80px;
+  height: 80px;
+  position: relative;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -ms-border-radius: 50%;
+  border-radius: 50%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+}
+
+.testimony-section-wrapper .testimony-wrap .name {
+  font-weight: 400;
+  font-size: 20px;
+  margin-bottom: 0;
+  color: #fff;
+  font-style: normal !important;
+}
+
+.testimony-section-wrapper .testimony-wrap .position {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Bootstrap Grid Classes - từ 212/css/style.css */
+.testimony-section-wrapper .container {
+  width: 100%;
+  padding-right: 15px;
+  padding-left: 15px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+@media (min-width: 576px) {
+  .testimony-section-wrapper .container {
+    max-width: 540px;
+  }
+}
+
+@media (min-width: 768px) {
+  .testimony-section-wrapper .container {
+    max-width: 720px;
+  }
+}
+
+@media (min-width: 992px) {
+  .testimony-section-wrapper .container {
+    max-width: 960px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .testimony-section-wrapper .container {
+    max-width: 1140px;
+  }
+}
+
+.testimony-section-wrapper .row {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin-right: -15px;
+  margin-left: -15px;
+}
+
+.testimony-section-wrapper .col-md-7 {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 58.333333%;
+  flex: 0 0 58.333333%;
+  max-width: 58.333333%;
+  position: relative;
+  width: 100%;
+  min-height: 1px;
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+.testimony-section-wrapper .col-md-12 {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 100%;
+  flex: 0 0 100%;
+  max-width: 100%;
+  position: relative;
+  width: 100%;
+  min-height: 1px;
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+.testimony-section-wrapper .mb-3 {
+  margin-bottom: 1rem !important;
+}
+
+.testimony-section-wrapper .mb-4 {
+  margin-bottom: 1.5rem !important;
+}
+
+.testimony-section-wrapper .mb-5 {
+  margin-bottom: 3rem !important;
+}
+
+.testimony-section-wrapper .py-4 {
+  padding-top: 1.5rem !important;
+  padding-bottom: 1.5rem !important;
+}
+
+.testimony-section-wrapper .pl-3 {
+  padding-left: 1rem !important;
+}
+
+.testimony-section-wrapper .text-center {
+  text-align: center !important;
+}
+
+.testimony-section-wrapper .text {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.testimony-section-wrapper .justify-content-center {
+  -webkit-box-pack: center !important;
+  -ms-flex-pack: center !important;
+  justify-content: center !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .testimony-section-wrapper .col-md-7,
+  .testimony-section-wrapper .col-md-12 {
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 100%;
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  
+  .testimony-section-wrapper .container {
+    padding: 0 20px;
+  }
+  
+  .testimony-section-wrapper .testimony-wrap {
+    padding: 0 15px;
+    margin: 10px;
+  }
+  
+  .testimony-section-wrapper .testimony-wrap .user-img {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .testimony-section-wrapper .testimony-wrap .name {
+    font-size: 18px;
+  }
+  
+  .testimony-section-wrapper .testimony-wrap .position {
+    font-size: 14px;
+  }
+  
+  .testimony-section-wrapper .heading-section h2 {
+    font-size: 28px;
+  }
+  
+  .testimony-section-wrapper .ftco-section {
+    padding: 4em 0;
+  }
+}

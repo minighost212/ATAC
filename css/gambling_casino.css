@@ -1,0 +1,624 @@
+/* CSS Casino Theme cho Cờ Bạc - Drawer Style */
+:root {
+    /* Color Palette - Warning Theme */
+    --casino-red: #d32f2f;
+    --casino-red-dark: #b71c1c;
+    --casino-gold: #757575;
+    --casino-gold-light: #bdbdbd;
+    --casino-green: #37474f;
+    --casino-green-light: #546e7a;
+    --casino-black: #212121;
+    --casino-white: #f5f5f5;
+    --casino-gray: #616161;
+    --casino-blue: #0277bd;
+    
+    /* Accents */
+    --card-red: #d32f2f;
+    --card-black: #212121;
+    --chip-blue: #01579b;
+    --chip-red: #c62828;
+    --chip-green: #2e7d32;
+    --chip-black: #212121;
+    
+    /* Text */
+    --text-light: #f5f5f5;
+    --text-dark: #212121;
+    
+    /* Shadow */
+    --neon-shadow: none;
+    --gold-shadow: none;
+}
+
+:root {
+    --header-height: 85px; /* Chiều cao header */
+}
+
+.casino-container {
+    position: fixed;
+    top: var(--header-height); /* Nằm dưới header */
+    right: -100%; /* Ẩn ban đầu từ bên phải */
+    width: 50%; /* Chiếm 1/2 màn hình */
+    min-width: 420px; /* Độ rộng tối thiểu */
+    max-width: 90vw; /* Đảm bảo responsive */
+    height: calc(100vh - var(--header-height)); /* Trừ chiều cao header */
+    background: linear-gradient(135deg, #212121 0%, #424242 100%);
+    color: var(--text-light);
+    z-index: -1; /* Ẩn hoàn toàn khi không active */
+    visibility: hidden; /* Đảm bảo hoàn toàn ẩn */
+    opacity: 0; /* Thêm opacity để ẩn */
+    overflow-y: auto; /* Cho phép cuộn */
+    overflow-x: hidden; /* Ngăn cuộn ngang */
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s 0.4s, visibility 0s 0.4s, opacity 0.4s ease;
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.3);
+    border-left: 1px solid var(--casino-red);
+    pointer-events: none; /* Không thể tương tác khi ẩn */
+}
+
+.casino-container.active {
+    right: 0; /* Hiện drawer khi active */
+    z-index: 1000; /* Z-index cao khi hiển thị */
+    visibility: visible; /* Hiển thị drawer */
+    opacity: 1; /* Hiển thị hoàn toàn */
+    pointer-events: auto; /* Có thể tương tác */
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s, visibility 0s, opacity 0.4s ease;
+}
+
+.casino-overlay {
+    position: fixed;
+   top: var(--header-height); /* Nằm dưới header */
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(3px);
+    z-index: -1; /* Ẩn hoàn toàn khi không active */
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease, z-index 0s 0.3s;
+    pointer-events: none; /* Không thể tương tác khi ẩn */
+}
+
+.casino-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 999; /* Z-index cao khi hiển thị */
+    pointer-events: auto; /* Có thể tương tác */
+    transition: all 0.3s ease, z-index 0s;
+}
+
+.casino-content {
+    position: relative;
+    padding: 20px;
+    color: var(--text-light);
+}
+
+/* =========== HEADER STYLES =========== */
+.casino-header {
+    text-align: center;
+    margin-bottom: 20px;
+    position: sticky;
+    top: 0;
+    padding-top: 10px;
+    background: linear-gradient(135deg, #212121 0%, #424242 100%);
+    z-index: 5;
+}
+
+.casino-title {
+    font-family: 'Roboto', sans-serif;
+    font-size: 2rem;
+    margin: 0;
+    padding: 0;
+    color: var(--casino-red);
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-block;
+    font-weight: 700;
+}
+
+.casino-subtitle {
+    font-size: 1rem;
+    color: var(--casino-white);
+    margin-top: 10px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.casino-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--casino-red);
+    border: 2px solid var(--text-light);
+    color: var(--text-light);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    z-index: 10;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.casino-close:hover {
+    background: var(--casino-red-dark);
+    transform: rotate(90deg);
+}
+
+.casino-back-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 15px;
+}
+
+.casino-back-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(-5px);
+}
+
+/* =========== CARDS GRID STYLES =========== */
+.casino-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Chỉ 2 cột */
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.casino-card {
+    position: relative;
+    background: var(--casino-green);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    border: 1px solid var(--casino-gold);
+    cursor: pointer;
+}
+
+.casino-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.casino-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+}
+
+.casino-card-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--casino-black);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    border: 2px solid var(--casino-red);
+    color: var(--casino-red);
+    font-size: 1.8rem;
+}
+
+.casino-card-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--text-light);
+}
+
+.casino-card-desc {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text-light);
+    margin-bottom: 15px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.casino-card-examples {
+    margin-top: 10px;
+}
+
+.example-tag {
+    display: inline-block;
+    padding: 4px 8px;
+    margin: 2px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    color: var(--text-light);
+    font-size: 0.75rem;
+    transition: all 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.example-tag:hover {
+    background-color: var(--casino-red);
+    color: var(--text-light);
+}
+
+/* =========== STATS STYLES =========== */
+.casino-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.stat-card {
+    flex: 1;
+    background: var(--casino-black);
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--casino-red);
+}
+
+.stat-number {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--casino-red);
+    margin-bottom: 5px;
+}
+
+.stat-text {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    line-height: 1.3;
+}
+
+ 
+.casino-detail-modal {
+    position: fixed;
+    top: var(--header-height); /* Nằm dưới header */
+    right: -100%;
+    width: 50%;
+    min-width: 420px;
+    max-width: 90vw;
+    height: calc(100vh - var(--header-height)); /* Trừ chiều cao header */
+    background: linear-gradient(135deg, #212121 0%, #424242 100%);
+    color: var(--text-light);
+    z-index: -1; /* Ẩn hoàn toàn khi không active */
+    visibility: hidden; /* Đảm bảo hoàn toàn ẩn */
+    opacity: 0; /* Thêm opacity để ẩn */
+    overflow-y: auto; /* Cho phép cuộn */
+    overflow-x: hidden; /* Ngăn cuộn ngang */
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s 0.4s, visibility 0s 0.4s, opacity 0.4s ease;
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.3);
+    border-left: 1px solid var(--casino-red);
+    pointer-events: none; /* Không thể tương tác khi ẩn */
+}
+.casino-detail-modal.active {
+    right: 0;
+    z-index: 1001; /* Cao hơn casino container khi hiển thị */
+    visibility: visible; /* Hiển thị drawer */
+    opacity: 1; /* Hiển thị hoàn toàn */
+    pointer-events: auto; /* Có thể tương tác */
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s, visibility 0s, opacity 0.4s ease;
+}
+
+.casino-detail-content {
+    position: relative;
+    padding: 20px;
+    color: var(--text-light);
+}
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--casino-red);
+    padding-bottom: 20px;
+    position: sticky;
+    top: 0;
+    background: linear-gradient(135deg, #212121 0%, #424242 100%);
+    z-index: 5;
+}
+
+.detail-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--casino-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+    border: 3px solid var(--casino-red);
+    color: var(--casino-red);
+    font-size: 2.5rem;
+}
+
+.detail-title-group {
+    flex: 1;
+}
+
+.detail-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--casino-red);
+}
+
+.detail-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    font-style: italic;
+}
+
+.detail-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.detail-section {
+    margin-bottom: 30px;
+}
+
+.detail-section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--casino-red);
+    display: flex;
+    align-items: center;
+}
+
+.detail-section-title i {
+    margin-right: 10px;
+}
+
+.detail-description {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: var(--text-light);
+}
+
+.effects-container {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.effects-column {
+    flex: 1;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.effects-column.short-term {
+    background: linear-gradient(145deg, #2a4d69, #1a3d59);
+    border: 1px solid #3a5d79;
+}
+
+.effects-column.long-term {
+    background: linear-gradient(145deg, #701c1c, #601c1c);
+    border: 1px solid #801c1c;
+}
+
+.effects-title {
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 15px;
+    font-weight: 600;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.effects-title i {
+    margin-right: 8px;
+}
+
+.effects-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.effects-list li {
+    padding: 8px 0 8px 28px;
+    position: relative;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.effects-list li:last-child {
+    border-bottom: none;
+}
+
+.effects-list li::before {
+    content: '⚠️';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    font-size: 1rem;
+}
+
+.short-term .effects-list li::before {
+    content: '⚠️';
+}
+
+.long-term .effects-list li::before {
+    content: '⛔';
+}
+
+/* =========== HELP SECTION STYLES =========== */
+.help-section {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: rgba(211, 47, 47, 0.1);
+    border-radius: 8px;
+    border-left: 5px solid var(--casino-blue);
+}
+
+.help-section h3 {
+    color: var(--casino-blue);
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.help-section h3 i {
+    margin-right: 10px;
+}
+
+.help-section p {
+    color: var(--text-light);
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.help-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 20px;
+    background: var(--casino-blue);
+    color: var(--text-light);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.help-button:hover {
+    background: #0288d1;
+    transform: translateY(-2px);
+}
+
+.help-button i {
+    margin-right: 8px;
+}
+
+/* =========== ANIMATIONS & EFFECTS =========== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* =========== CASINO DECORATIONS =========== */
+.card-decoration, .chip-decoration {
+    display: none;
+}
+
+/* =========== WARNING BANNER =========== */
+.warning-banner {
+    background-color: var(--casino-red);
+    color: white;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+}
+
+.warning-banner i {
+    font-size: 24px;
+    margin-right: 15px;
+}
+
+/* =========== RESPONSIVE STYLES =========== */
+@media (max-width: 992px) {
+
+        :root {
+        --header-height: 70px; /* Chiều cao header nhỏ hơn trên tablet */
+    }
+    
+    .casino-grid {
+        grid-template-columns: repeat(2, 1fr); /* Vẫn giữ 2 cột trên tablet */
+    }
+    
+    .effects-container {
+        flex-direction: column;
+    }
+    
+    .detail-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .detail-icon {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+        :root {
+        --header-height: 60px; /* Chiều cao header nhỏ hơn trên mobile */
+    }
+    
+    .casi
+    .casino-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .casino-stats {
+        flex-direction: column;
+    }
+    
+    .stat-card {
+        margin-bottom: 15px;
+    }
+    
+    .casino-title {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .casino-content,
+    .casino-detail-content {
+        margin: 30px 15px;
+        padding: 20px;
+    }
+    
+    .detail-title {
+        font-size: 1.8rem;
+    }
+    
+    .detail-section-title {
+        font-size: 1.3rem;
+    }
+} 

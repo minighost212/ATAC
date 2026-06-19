@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Tư Vấn Tâm Lý</title>
+    <!-- Tải Tailwind CSS từ CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải font Inter và Montserrat từ Google Fonts để có vẻ ngoài hiện đại hơn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Thiết lập font và màu nền cho toàn bộ trang */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: transparent;
+            color: #333d47;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+        /* Khu vực chat chính - style điều chỉnh cho embedding */
+        .chat-main {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+            overflow: hidden;
+        }
+        .chat-header {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: #ffffff;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+        .chat-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: -0.025em;
+        }
+        /* Thông báo an toàn */
+        .safety-notice {
+            background-color: #fffbeb;
+            color: #78350f;
+            padding: 0.6rem 1rem;
+            font-size: 0.875rem;
+            text-align: center;
+            border-bottom: 1px solid #fde68a;
+        }
+        .safety-notice strong {
+            color: #dc2626;
+        }
+        .chat-messages {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            background-color: #fcfdff;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        /* Bong bóng tin nhắn chung */
+        .message-bubble {
+            max-width: 80%;
+            padding: 1rem 1.2rem;
+            border-radius: 1.2rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.5;
+            word-wrap: break-word;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+        /* Bong bóng tin nhắn của người dùng */
+        .user-message {
+            background-color: #e6eefc;
+            color: #2a64c4;
+            margin-left: auto;
+            border-bottom-right-radius: 0.5rem;
+        }
+        /* Bong bóng tin nhắn của bot */
+        .bot-message {
+            background-color: #f0fdf0;
+            color: #388e3c;
+            margin-right: auto;
+            border-bottom-left-radius: 0.5rem;
+        }
+        /* Khu vực nhập liệu */
+        .input-area {
+            background-color: #ffffff;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        /* Ô nhập tin nhắn */
+        .input-area input {
+            flex-grow: 1;
+            padding: 0.9rem 1.25rem;
+            border: 1px solid #d0d0d0;
+            border-radius: 1.8rem;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        /* Hiệu ứng khi ô nhập được focus */
+        .input-area input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.25);
+        }
+        /* Nút gửi tin nhắn */
+        .send-button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            font-weight: 600;
+            padding: 0.9rem 1.5rem;
+            border-radius: 1.8rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(118, 75, 162, 0.2);
+            cursor: pointer;
+            border: none;
+        }
+        /* Hiệu ứng khi hover nút gửi */
+        .send-button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(118, 75, 162, 0.3);
+        }
+        /* Hiệu ứng khi click nút gửi */
+        .send-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(118, 75, 162, 0.2);
+        }
+        /* Hiệu ứng loading dots */
+        .loading-dots {
+            display: inline-block;
+            position: relative;
+            width: 3rem;
+            height: 0.75rem;
+            margin-left: 0.75rem;
+        }
+        .loading-dots div {
+            position: absolute;
+            width: 0.75rem;
+            height: 0.75rem;
+            border-radius: 50%;
+            background: #ffffff;
+            animation-timing-function: cubic-bezier(0, 1, 1, 0);
+        }
+        .loading-dots div:nth-child(1) {
+            left: 0;
+            animation: loading-dots1 0.6s infinite;
+        }
+        .loading-dots div:nth-child(2) {
+            left: 0;
+            animation: loading-dots2 0.6s infinite;
+        }
+        .loading-dots div:nth-child(3) {
+            left: 1.125rem;
+            animation: loading-dots2 0.6s infinite;
+        }
+        .loading-dots div:nth-child(4) {
+            left: 2.25rem;
+            animation: loading-dots3 0.6s infinite;
+        }
+        @keyframes loading-dots1 {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+        @keyframes loading-dots3 {
+            0% { transform: scale(1); }
+            100% { transform: scale(0); }
+        }
+        @keyframes loading-dots2 {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(1.125rem, 0); }
+        }
+        /* Modal lỗi tùy chỉnh */
+        .error-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .error-modal-content {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transform: translateY(-20px);
+            animation: modal-open 0.3s forwards ease-out;
+        }
+        @keyframes modal-open {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .error-modal-content h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            color: #ef4444;
+            margin-bottom: 1rem;
+        }
+        .error-modal-content p {
+            font-size: 1rem;
+            color: #4b5563;
+            margin-bottom: 1.5rem;
+        }
+        .error-modal-content button {
+            background-color: #667eea;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .error-modal-content button:hover {
+            background-color: #5a67d8;
+        }
+        
+        /* Ẩn các phần không cần thiết khi nhúng vào community.php */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Chat Area - optimized for embedding -->
+    <div class="chat-main">
+        <!-- Thông báo an toàn rõ ràng hơn -->
+        <div class="safety-notice">
+            Lưu ý: Tôi là một chatbot AI, không phải chuyên gia y tế hay luật sư. Mọi lời khuyên chỉ mang tính chất tham khảo.
+            <br>Trong trường hợp khẩn cấp: <strong>111</strong> (Tổng đài bảo vệ trẻ em) | <strong>113</strong> (Công an)
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+            <!-- Tin nhắn chào mừng ban đầu -->
+            <div class="message-bubble bot-message">
+                Chào bạn! Tôi là chatbot tư vấn tâm lý. Tôi có thể giúp gì cho bạn hôm nay?
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="messageInput" placeholder="Nhập tin nhắn của bạn..." autocomplete="off">
+            <button id="sendMessageBtn" class="send-button">
+                Gửi
+                <span id="loadingIndicator" class="loading-dots hidden">
+                    <div></div><div></div><div></div><div></div>
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal lỗi tùy chỉnh -->
+    <div id="errorModalOverlay" class="error-modal-overlay hidden">
+        <div class="error-modal-content">
+            <h3 id="errorModalTitle">Lỗi!</h3>
+            <p id="errorModalMessage">Đã xảy ra lỗi không xác định.</p>
+            <button id="errorModalCloseBtn">Đóng</button>
+        </div>
+    </div>
+
+    <!-- Tất cả JavaScript được đặt ở đây -->
+    <script type="module">
+        // Import các module Firebase cần thiết
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, collection, query, orderBy, limit, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // *******************************************************************
+        // CẤU HÌNH FIREBASE CỦA BẠN - ĐÃ LẤY TỪ FIREBASE CONSOLE
+        // HÃY ĐẢM BẢO THÔNG TIN NÀY CHÍNH XÁC VỚI DỰ ÁN CỦA BẠN
+        // *******************************************************************
+        const firebaseConfig = {
+          apiKey: "AIzaSyDSE1PxM3lMjyHQwg2TSMzVOBMSpjcyG-U", // <--- Thay thế bằng API Key của bạn
+          authDomain: "chat-bot-94580.firebaseapp.com",
+          projectId: "chat-bot-94580",
+          storageBucket: "chat-bot-94580.firebasestorage.app",
+          messagingSenderId: "984340367843",
+          appId: "1:984340367843:web:ff768795960ca58ba178d6",
+          measurementId: "G-XNDYJNCH8D"
+        };
+
+        const appId = firebaseConfig.appId;
+
+        // Khởi tạo Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        let currentUserId = null; // Biến lưu trữ ID người dùng hiện tại
+        let isAuthReady = false; // Cờ để kiểm tra trạng thái xác thực Firebase
+        let currentChatSessionId = null; // ID của phiên trò chuyện hiện tại
+
+        // *******************************************************************
+        // LẤY CÁC PHẦN TỬ DOM VÀ ĐỊNH NGHĨA HÀM TRƯỚC KHI onAuthStateChanged
+        // *******************************************************************
+
+        // Lấy các phần tử DOM liên quan đến modal lỗi
+        const errorModalOverlay = document.getElementById('errorModalOverlay');
+        const errorModalTitle = document.getElementById('errorModalTitle');
+        const errorModalMessage = document.getElementById('errorModalMessage');
+        const errorModalCloseBtn = document.getElementById('errorModalCloseBtn');
+
+        // Hàm hiển thị modal lỗi tùy chỉnh
+        function showErrorModal(title, message) {
+            if (errorModalOverlay && errorModalTitle && errorModalMessage) {
+                errorModalTitle.textContent = title;
+                errorModalMessage.textContent = message;
+                errorModalOverlay.classList.remove('hidden');
+            } else {
+                console.error("Error: Modal elements not found. Cannot display error modal.", title, message);
+            }
+        }
+
+        // Đóng modal lỗi khi click nút "Đóng"
+        if (errorModalCloseBtn) {
+            errorModalCloseBtn.addEventListener('click', () => {
+                errorModalOverlay.classList.add('hidden');
+            });
+        }
+
+        // Lấy các phần tử DOM chính cho chat
+        const chatMessages = document.getElementById('chatMessages');
+        const messageInput = document.getElementById('messageInput');
+        const sendMessageBtn = document.getElementById('sendMessageBtn');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+
+        let chatHistory = []; // Lịch sử trò chuyện cho AI (không bao gồm system instruction)
+        let currentChatMessagesUnsubscribe = null; // Biến để hủy đăng ký lắng nghe tin nhắn cũ
+
+        // Hàm hiển thị tin nhắn trên giao diện
+        function displayMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message-bubble');
+            if (sender === 'user') {
+                messageDiv.classList.add('user-message');
+            } else {
+                messageDiv.classList.add('bot-message');
+            }
+            messageDiv.textContent = text;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Hàm lưu tin nhắn vào Firestore
+        async function saveMessageToFirestore(message, sender, sessionID) {
+            if (!isAuthReady || !currentUserId || !db || !appId || !sessionID) {
+                console.error("Firebase, User ID, App ID, hoặc Session ID chưa sẵn sàng để lưu tin nhắn.");
+                return;
+            }
+            try {
+                const messagesCollectionRef = collection(db, `artifacts/${appId}/users/${currentUserId}/chats/${sessionID}/messages`);
+                await addDoc(messagesCollectionRef, {
+                    text: message,
+                    sender: sender,
+                    timestamp: serverTimestamp() // Sử dụng serverTimestamp để nhất quán
+                });
+
+                // Cập nhật lastUpdatedAt của phiên trò chuyện
+                const chatDocRef = doc(db, `artifacts/${appId}/users/${currentUserId}/chats`, sessionID);
+                await updateDoc(chatDocRef, {
+                    lastUpdatedAt: serverTimestamp()
+                });
+
+                // Nếu đây là tin nhắn đầu tiên và chưa có tiêu đề, lấy tin nhắn đầu tiên làm tiêu đề
+                if (sender === 'user') { // Chỉ lấy tiêu đề từ tin nhắn người dùng
+                    const chatDoc = await getDoc(chatDocRef);
+                    if (chatDoc.exists() && !chatDoc.data().title) {
+                        await updateDoc(chatDocRef, {
+                            title: message.substring(0, 50) + (message.length > 50 ? '...' : '') // Giới hạn 50 ký tự
+                        });
+                    }
+                }
+
+            } catch (e) {
+                console.error("Lỗi khi lưu tin nhắn vào Firestore:", e);
+                showErrorModal("Lỗi lưu trữ", "Không thể lưu tin nhắn của bạn. Vui lòng kiểm tra kết nối.");
+            }
+        }
+
+        // Hàm tải tin nhắn cho một phiên trò chuyện cụ thể
+        async function loadChatMessages(sessionID) {
+            if (currentChatMessagesUnsubscribe) {
+                currentChatMessagesUnsubscribe(); // Hủy đăng ký lắng nghe tin nhắn cũ
+            }
+
+            chatMessages.innerHTML = ''; // Xóa tin nhắn hiện tại trên UI
+            chatHistory = []; // Đặt lại lịch sử cho AI
+
+            if (!sessionID || !currentUserId || !db || !appId) {
+                console.log("Không có Session ID hoặc Firebase chưa sẵn sàng để tải tin nhắn.");
+                displayMessage("Chào bạn! Tôi là chatbot tư vấn tâm lý. Bạn có câu hỏi gì không?", 'bot');
+                return;
+            }
+
+            const messagesCollectionRef = collection(db, `artifacts/${appId}/users/${currentUserId}/chats/${sessionID}/messages`);
+            const q = query(messagesCollectionRef, orderBy('timestamp'));
+
+            currentChatMessagesUnsubscribe = onSnapshot(q, (snapshot) => {
+                chatMessages.innerHTML = ''; // Xóa tất cả tin nhắn cũ
+                chatHistory = []; // Đặt lại lịch sử cho AI
+
+                snapshot.forEach((doc) => {
+                    const msg = doc.data();
+                    displayMessage(msg.text, msg.sender);
+                    chatHistory.push({ role: msg.sender === 'user' ? 'user' : 'model', parts: [{ text: msg.text }] });
+                });
+
+                // Nếu không có tin nhắn nào trong phiên và đây là phiên mới, hiển thị tin nhắn chào mừng
+                if (snapshot.empty && sessionID === currentChatSessionId) {
+                    displayMessage("Chào bạn! Tôi là chatbot tư vấn tâm lý. Bạn có câu hỏi gì không?", 'bot');
+                }
+            }, (error) => {
+                console.error("Lỗi khi tải tin nhắn phiên trò chuyện từ Firestore:", error);
+                showErrorModal("Lỗi tải tin nhắn", "Không thể tải tin nhắn cho phiên này.");
+            });
+        }
+
+        // Hàm bắt đầu một phiên trò chuyện mới
+        async function startNewChatSession() {
+            if (!isAuthReady || !currentUserId || !db || !appId) {
+                showErrorModal("Lỗi", "Không thể tạo phiên trò chuyện mới. Vui lòng thử lại sau.");
+                return;
+            }
+            try {
+                // Tạo một tài liệu mới cho phiên trò chuyện
+                const chatsCollectionRef = collection(db, `artifacts/${appId}/users/${currentUserId}/chats`);
+                const newChatDocRef = await addDoc(chatsCollectionRef, {
+                    title: "Trò chuyện mới", // Tiêu đề ban đầu
+                    createdAt: serverTimestamp(),
+                    lastUpdatedAt: serverTimestamp()
+                });
+                currentChatSessionId = newChatDocRef.id; // Lưu ID phiên mới
+                loadChatMessages(currentChatSessionId); // Tải phiên mới
+            } catch (e) {
+                console.error("Lỗi khi tạo phiên trò chuyện mới:", e);
+                showErrorModal("Lỗi tạo chat", "Không thể bắt đầu trò chuyện mới. Vui lòng thử lại.");
+            }
+        }
+
+        // Đảm bảo Firebase được khởi tạo và xác thực trước khi thực hiện các thao tác Firestore
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentUserId = user.uid;
+                console.log("Firebase initialized and authenticated. User ID:", currentUserId);
+                isAuthReady = true;
+                // Bắt đầu phiên trò chuyện mới khi xác thực thành công
+                await startNewChatSession();
+            } else {
+                try {
+                    await signInAnonymously(auth);
+                } catch (error) {
+                    console.error("Lỗi xác thực Firebase:", error);
+                    showErrorModal("Lỗi xác thực", "Không thể đăng nhập vào dịch vụ chat. Vui lòng thử lại sau.");
+                }
+            }
+        });
+
+        // Hàm gửi tin nhắn đến backend và nhận phản hồi từ bot
+        async function getBotResponse(userMessage) {
+            if (!currentChatSessionId) {
+                await startNewChatSession();
+            }
+
+            displayMessage(userMessage, 'user');
+            await saveMessageToFirestore(userMessage, 'user', currentChatSessionId);
+
+            messageInput.value = '';
+
+            loadingIndicator.classList.remove('hidden');
+            sendMessageBtn.disabled = true;
+
+            // Thêm tin nhắn của người dùng vào lịch sử trò chuyện cho AI (để gửi đến backend)
+            chatHistory.push({ role: "user", parts: [{ text: userMessage }] });
+
+            try {
+                // Auto-detect API URL based on environment
+                const isHosting = !window.location.hostname.includes('localhost') && 
+                                !window.location.hostname.includes('127.0.0.1');
+                
+                const apiUrl = isHosting 
+                    ? `${window.location.origin}/html/api-proxy.php` 
+                    : 'http://127.0.0.1:5000/chat';
+                
+                const requestBody = isHosting 
+                    ? { 
+                        service: 'chatbot', 
+                        endpoint: 'chat', 
+                        message: userMessage,
+                        history: chatHistory.slice(0, -1)
+                    }
+                    : { 
+                        history: chatHistory.slice(0, -1),
+                        message: userMessage
+                    };
+                
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'Network response was not ok');
+                }
+
+                const data = await response.json();
+                
+                // Kiểm tra success status khi sử dụng API proxy
+                if (isHosting && !data.success) {
+                    throw new Error(data.error || 'API request failed');
+                }
+                
+                const botResponseText = data.reply;
+
+                displayMessage(botResponseText, 'bot');
+                await saveMessageToFirestore(botResponseText, 'bot', currentChatSessionId);
+                chatHistory.push({ role: "model", parts: [{ text: botResponseText }] });
+
+            } catch (error) {
+                console.error("Lỗi khi gọi Backend:", error);
+                showErrorModal("Lỗi kết nối", "Xin lỗi, tôi gặp sự cố khi xử lý yêu cầu của bạn. Vui lòng thử lại sau.");
+                chatHistory.pop(); // Xóa tin nhắn người dùng khỏi lịch sử AI nếu lỗi
+            } finally {
+                loadingIndicator.classList.add('hidden');
+                sendMessageBtn.disabled = false;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        }
+
+        // Lắng nghe sự kiện click trên nút "Gửi"
+        if (sendMessageBtn) {
+            sendMessageBtn.addEventListener('click', () => {
+                const userMessage = messageInput.value.trim();
+                if (userMessage && isAuthReady) {
+                    getBotResponse(userMessage);
+                } else if (!isAuthReady) {
+                    showErrorModal("Đang tải...", "Hệ thống đang khởi tạo. Vui lòng chờ một chút.");
+                }
+            });
+        }
+
+        // Lắng nghe sự kiện nhấn phím trên ô nhập liệu (để gửi tin nhắn bằng phím Enter)
+        if (messageInput) {
+            messageInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendMessageBtn.click();
+                }
+            });
+        }
+
+        // Thông báo cho parent window khi chatbot đã sẵn sàng
+        window.addEventListener('load', () => {
+            if (window.parent) {
+                window.parent.postMessage('chatbotReady', '*');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2527 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cộng Đồng Chung Tay - Vì Một Xã Hội Khỏe Mạnh</title>
+    <!-- Nạp các file CSS chung -->
+    <link rel="stylesheet" href="../css/custom.css"> <!-- Hoặc styles-index.css nếu navbar dùng chung -->
+    <link rel="stylesheet" href="../css/styles-index.css"> <!-- Nếu dùng chung nhiều style từ index -->
+    <link rel="stylesheet" href="../css/header-support.css"> <!-- Nếu có -->
+    <!-- Nạp file CSS riêng cho trang community -->
+    <link rel="stylesheet" href="../css/community.css">
+    <!-- Import CSS cho menu-trigger -->
+    <link rel="stylesheet" href="../css/menu-trigger.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Krona+One:wght@400&display=swap" rel="stylesheet">
+
+ <style>
+        /* Fix scrolling issue - ensure body and html can scroll */
+        html, body {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            overflow-y: auto !important; /* Force scrolling to be enabled */
+        }
+        
+        /* Ensure content can extend beyond viewport height to enable scrolling */
+        body {
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        
+        
+        .overlay-menu-container {
+            width: 90%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* Changed from center to allow scrolling */
+            align-items: flex-start;
+            padding: 100px 0 50px; /* Add padding to ensure content is visible */
+            height: auto;
+            min-height: 100%;
+            overflow-y: auto;
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+        
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .overlay-menu-container::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .menu-items {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+        }
+        
+        .menu-item {
+            position: relative;
+            padding: 1rem 0;
+            margin: 0.5rem 0;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.4s ease;
+            font-family: 'Krona One', sans-serif;
+            font-weight: bold;
+            font-size: 2.2rem; /* Giảm kích thước font chữ để tạo thêm không gian cho icon */
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+        
+        .open .menu-item {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .menu-item:nth-child(1) { transition-delay: 0.1s; }
+        .menu-item:nth-child(2) { transition-delay: 0.2s; }
+        .menu-item:nth-child(3) { transition-delay: 0.3s; }
+        .menu-item:nth-child(4) { transition-delay: 0.4s; }
+        .menu-item:nth-child(5) { transition-delay: 0.5s; }
+        .menu-item:nth-child(6) { transition-delay: 0.6s; }
+        
+        .menu-item:hover {
+            transform: translateX(10px);
+        }
+        
+        .menu-item:active, .submenu-item:active {
+            transform: scale(0.98);
+            transition: transform 0.1s ease;
+        }
+        
+        .menu-item.clicked, .submenu-item.clicked {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            animation: menuClickFeedback 0.3s ease;
+        }
+        
+        @keyframes menuClickFeedback {
+            0% { background: rgba(255, 255, 255, 0.2); }
+            100% { background: rgba(255, 255, 255, 0.1); }
+        }
+        
+        /* Loading indicator for menu items */
+        .menu-item.loading, .submenu-item.loading {
+            position: relative;
+            pointer-events: none;
+        }
+        
+        .menu-item.loading::after, .submenu-item.loading::after {
+            content: '';
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #ffffff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: translateY(-50%) rotate(360deg); }
+        }
+        
+        .menu-item i, .submenu-item i {
+            margin-right: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .menu-icon {
+            width: 40px; /* Tăng kích thước từ 24px lên 40px */
+            height: 40px; /* Tăng kích thước từ 24px lên 40px */
+            margin-right: 20px; /* Tăng khoảng cách từ 15px lên 20px */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem; /* Tăng kích thước font cho icon */
+            color: white; /* Đảm bảo màu sắc rõ ràng */
+            flex-shrink: 0; /* Ngăn icon bị co lại */
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); /* Thêm hiệu ứng phát sáng nhẹ */
+            position: relative; /* Thêm vị trí tương đối */
+            background: rgba(255, 255, 255, 0.1); /* Thêm nền nhẹ để nổi bật icon */
+            border-radius: 50%; /* Bo tròn nền */
+        }
+        
+        .menu-icon i {
+            font-size: inherit;
+            position: absolute; /* Đặt vị trí tuyệt đối */
+            top: 50%; /* Căn giữa theo chiều dọc */
+            left: 50%; /* Căn giữa theo chiều ngang */
+            transform: translate(-50%, -50%); /* Căn chỉnh chính xác */
+        }
+        
+        /* Đảm bảo icon trong submenu cũng rõ ràng */
+        .submenu-item .menu-icon {
+            width: 30px; /* Nhỏ hơn một chút so với menu chính */
+            height: 30px;
+            margin-right: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .menu-text {
+            flex: 1;
+            white-space: nowrap; /* Ngăn text bị ngắt dòng */
+            overflow: hidden; /* Ẩn phần text bị tràn */
+            text-overflow: ellipsis; /* Hiển thị dấu ... nếu text quá dài */
+            cursor: pointer; /* Hiển thị cursor pointer khi có thể click */
+        }
+        
+        /* Style đặc biệt cho menu text có thể click */
+        .menu-text[data-link] {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-text[data-link]:hover {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .menu-text[data-link]:active {
+            transform: scale(0.98);
+        }
+        
+        /* Visual indicator cho clickable text */
+        .menu-text[data-link]::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.6);
+            transition: width 0.3s ease;
+        }
+        
+        .menu-text[data-link]:hover::after {
+            width: 70%;
+        }
+       
+        /* Smooth cross transformation */
+        .close-icon span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+            width: 70%;
+        }
+        
+        .close-icon span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        
+        .close-icon span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+            width: 70%;
+        }
+
+        /* Breathing animation for better UX feedback */
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        
+ 
+        /* Submenu styling */
+        .submenu {
+            max-height: 0;
+            overflow: hidden;
+            width: 100%;
+            margin-left: 0; /* Đổi từ margin-left: 30px */
+            padding-left: 40px; /* Thêm padding bên trái để tạo thụt lề */
+            transition: max-height 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative; /* Thêm position relative */
+        }
+        
+        .menu-item.has-submenu.expanded .submenu {
+            max-height: 500px; /* Adjust as needed */
+            overflow-y: auto; /* Enable scrolling if submenu is tall */
+        }
+        
+        .submenu-item {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            color: #ffffff;
+            padding: 0.7rem 0;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            width: 100%;
+            position: relative;
+        }
+        
+        .submenu-item span {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .submenu-item:hover {
+            opacity: 1;
+            transform: translateX(5px);
+        }
+        
+        /* Thêm vạch phân cách cho submenu */
+        .submenu::before {
+            content: '';
+            display: block;
+            width: 2px;
+            height: calc(100% - 20px);
+            background: rgba(255, 255, 255, 0.3);
+            position: absolute;
+            left: 20px;
+            margin-top: 10px;
+            z-index: 0;
+        }
+        
+        /* Điều chỉnh menu-item có submenu */
+        .menu-item.has-submenu {
+            flex-direction: column;
+            align-items: flex-start;
+            width: 100%;
+        }
+        
+        .menu-item.has-submenu .menu-item-header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 1rem 0;
+        }
+        
+        .menu-item-header .menu-text {
+            flex: 1;
+            padding-right: 30px; /* Tạo không gian cho chevron icon */
+        }
+        
+        .menu-item-header .chevron-icon {
+            position: absolute;
+            right: 10px;
+            transition: transform 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+            font-size: 1.2rem;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+            border-radius: 50%;
+            z-index: 10; /* Đảm bảo ở trên các element khác */
+        }
+        
+        .menu-item-header .chevron-icon:hover {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
+        
+        .menu-item-header .chevron-icon:active {
+            transform: scale(0.95);
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .menu-item.has-submenu.expanded .chevron-icon {
+            transform: rotate(180deg);
+            color: white;
+        }
+        
+
+        
+        .overlay-auth-btn {
+            margin-top: 20px;
+            margin-bottom: 30px;
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            border-radius: 30px;
+            color: white;
+            font-size: 1.6rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            align-self: center;
+        }
+        
+        .open .overlay-auth-btn {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.7s;
+        }
+        
+        .overlay-auth-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+        
+        .overlay-auth-btn:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+        
+        .overlay-auth-btn.loading {
+            pointer-events: none;
+            position: relative;
+        }
+        
+        .overlay-auth-btn.loading::after {
+            content: '';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #ffffff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        /* CSS cho overlay user dropdown */
+        .overlay-user-dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 250px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 2000;
+            overflow: hidden;
+            animation: overlayDropdownFade 0.3s ease;
+        }
+        
+        @keyframes overlayDropdownFade {
+            from { 
+                opacity: 0; 
+                transform: translateX(-50%) translateY(-10px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(-50%) translateY(0); 
+            }
+        }
+        
+        .overlay-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .overlay-dropdown-item:last-child {
+            border-bottom: none;
+        }
+        
+        .overlay-dropdown-item:hover {
+            background: rgba(30, 136, 229, 0.1);
+            color: #1e88e5;
+            transform: translateX(5px);
+        }
+        
+        .overlay-dropdown-item i {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+            color: #1e88e5;
+            transition: all 0.3s ease;
+        }
+        
+        .overlay-dropdown-item:hover i {
+            transform: scale(1.2);
+            color: #0d47a1;
+        }
+        
+        .overlay-dropdown-divider {
+            height: 1px;
+            background: rgba(0, 0, 0, 0.1);
+            margin: 8px 0;
+        }
+        
+        .overlay-dropdown-item.logout-item {
+            color: #f44336;
+        }
+        
+        .overlay-dropdown-item.logout-item:hover {
+            background: rgba(244, 67, 54, 0.1);
+            color: #d32f2f;
+        }
+        
+        .overlay-dropdown-item.logout-item i {
+            color: #f44336;
+        }
+        
+        .overlay-dropdown-item.logout-item:hover i {
+            color: #d32f2f;
+        }
+        
+        /* Responsive cho overlay dropdown */
+        @media (max-width: 480px) {
+            .overlay-user-dropdown {
+                width: 90vw;
+                max-width: 300px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .overlay-dropdown-item {
+                padding: 12px 15px;
+                font-size: 13px;
+            }
+            
+            .overlay-dropdown-item i {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 768px) {
+           
+            
+            .menu-item {
+                font-size: 1.8rem;
+            }
+            
+            .submenu-item {
+                font-size: 1.4rem;
+            }
+            
+            .overlay-auth-btn {
+                font-size: 1.4rem;
+                padding: 10px 20px;
+            }
+        }
+        
+       /* CSS cho notification dropdown */
+       .notification-dropdown {
+           position: absolute;
+           top: 100%;
+           right: 0;
+           width: 320px;
+           background: white;
+           border-radius: 12px;
+           box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+           z-index: 1000;
+           margin-top: 10px;
+           overflow: hidden;
+           animation: dropdown-fade 0.3s ease;
+           border: 1px solid rgba(0,0,0,0.1);
+       }
+       
+       @keyframes dropdown-fade {
+           from { opacity: 0; transform: translateY(-10px); }
+           to { opacity: 1; transform: translateY(0); }
+       }
+       
+       .notification-header {
+           display: flex;
+           justify-content: space-between;
+           align-items: center;
+           padding: 12px 15px;
+           background: #f8f9fa;
+           border-bottom: 1px solid rgba(0,0,0,0.1);
+       }
+       
+       .notification-header h3 {
+           margin: 0;
+           font-size: 16px;
+           font-weight: 600;
+           color: #333;
+       }
+       
+       .mark-as-read-btn {
+           background: transparent;
+           border: none;
+           color: var(--header-accent);
+           font-size: 14px;
+           cursor: pointer;
+           padding: 5px 10px;
+           border-radius: 4px;
+           transition: background-color 0.2s;
+       }
+       
+       .mark-as-read-btn:hover {
+           background-color: rgba(33, 150, 243, 0.1);
+       }
+       
+       .notification-list {
+           max-height: 350px;
+           overflow-y: auto;
+       }
+       
+       .notification-item {
+           display: flex;
+           padding: 12px 15px;
+           border-bottom: 1px solid rgba(0,0,0,0.05);
+           transition: background-color 0.2s;
+           cursor: pointer;
+       }
+       
+       .notification-item:hover {
+           background-color: rgba(0,0,0,0.02);
+       }
+       
+       .notification-item.unread {
+           background-color: rgba(33, 150, 243, 0.05);
+       }
+       
+       .notification-item.unread:hover {
+           background-color: rgba(33, 150, 243, 0.08);
+       }
+       
+       .notification-icon {
+           margin-right: 12px;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           width: 36px;
+           height: 36px;
+           background: var(--header-bg-primary);
+           border-radius: 50%;
+           color: white;
+           flex-shrink: 0;
+       }
+       
+       .notification-item.unread .notification-icon {
+           background: #f44336;
+       }
+       
+       .notification-content {
+           flex: 1;
+       }
+       
+       .notification-content h4 {
+           margin: 0 0 5px;
+           font-size: 14px;
+           color: #333;
+           font-weight: 600;
+       }
+       
+       .notification-content p {
+           margin: 0 0 5px;
+           font-size: 13px;
+           color: #666;
+       }
+       
+       .notification-time {
+           display: block;
+           font-size: 12px;
+           color: #888;
+       }
+       
+       .notification-footer {
+           padding: 10px 15px;
+           text-align: center;
+           border-top: 1px solid rgba(0,0,0,0.05);
+           background: #f8f9fa;
+       }
+       
+       .notification-footer a {
+           color: var(--header-accent);
+           text-decoration: none;
+           font-size: 14px;
+           font-weight: 500;
+       }
+       
+       .notification-footer a:hover {
+           text-decoration: underline;
+       }
+       
+       @media (max-width: 576px) {
+           .notification-dropdown {
+               position: fixed;
+               top: 70px;
+               left: 5%;
+               right: 5%;
+               width: 90%;
+           }
+       }
+
+       /* Fix for dropdown toggles not to be highlighted when scrolling */
+       .navbar-link a.dropdown-toggle.active {
+           background-color: transparent;
+           font-weight: 600;
+           box-shadow: none;
+       }
+       
+       /* Fix cho các nút dropdown không bị làm nổi bật */
+       .dropdown-item.no-highlight {
+           background-color: transparent !important;
+           box-shadow: none !important;
+       }
+       
+       .dropdown-item.no-highlight:hover {
+           background-color: rgba(255, 255, 255, 0.15) !important;
+       }
+       
+       /* Ngăn header đổi màu khi cuộn */
+       #main-header.scrolled {
+           background: var(--header-bg-primary) !important;
+           box-shadow: var(--header-shadow) !important;
+       }
+       
+               /* Tùy chỉnh gạch chân cho các mục dropdown */
+        .navbar-link a.dropdown-toggle::after {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: transparent;
+            transform: translateX(-50%);
+            transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: none;
+        }
+        
+        /* Chỉ hiển thị gạch chân cho mục đang active */
+        .navbar-link a.active::after {
+            width: 70%;
+        }
+       
+       /* Đảm bảo các mục trong dropdown không có gạch chân */
+       .navbar-dropdown .dropdown-item::after {
+           display: none !important;
+       }
+
+       /* Style cho chữ WellNet - Thiết kế mới */
+       .logo-text-wellnet {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 2px;
+            position: relative;
+            line-height: 65px;
+            height: 65px;
+            display: inline-flex;
+            align-items: center;
+            margin: 0;
+            padding: 0 5px;
+            vertical-align: top;
+            transition: all 0.5s ease;
+            background: linear-gradient(to right, #ffffff 20%, #64B5F6 40%, #2196F3 60%, #ffffff 80%);
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+            text-shadow: 0 5px 15px rgba(33, 150, 243, 0.5);
+        }
+
+        .logo-text-wellnet::before {
+            content: 'WellNet';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            color: rgba(13, 71, 161, 0.6);
+            z-index: -1;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+        }
+
+        .logo-text-wellnet::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #64B5F6;
+            transform: scaleX(0.7);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+            border-radius: 3px;
+            box-shadow: 0 0 10px rgba(33, 150, 243, 0.8);
+        }
+
+        .navbar-logo:hover .logo-text-wellnet {
+            transform: translateY(-3px);
+            letter-spacing: 2.5px;
+        }
+
+        .navbar-logo:hover .logo-text-wellnet::after {
+            transform: scaleX(1);
+            background: #ffffff;
+        }
+
+        /* Hiệu ứng chữ W đặc biệt */
+        .logo-text-wellnet .highlight-letter {
+            position: relative;
+            color: #ffffff;
+            -webkit-text-fill-color: #ffffff;
+            text-shadow: 0 0 10px rgba(33, 150, 243, 0.8);
+            font-size: 2.4rem;
+            font-weight: 900;
+            margin-right: 1px;
+            display: inline-block;
+            transform: skewX(-5deg);
+            animation: pulse-letter 2s infinite alternate;
+        }
+        
+        /* Hiệu ứng cho chữ N */
+        .logo-text-wellnet .letter:nth-child(5) {
+            color: #ffffff;
+            -webkit-text-fill-color: #ffffff;
+            text-shadow: 0 0 8px rgba(33, 150, 243, 0.7);
+            font-weight: 800;
+            font-size: 2.3rem;
+            transform: skewX(-3deg);
+            animation: pulse-n 3s infinite alternate;
+        }
+        
+        /* Hiệu ứng cho các chữ cái khác */
+        .logo-text-wellnet .letter {
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-logo:hover .logo-text-wellnet .letter {
+            animation: wave 1.2s ease-in-out infinite;
+            animation-delay: calc(0.2s * var(--i));
+        }
+        
+        .logo-text-wellnet .letter:nth-child(2) { --i: 1; }
+        .logo-text-wellnet .letter:nth-child(3) { --i: 2; }
+        .logo-text-wellnet .letter:nth-child(4) { --i: 3; }
+        .logo-text-wellnet .letter:nth-child(5) { --i: 4; }
+        .logo-text-wellnet .letter:nth-child(6) { --i: 5; }
+        .logo-text-wellnet .letter:nth-child(7) { --i: 6; }
+        
+        @keyframes wave {
+            0%, 40%, 100% { transform: translateY(0); }
+            20% { transform: translateY(-5px); }
+        }
+        
+        @keyframes pulse-n {
+            0% { transform: skewX(-3deg) scale(1); }
+            100% { transform: skewX(-3deg) scale(1.08); }
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        @keyframes pulse-letter {
+            0% { transform: skewX(-5deg) scale(1); }
+            100% { transform: skewX(-5deg) scale(1.1); }
+        }
+
+ /* Biến CSS cho header - theme mới màu xanh lam hi vọng */
+ :root {
+     --header-bg-primary: #1e88e5; /* Xanh lam hi vọng */
+     --header-glow: 0 0 20px rgba(30, 136, 229, 0.5);
+     --header-text: #ffffff;
+     --header-accent: #29b6f6; /* Xanh lam nhạt hơn cho điểm nhấn */
+     --header-highlight: #0d47a1; /* Xanh lam đậm hơn cho highlight */
+     --header-border: rgba(255, 255, 255, 0.15);
+     --header-hover: rgba(255, 255, 255, 0.2);
+     --header-shadow: 0 8px 25px rgba(13, 71, 161, 0.25);
+ }
+
+ /* Header chính - cố định với glassmorphism */
+ #main-header {
+     background: var(--header-bg-primary);
+     backdrop-filter: blur(20px);
+     box-shadow: var(--header-shadow);
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     z-index: 1000;
+     border-bottom: 1px solid var(--header-border);
+     padding: 0;
+     transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+ }
+ 
+ /* Header khi cuộn xuống */
+ #main-header.scrolled {
+     padding: 0;
+     background: linear-gradient(135deg, rgba(99, 102, 241, 0.98), rgba(139, 92, 246, 0.95));
+     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+ }
+ 
+ /* Container chính của navbar */
+ .navbar-container {
+     max-width: 1400px;
+     margin: 0 auto;
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     padding: 0 2.5rem;
+     position: relative;
+     height: 100%;
+     width: 100%;
+ }
+ 
+ /* Logo với thiết kế mới */
+ .navbar-logo {
+     position: relative;
+     font-weight: 700;
+     font-size: 1.5rem;
+     text-decoration: none;
+     color: var(--header-text);
+     display: flex;
+     align-items: center;
+     justify-content: flex-start;
+     gap: 1.2rem;
+     overflow: visible;
+     background: transparent;
+     padding: 0.5rem 1rem;
+     border-radius: 12px;
+     border-bottom: 3px solid transparent;
+     transition: all 0.4s ease;
+     height: 65px;
+     line-height: 1;
+ }
+ 
+ .navbar-logo:hover {
+     border-bottom: 3px solid var(--header-accent);
+     transform: translateY(-3px);
+     box-shadow: var(--header-glow);
+ }
+ 
+ /* Icon wrapper với gradient mới */
+ .navbar-logo .logo-icon-wrapper {
+     position: relative;
+     width: 40px;
+     height: 40px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     border-radius: 50%;
+     background: linear-gradient(135deg, var(--header-highlight), var(--header-accent));
+     overflow: hidden;
+ }
+ 
+ .navbar-logo .logo-icon-wrapper::before {
+     content: '';
+     position: absolute;
+     inset: -10px;
+     background: conic-gradient(from 0deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+     animation: rotate-hue 3s linear infinite;
+ }
+ 
+ @keyframes rotate-hue {
+     0% { transform: rotate(0deg); }
+     100% { transform: rotate(360deg); }
+ }
+ 
+ .navbar-logo .logo-icon-wrapper::after {
+     content: '';
+     position: absolute;
+     inset: 2px;
+     background: linear-gradient(135deg, var(--header-highlight), var(--header-accent));
+     border-radius: 50%;
+     z-index: 1;
+ }
+ 
+ .navbar-logo i {
+     position: relative;
+     font-size: 1.5rem;
+     color: #ffffff;
+     z-index: 2;
+     filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+     animation: pulse-bright 2s infinite alternate;
+ }
+ 
+ @keyframes pulse-bright {
+     0% { filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5)); }
+     100% { filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8)); }
+ }
+ 
+ .navbar-logo .logo-text {
+     position: relative;
+     display: inline-block;
+     background: linear-gradient(to right, #ffffff, #a5b4fc);
+     -webkit-background-clip: text;
+     -webkit-text-fill-color: transparent;
+     background-clip: text;
+ }
+ 
+ .navbar-logo .logo-text .highlight {
+     color: var(--header-accent);
+     -webkit-text-fill-color: initial;
+     position: relative;
+     display: inline-block;
+ }
+ 
+ .navbar-logo .logo-text .highlight::after {
+     content: '';
+     position: absolute;
+     bottom: 0;
+     left: 0;
+     width: 100%;
+     height: 4px;
+     background: var(--header-accent);
+     border-radius: 2px;
+     transform: scaleX(0);
+     transform-origin: right;
+     transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+ }
+ 
+ .navbar-logo:hover .logo-text .highlight::after {
+     transform: scaleX(1);
+     transform-origin: left;
+ }
+ 
+ .navbar-links-container {
+     display: flex;
+     align-items: center;
+     gap: 1.5rem;
+ }
+ 
+ .navbar-links {
+     display: flex;
+     list-style: none;
+     margin: 0;
+     padding: 0;
+     gap: 0.5rem;
+ }
+ 
+ .navbar-link {
+     position: relative;
+     margin: 0;
+     transition: all 0.3s ease;
+ }
+ 
+ .navbar-link a {
+     display: block;
+     color: var(--header-text);
+     text-decoration: none;
+     font-weight: 600;
+     font-size: 1rem;
+     padding: 0.8rem 1.2rem;
+     border-radius: 8px;
+     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+     position: relative;
+     z-index: 1;
+     letter-spacing: 0.3px;
+     overflow: hidden;
+ }
+ 
+ /* Hiệu ứng ripple khi hover */
+ .navbar-link a::before {
+     content: '';
+     position: absolute;
+     top: 50%;
+     left: 50%;
+     width: 0;
+     height: 0;
+     background: rgba(255, 255, 255, 0.2);
+     border-radius: 50%;
+     transform: translate(-50%, -50%);
+     transition: width 0.6s ease, height 0.6s ease;
+     z-index: -1;
+ }
+ 
+ /* Gạch dưới cho menu active và hover - chỉ cho menu chính, không cho dropdown */
+ .navbar-link a:not(.dropdown-toggle)::after {
+     content: '';
+     position: absolute;
+     bottom: 6px;
+     left: 50%;
+     width: 0;
+     height: 2px;
+     background-color: #ffffff;
+     transform: translateX(-50%);
+     transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+     box-shadow: 0 0 8px rgba(255, 255, 255, 0.6), 0 0 12px rgba(33, 150, 243, 0.4);
+ }
+ 
+ /* Hiệu ứng ripple khi hover */
+ .navbar-link a:hover::before {
+     width: 300px;
+     height: 300px;
+ }
+ 
+ /* Hiệu ứng gạch dưới pulse cho active - chỉ cho menu chính */
+ .navbar-link a:not(.dropdown-toggle).active::after {
+     width: 70%;
+     animation: pulse-underline 2s infinite;
+ }
+ 
+ /* Hiệu ứng gạch dưới mở rộng khi hover - chỉ cho menu chính */
+ .navbar-link a:not(.dropdown-toggle):hover::after {
+     width: 50%;
+ }
+ 
+ /* Hiệu ứng nâng lên và phát sáng khi hover */
+ .navbar-link a:hover {
+     transform: translateY(-3px);
+     color: #ffffff;
+     text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+ }
+ 
+ /* Style cho menu active */
+ .navbar-link a.active {
+     background-color: rgba(255, 255, 255, 0.15);
+     font-weight: 700;
+     box-shadow: 0 5px 15px rgba(13, 71, 161, 0.25);
+     color: #ffffff;
+ }
+ 
+ /* Animation cho gạch dưới active */
+ @keyframes pulse-underline {
+     0% { box-shadow: 0 0 8px rgba(255, 255, 255, 0.6), 0 0 12px rgba(33, 150, 243, 0.4); }
+     50% { box-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 20px rgba(33, 150, 243, 0.6); }
+     100% { box-shadow: 0 0 8px rgba(255, 255, 255, 0.6), 0 0 12px rgba(33, 150, 243, 0.4); }
+ }
+  
+ 
+ .notification-btn {
+     background: transparent;
+     border: none;
+     color: #ffffff;
+     cursor: pointer;
+     padding: 0.8rem;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     font-size: 1.2rem;
+     transition: all 0.3s ease;
+     position: relative;
+     border-radius: 50%;
+     margin-right: 5px;
+ }
+ 
+ .notification-btn:hover {
+     transform: translateY(-3px);
+     background-color: rgba(255, 255, 255, 0.15);
+ }
+ 
+ .notification-btn:hover i {
+     animation: bell-ring 1s ease;
+     color: #ffffff;
+     text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+ }
+ 
+ .notification-btn.active {
+     background-color: rgba(255, 255, 255, 0.2);
+     box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+ }
+ 
+ .notification-badge {
+     position: absolute;
+     top: 5px;
+     right: 5px;
+     background-color: #f44336;
+     color: white;
+     font-size: 0.7rem;
+     font-weight: bold;
+     min-width: 18px;
+     height: 18px;
+     border-radius: 10px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     border: 2px solid var(--header-bg-primary);
+     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+     transition: all 0.3s ease;
+     padding: 0 4px;
+ }
+ 
+ .notification-btn:hover .notification-badge {
+     transform: scale(1.2);
+     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+ }
+ 
+ @keyframes bell-ring {
+     0% { transform: rotate(0); }
+     10% { transform: rotate(15deg); }
+     20% { transform: rotate(-15deg); }
+     30% { transform: rotate(10deg); }
+     40% { transform: rotate(-10deg); }
+     50% { transform: rotate(5deg); }
+     60% { transform: rotate(-5deg); }
+     70% { transform: rotate(0); }
+     100% { transform: rotate(0); }
+ }
+ 
+ .auth-buttons {
+     display: flex;
+     gap: 0.5rem;
+ }
+ 
+ .login-btn {
+     padding: 0.7rem 1.5rem;
+     background: var(--header-accent);
+     border: none;
+     color: #ffffff;
+     border-radius: 8px;
+     font-weight: 600;
+     font-size: 1rem;
+     cursor: pointer;
+     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+     display: flex;
+     align-items: center;
+     gap: 0.7rem;
+     text-decoration: none;
+     box-shadow: 0 4px 12px rgba(41, 182, 246, 0.3);
+     position: relative;
+     overflow: hidden;
+ }
+ 
+ .login-btn::before {
+     content: '';
+     position: absolute;
+     top: 0;
+     left: -100%;
+     width: 100%;
+     height: 100%;
+     background: rgba(255, 255, 255, 0.3);
+     transition: all 0.5s ease;
+     transform: skewX(-15deg);
+ }
+ 
+ .login-btn::after {
+     content: '';
+     position: absolute;
+     bottom: 0;
+     left: 0;
+     width: 100%;
+     height: 3px;
+     background: #ffffff;
+     transform: scaleX(0);
+     transform-origin: right;
+     transition: transform 0.5s ease;
+ }
+ 
+ .login-btn:hover {
+     background: var(--header-highlight);
+     transform: translateY(-3px);
+     box-shadow: 0 8px 20px rgba(13, 71, 161, 0.5);
+     letter-spacing: 0.5px;
+ }
+ 
+ .login-btn:hover::before {
+     left: 100%;
+ }
+ 
+ .login-btn:hover::after {
+     transform: scaleX(1);
+     transform-origin: left;
+ }
+ 
+ .login-btn i {
+     transition: all 0.3s ease;
+ }
+ 
+ .login-btn:hover i {
+     transform: translateX(-3px);
+ }
+ 
+ .navbar-dropdown {
+     position: absolute;
+     top: 100%;
+     left: 0;
+     width: 250px;
+     background: var(--header-bg-primary);
+     border-radius: 10px;
+     box-shadow: 0 15px 35px rgba(13, 71, 161, 0.25);
+     padding: 1rem;
+     opacity: 0;
+     visibility: hidden;
+     transform: translateY(15px);
+     transition: all 0.3s ease;
+     z-index: 100;
+     backdrop-filter: blur(8px);
+     border: 2px solid var(--header-accent);
+     margin-top: 0.8rem;
+ }
+ 
+ .navbar-link:hover .navbar-dropdown {
+     opacity: 1;
+     visibility: visible;
+     transform: translateY(0);
+ }
+ 
+ .dropdown-item {
+     display: flex;
+     align-items: center;
+     color: #ffffff;
+     text-decoration: none;
+     padding: 0.6rem 1rem;
+     border-radius: 6px;
+     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+     font-weight: 500;
+     position: relative;
+     margin-bottom: 0.3rem;
+     overflow: hidden;
+     white-space: nowrap;
+ }
+ 
+ .dropdown-item::before {
+     content: '';
+     position: absolute;
+     left: 0;
+     top: 0;
+     height: 100%;
+     width: 3px;
+     background: var(--header-accent);
+     transform: scaleY(0);
+     transition: transform 0.3s ease;
+ }
+ 
+ .dropdown-item:hover {
+     background: rgba(255, 255, 255, 0.15);
+     color: #ffffff;
+     transform: translateX(5px);
+     box-shadow: 0 3px 10px rgba(13, 71, 161, 0.2);
+ }
+ 
+ .dropdown-item:hover::before {
+     transform: scaleY(1);
+ }
+ 
+ .dropdown-item i {
+     margin-right: 0.5rem;
+     color: #ffffff;
+     font-size: 1rem;
+     transition: all 0.3s ease;
+     display: inline-flex;
+     align-items: center;
+     justify-content: center;
+     position: relative;
+     z-index: 1;
+ }
+ 
+ .dropdown-item:hover i {
+     transform: rotate(10deg) scale(1.2);
+     color: var(--header-accent);
+ }
+ 
+ /* Header bottom accent line */
+ .header-shimmer {
+     position: absolute;
+     bottom: 0;
+     left: 0;
+     right: 0;
+     height: 2px;
+     background: var(--header-accent);
+     box-shadow: 0 0 10px var(--header-accent), 0 0 20px var(--header-accent);
+ }
+ 
+ /* Hiệu ứng đốm sáng di chuyển */
+ .header-dots {
+     position: absolute;
+     top: 0;
+     left: 0;
+     right: 0;
+     bottom: 0;
+     overflow: hidden;
+     pointer-events: none;
+ }
+ 
+ .header-dots::before {
+     content: '';
+     position: absolute;
+     width: 8px;
+     height: 8px;
+     border-radius: 50%;
+     background-color: rgba(255, 255, 255, 0.6);
+     box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+     top: 20%;
+     left: -10px;
+     animation: move-dot-1 15s infinite linear;
+ }
+ 
+ .header-dots::after {
+     content: '';
+     position: absolute;
+     width: 5px;
+     height: 5px;
+     border-radius: 50%;
+     background-color: rgba(255, 255, 255, 0.6);
+     box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+     top: 60%;
+     left: -5px;
+     animation: move-dot-2 10s infinite linear;
+ }
+ 
+ @keyframes move-dot-1 {
+     0% { left: -10px; }
+     100% { left: 100%; }
+ }
+ 
+ @keyframes move-dot-2 {
+     0% { left: -5px; }
+     100% { left: 100%; }
+ }
+ 
+ /* Responsive cho header */
+ @media (max-width: 1200px) {
+     .navbar-container {
+         padding: 0.6rem 1rem;
+     }
+     
+     .navbar-link a {
+         padding: 0.7rem 0.8rem;
+     }
+ }
+ 
+ @media (max-width: 992px) {
+     .navbar-logo .logo-text span:not(.highlight) {
+         display: none;
+     }
+ 
+     .navbar-links-container {
+         position: fixed;
+         top: 0;
+         right: -100%;
+         height: 100vh;
+         width: 280px;
+         background: linear-gradient(135deg, rgba(99, 102, 241, 0.98), rgba(139, 92, 246, 0.95));
+         box-shadow: -5px 0 30px rgba(0, 0, 0, 0.3);
+         flex-direction: column;
+         justify-content: flex-start;
+         align-items: flex-start;
+         padding: 5rem 1.5rem 2rem;
+         gap: 1rem;
+         transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+         z-index: 99;
+         overflow-y: auto;
+     }
+     
+     .navbar-links-container.active {
+         right: 0;
+     }
+     
+     .navbar-links {
+         flex-direction: column;
+         width: 100%;
+         gap: 0.5rem;
+     }
+     
+     .navbar-link {
+         width: 100%;
+     }
+     
+     .navbar-link a {
+         padding: 0.9rem 1rem;
+         border-radius: 8px;
+         width: 100%;
+     }
+     
+     .navbar-dropdown {
+         position: static;
+         width: 100%;
+         box-shadow: none;
+         margin-top: 0.5rem;
+         background: rgba(0, 0, 0, 0.2);
+     }
+     
+     .navbar-link:hover .navbar-dropdown {
+         display: none;
+     }
+     
+     .navbar-link.active .navbar-dropdown {
+         display: block;
+     }
+     
+     .auth-buttons {
+         width: 100%;
+         flex-direction: column;
+     }
+     
+     .login-btn {
+         width: 100%;
+         justify-content: center;
+     }
+ }
+ 
+ @media (max-width: 576px) {
+     .navbar-logo {
+         font-size: 1.2rem;
+         padding: 0.4rem 1rem;
+     }
+     
+     .navbar-logo .logo-icon-wrapper {
+         width: 36px;
+         height: 36px;
+     }
+     
+     .navbar-logo i {
+         font-size: 1.3rem;
+     }
+ }
+</style>
+
+</head>
+<body >
+    <!-- Hamburger Menu Overlay mới -->
+    <div class="container-overlay">
+ 
+    </div>
+    
+     <!-- Navbar giống hệt index.html -->
+     <header class="navbar" id="main-header">
+        <!-- Hiệu ứng cho header -->
+        <div class="header-shimmer"></div>
+        <div class="header-dots"></div>
+        
+        <!-- Container chính của navbar -->
+        <div class="navbar-container">
+                         <!-- Logo với hiệu ứng animation -->
+                           <a href="index.html"  >
+                  <img src="../images/logo.png" alt="Logo" style="height: 65px; width: auto; object-fit: contain; vertical-align: top;">
+                  <span class="logo-text-wellnet"><span class="highlight-letter">W</span><span class="letter">e</span><span class="letter">l</span><span class="letter">l</span><span class="letter">N</span><span class="letter">e</span><span class="letter">t</span></span>
+            </a>
+ 
+            
+            <!-- Menu trigger button cho mobile -->
+            <a class='menu-trigger'>
+                <span>Menu</span>
+            </a>
+            <!-- Container chứa links và buttons -->
+            <div class="navbar-links-container">
+                <!-- Danh sách menu chính -->
+                <ul class="navbar-links">
+                    <li class="navbar-link"><a href="index.html">Trang Chủ</a></li>
+                    
+                    <!-- Menu Thông Tin với dropdown -->
+                    <li class="navbar-link">
+                        <a href="#" class="info-menu-toggle dropdown-toggle">Thông Tin <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 5px;"></i></a>
+                        <div class="navbar-dropdown">
+                            <a href="#" class="dropdown-item no-highlight" id="drugs-info-link"><i class="fas fa-pills"></i>Ma Túy</a>
+                            <a href="#" class="dropdown-item no-highlight" id="gambling-info-link"><i class="fas fa-dice"></i>Cờ Bạc</a>
+                            <a href="#" class="dropdown-item no-highlight" id="prostitution-info-link"><i class="fas fa-venus-mars"></i>Mại Dâm</a>
+                            <a href="#" class="dropdown-item no-highlight" id="alcohol-info-link"><i class="fas fa-wine-bottle"></i>Rượu Bia</a>
+                            <a href="information.html" class="dropdown-item no-highlight"><i class="fas fa-info-circle"></i>Tất Cả Thông Tin</a>
+                        </div>
+                    </li>
+                    
+                    <li class="navbar-link"><a href="#mission">Mục Tiêu Dự Án</a></li>
+                    <li class="navbar-link"><a href="support.html">Hỗ Trợ</a></li>
+                    
+                    <!-- Menu Trải Nghiệm với dropdown -->
+                    <li class="navbar-link">
+                        <a href="#" class="dropdown-toggle">Trải Nghiệm <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 5px;"></i></a>
+                        <div class="navbar-dropdown">
+                            <a href="future_mirror.html" class="dropdown-item no-highlight"><i class="fas fa-portrait"></i>Gương Soi Tương Lai</a>
+                            <a href="detective_game.html" class="dropdown-item no-highlight"><i class="fas fa-search"></i>Nhà Điều Tra Tệ Nạn</a>
+                            <a href="community.html" class="dropdown-item no-highlight"><i class="fas fa-users"></i>Cộng Đồng</a>
+                        </div>
+                    </li>
+                    
+                    <!-- Nút thông báo -->
+                    <li class="navbar-link">
+                        <button class="notification-btn" aria-label="Xem thông báo">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge" id="notification-badge" style="display: none;">2</span>
+                        </button>
+                    </li>
+                </ul>
+                
+                <!-- Nút đăng nhập -->
+                <div class="auth-buttons">
+                    <a href="login.php" class="login-btn"><i class="fas fa-sign-in-alt"></i> Đăng Nhập</a>
+                </div>
+            </div>
+        </div>
+    </header>
+        
+        <!-- JavaScript cho Hamburger Menu Overlay mới -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements cho menu-trigger (từ DigiMedia template)
+            const menuTrigger = document.querySelector('.menu-trigger');
+            const navbarLinksContainer = document.querySelector('.navbar-links-container');
+            
+            // Elements cho overlay menu (legacy - có thể không tồn tại)
+            const menuToggle = document.getElementById('menu-toggle');
+            const menuOverlay = document.getElementById('menu-overlay');
+            const menuItems = document.querySelectorAll('.menu-items .menu-item');
+            const submenuItems = document.querySelectorAll('.submenu-item');
+            const hasSubmenuItems = document.querySelectorAll('.menu-item.has-submenu');
+            const overlayAuthBtn = document.getElementById('overlay-auth-btn');
+            
+            // Khởi tạo MenuTrigger sau khi tất cả biến đã được định nghĩa
+            if (window.MenuTrigger) {
+                window.MenuTrigger.init();
+            }
+            
+            // Function để điều chỉnh vị trí hamburger menu (nếu cần)
+            function adjustHamburgerPosition() {
+                // Placeholder function - có thể thêm logic sau
+                console.log('Adjusting hamburger position...');
+            }
+            
+            // Gọi khi trang tải và khi resize
+            adjustHamburgerPosition();
+            window.addEventListener('resize', adjustHamburgerPosition);
+            
+            // Kiểm tra trạng thái đăng nhập và cập nhật nút đăng nhập
+            async function checkAuthStatusForOverlay() {
+                try {
+                    const response = await fetch('check_auth.php');
+                    const data = await response.json();
+                    
+                    if (data.isLoggedIn && data.username) {
+                        // Người dùng đã đăng nhập - hiển thị dropdown menu
+                        overlayAuthBtn.innerHTML = `
+                            <i class="fas fa-user-circle"></i>
+                            <span>Xin chào, ${data.username}</span>
+                        `;
+                        
+                        // Tạo dropdown menu tương tự như header
+                        overlayAuthBtn.onclick = function(e) {
+                            e.preventDefault();
+                            
+                            // Kiểm tra xem dropdown đã tồn tại chưa
+                            const existingDropdown = document.querySelector('.overlay-user-dropdown');
+                            if (existingDropdown) {
+                                existingDropdown.remove();
+                                return;
+                            }
+                            
+                            // Tạo dropdown menu
+                            const dropdown = document.createElement('div');
+                            dropdown.className = 'overlay-user-dropdown';
+                            dropdown.innerHTML = `
+                                <div class="overlay-dropdown-item" onclick="navigateToProfile()">
+                                    <i class="fas fa-user"></i>
+                                    <span>Hồ sơ cá nhân</span>
+                                </div>
+                                <div class="overlay-dropdown-item" onclick="navigateToCommunity()">
+                                    <i class="fas fa-users"></i>
+                                    <span>Cộng đồng</span>
+                                </div>
+                                ${data.isAdmin ? '<div class="overlay-dropdown-item" onclick="navigateToAdmin()"><i class="fas fa-cog"></i><span>Quản trị</span></div>' : ''}
+                                <div class="overlay-dropdown-divider"></div>
+                                <div class="overlay-dropdown-item logout-item" onclick="handleLogout()">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    <span>Đăng xuất</span>
+                                </div>
+                            `;
+                            
+                            // Thêm dropdown vào overlay
+                            overlayAuthBtn.parentNode.appendChild(dropdown);
+                            
+                            // Đóng dropdown khi click bên ngoài
+                            setTimeout(() => {
+                                document.addEventListener('click', function(event) {
+                                    if (!dropdown.contains(event.target) && !overlayAuthBtn.contains(event.target)) {
+                                        dropdown.remove();
+                                    }
+                                }, { once: true });
+                            }, 100);
+                        };
+                    } else {
+                        // Người dùng chưa đăng nhập
+                        overlayAuthBtn.innerHTML = `
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Đăng Nhập</span>
+                        `;
+                        overlayAuthBtn.onclick = function() {
+                            // Thêm visual feedback
+                            this.classList.add('clicked', 'loading');
+                            
+                            // Đóng menu overlay (nếu tồn tại)
+                            if (menuOverlay) {
+                                menuOverlay.classList.remove('open');
+                            }
+                            if (menuToggle) {
+                                menuToggle.classList.remove('open');
+                                menuToggle.setAttribute('aria-expanded', 'false');
+                            }
+                            document.body.style.overflow = 'auto';
+                            
+                            // Điều hướng với delay
+                            setTimeout(() => {
+                            window.location.href = 'login.php';
+                            }, 300);
+                        };
+                    }
+                } catch (error) {
+                    console.error('Lỗi khi kiểm tra trạng thái đăng nhập:', error);
+                    // Fallback khi có lỗi - hiển thị nút đăng nhập
+                    overlayAuthBtn.innerHTML = `
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Đăng Nhập</span>
+                    `;
+                    overlayAuthBtn.onclick = function() {
+                        // Thêm visual feedback
+                        this.classList.add('clicked', 'loading');
+                        
+                        // Đóng menu overlay (nếu tồn tại)
+                        if (menuOverlay) {
+                            menuOverlay.classList.remove('open');
+                        }
+                        if (menuToggle) {
+                            menuToggle.classList.remove('open');
+                            menuToggle.setAttribute('aria-expanded', 'false');
+                        }
+                        document.body.style.overflow = 'auto';
+                        
+                        // Điều hướng với delay - thử cả login.html và login.php
+                        setTimeout(() => {
+                            // Kiểm tra xem file nào tồn tại
+                            fetch('login.php', { method: 'HEAD' })
+                                .then(response => {
+                                    if (response.ok) {
+                                        window.location.href = 'login.php';
+                } else {
+                                        // Thử login.html nếu login.php không tồn tại
+                                        window.location.href = 'login.html';
+                                    }
+                                })
+                                .catch(() => {
+                                    // Nếu cả hai đều thất bại, thử login.html
+                                    window.location.href = 'login.html';
+                                });
+                        }, 300);
+                    };
+                }
+            }
+            
+
+            
+            // Các hàm navigation cho overlay dropdown
+            window.navigateToProfile = function() {
+                const menuOverlay = document.getElementById('menu-overlay');
+                const menuToggle = document.getElementById('menu-toggle');
+                    
+                    // Đóng menu overlay (nếu tồn tại)
+                    if (menuOverlay) {
+                        menuOverlay.classList.remove('open');
+                    }
+                    if (menuToggle) {
+                        menuToggle.classList.remove('open');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                    }
+                    document.body.style.overflow = 'auto';
+                
+                // Xóa dropdown
+                const dropdown = document.querySelector('.overlay-user-dropdown');
+                if (dropdown) dropdown.remove();
+                
+                // Điều hướng đến profile
+                setTimeout(() => {
+                    window.location.href = 'profile.php';
+                }, 300);
+            };
+            
+            window.navigateToCommunity = function() {
+                const menuOverlay = document.getElementById('menu-overlay');
+                const menuToggle = document.getElementById('menu-toggle');
+                
+                // Đóng menu overlay (nếu tồn tại)
+                if (menuOverlay) {
+                    menuOverlay.classList.remove('open');
+                }
+                if (menuToggle) {
+                    menuToggle.classList.remove('open');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                }
+                document.body.style.overflow = 'auto';
+                
+                // Xóa dropdown
+                const dropdown = document.querySelector('.overlay-user-dropdown');
+                if (dropdown) dropdown.remove();
+                
+                // Điều hướng đến community (nếu không ở trang này)
+                setTimeout(() => {
+                    window.location.href = 'community.php';
+                }, 300);
+            };
+            
+            window.navigateToAdmin = function() {
+                const menuOverlay = document.getElementById('menu-overlay');
+                const menuToggle = document.getElementById('menu-toggle');
+                
+                // Đóng menu overlay (nếu tồn tại)
+                if (menuOverlay) {
+                    menuOverlay.classList.remove('open');
+                }
+                if (menuToggle) {
+                    menuToggle.classList.remove('open');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                }
+                document.body.style.overflow = 'auto';
+                
+                // Xóa dropdown
+                const dropdown = document.querySelector('.overlay-user-dropdown');
+                if (dropdown) dropdown.remove();
+                
+                // Điều hướng đến admin
+                setTimeout(() => {
+                    window.location.href = 'admin.php';
+                }, 300);
+            };
+            
+            window.handleLogout = function() {
+                const menuOverlay = document.getElementById('menu-overlay');
+                const menuToggle = document.getElementById('menu-toggle');
+                
+                // Đóng menu overlay (nếu tồn tại)
+                if (menuOverlay) {
+                    menuOverlay.classList.remove('open');
+                }
+                if (menuToggle) {
+                    menuToggle.classList.remove('open');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                }
+                document.body.style.overflow = 'auto';
+                
+                // Xóa dropdown
+                const dropdown = document.querySelector('.overlay-user-dropdown');
+                if (dropdown) dropdown.remove();
+                
+                // Hiển thị xác nhận đăng xuất
+                if (confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+                    // Điều hướng đến logout
+                    setTimeout(() => {
+                        window.location.href = 'logout.php';
+                    }, 300);
+                }
+            };
+            
+            // Chạy kiểm tra trạng thái đăng nhập (chỉ nếu overlayAuthBtn tồn tại)
+            if (overlayAuthBtn) {
+                checkAuthStatusForOverlay();
+            }
+            
+            // Refresh auth status khi trang được focus (khi người dùng quay lại từ trang login)
+            window.addEventListener('focus', function() {
+                if (overlayAuthBtn) {
+                    checkAuthStatusForOverlay();
+                }
+            });
+            
+            // Kiểm tra auth status định kỳ (mỗi 30 giây)
+            setInterval(function() {
+                if (overlayAuthBtn) {
+                    checkAuthStatusForOverlay();
+                }
+            }, 30000);
+            
+            // Toggle dropdown submenus trong overlay
+            hasSubmenuItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    // Ngăn sự kiện lan truyền đến submenu items
+                    if (e.target.closest('.submenu-item')) {
+                        return;
+                    }
+                    
+                    // Xử lý click vào text của menu để điều hướng
+                    if (e.target.classList.contains('menu-text') && e.target.dataset.link) {
+                        e.stopPropagation();
+                        const link = e.target.dataset.link;
+                        
+                        // Thêm visual feedback
+                        e.target.classList.add('clicked', 'loading');
+                        
+                        // Đóng menu overlay (nếu tồn tại)
+                        if (menuOverlay) {
+                            menuOverlay.classList.remove('open');
+                        }
+                        if (menuToggle) {
+                            menuToggle.classList.remove('open');
+                            menuToggle.setAttribute('aria-expanded', 'false');
+                        }
+                        document.body.style.overflow = 'auto';
+                        
+                        // Điều hướng đến trang
+                        setTimeout(() => {
+                            window.location.href = link;
+                        }, 300);
+                        return;
+                    }
+                    
+                    // Xử lý click vào mũi tên để toggle submenu
+                    if (e.target.classList.contains('chevron-icon') || e.target.dataset.toggle === 'submenu') {
+                        e.stopPropagation();
+                        this.classList.toggle('expanded');
+                        return;
+                    }
+                    
+                    // Xử lý click vào các phần khác của header (trừ text và mũi tên)
+                    if (e.target.closest('.menu-item-header') && 
+                        !e.target.classList.contains('menu-text') && 
+                        !e.target.classList.contains('chevron-icon')) {
+                        this.classList.toggle('expanded');
+                    }
+                });
+            });
+    
+            // Toggle menu overlay với enhanced feedback (legacy - chỉ nếu elements tồn tại)
+            if (menuToggle && menuOverlay) {
+                menuToggle.addEventListener('click', function() {
+                // Haptic feedback simulation for mobile
+                if ('vibrate' in navigator && window.innerWidth <= 992) {
+                    navigator.vibrate(50); // Short vibration for tactile feedback
+                }
+                
+                menuOverlay.classList.toggle('open');
+                menuToggle.classList.toggle('open');
+                
+                // Toggle ARIA expanded state
+                const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+                menuToggle.setAttribute('aria-expanded', !isExpanded);
+                
+                // Enhanced visual feedback
+                if (!isExpanded) {
+                    // Opening menu
+                    menuToggle.style.transform = 'scale(0.9)';
+                    setTimeout(() => {
+                        menuToggle.style.transform = '';
+                    }, 150);
+                } else {
+                    // Closing menu  
+                    menuToggle.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        menuToggle.style.transform = '';
+                    }, 150);
+                }
+                
+                // Đồng bộ trạng thái với menu truyền thống
+                if (isExpanded) {
+                    navbarLinksContainer.classList.remove('active');
+                }
+                
+                // THÊM MỚI: Cập nhật overflow cho body dựa trên trạng thái menu
+                if (!isExpanded) {
+                    // Khi mở menu - Cho phép cuộn trong menu nhưng không cuộn body
+                    document.body.style.overflow = 'hidden';
+                    menuOverlay.style.overflowY = 'auto';
+                    
+                    // Cuộn menu overlay về đầu
+                    menuOverlay.scrollTop = 0;
+                } else {
+                    // Khi đóng menu
+                    document.body.style.overflow = 'auto';
+                    document.body.style.overflowX = 'hidden';
+                }
+            });
+            }
+            
+            // Xử lý click cho các menu item chính (không có submenu) - legacy
+            if (menuItems.length > 0) {
+                menuItems.forEach(item => {
+                    // Bỏ qua các menu item có submenu
+                    if (item.classList.contains('has-submenu')) {
+                        return;
+                    }
+                    
+                    item.addEventListener('click', function() {
+                        const link = this.getAttribute('data-link');
+                        if (link) {
+                            // Thêm visual feedback và loading indicator
+                            this.classList.add('clicked', 'loading');
+                            
+                            // Đóng menu overlay trước khi điều hướng (nếu tồn tại)
+                            if (menuOverlay) {
+                                menuOverlay.classList.remove('open');
+                            }
+                            if (menuToggle) {
+                                menuToggle.classList.remove('open');
+                                menuToggle.setAttribute('aria-expanded', 'false');
+                            }
+                        
+                        // Khôi phục khả năng cuộn
+                        document.body.style.overflow = 'auto';
+                        
+                        // Xử lý các loại link khác nhau
+                        if (link.includes('#')) {
+                            // Link có anchor (có thể là trang khác + anchor)
+                            setTimeout(() => {
+                                if (link.startsWith('#')) {
+                                    // Chỉ là anchor trong trang hiện tại
+                                const anchorElement = document.querySelector(link);
+                                if (anchorElement) {
+                                    anchorElement.scrollIntoView({ behavior: 'smooth' });
+                                } else {
+                                        window.location.href = '../index.html' + link;
+                                    }
+                                } else {
+                                    // Link đến trang khác có anchor
+                                    window.location.href = link;
+                                }
+                            }, 300);
+                        } else {
+                            // Link đến trang khác không có anchor
+                            setTimeout(() => {
+                            window.location.href = link;
+                            }, 300);
+                        }
+                    }
+                });
+                });
+            }
+         
+    </script>
+
+    <!-- JavaScript cho header - được đặt ngay trong header -->
+    <script>
+            (function() {
+                // Xử lý hiệu ứng cuộn trang cho header
+                const header = document.getElementById('main-header');
+                let lastScrollTop = 0;
+                
+                window.addEventListener('scroll', function() {
+                    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                    
+                    // Thêm class scrolled khi cuộn xuống nhưng không đổi màu
+                    // (CSS đã được cập nhật để giữ màu không đổi)
+                    if (scrollTop > 50) {
+                        header.classList.add('scrolled');
+                    } else {
+                        header.classList.remove('scrolled');
+                    }
+                    
+                    // Đảm bảo luôn có thể cuộn trang
+                    if (document.body.style.overflow === 'hidden') {
+                        document.body.style.overflow = '';
+                    }
+                    
+                    lastScrollTop = scrollTop;
+                });
+                
+                
+                
+                // Function để đóng menu mobile
+                function closeMenu() {
+                    navbarLinksContainer.classList.remove('active');
+                    document.body.style.overflow = ''; // Khôi phục overflow mặc định
+                }
+ 
+                
+                // Đóng menu khi nhấn phím ESC
+                document.addEventListener('keydown', function(event) {
+                    if (event.key === 'Escape' && navbarLinksContainer.classList.contains('active')) {
+                        closeMenu();
+                    }
+                });
+                
+                // Xử lý dropdown trên mobile
+                const dropdownLinks = document.querySelectorAll('.navbar-link > a.dropdown-toggle');
+                
+                dropdownLinks.forEach(link => {
+                    const dropdown = link.nextElementSibling;
+                    if (dropdown && dropdown.classList.contains('navbar-dropdown')) {
+                        link.addEventListener('click', function(e) {
+                            e.preventDefault(); // Prevent default for all dropdown toggles
+                                const parentLi = this.parentElement;
+                                
+                            if (window.innerWidth <= 992) {
+                                // Toggle dropdown on mobile
+                                parentLi.classList.toggle('active');
+                            } else {
+                                // Optional: Handle desktop dropdown toggle if needed
+                                // By default, CSS :hover handles this
+                            }
+                        });
+                    }
+                });
+                
+                // Xử lý nút thông báo
+                const notificationBtn = document.querySelector('.notification-btn');
+                const notificationBadge = document.getElementById('notification-badge');
+                
+                // Giả lập số lượng thông báo (có thể thay bằng API thực tế sau này)
+                const notificationCount = 3; // Đặt thành số thông báo bạn muốn hiển thị hoặc 0 nếu không có
+                
+                // Chỉ hiển thị badge khi có thông báo
+                if (notificationCount > 0) {
+                    // Hiển thị 9+ nếu có nhiều hơn 9 thông báo
+                    notificationBadge.textContent = notificationCount > 9 ? '9+' : notificationCount;
+                    notificationBadge.style.display = 'flex';
+                } else {
+                    notificationBadge.style.display = 'none';
+                }
+                
+                notificationBtn.addEventListener('click', function(e) {
+                    e.stopPropagation(); // Ngăn sự kiện click lan ra document
+                    
+                    // Xóa dropdown cũ nếu đã tồn tại
+                    const existingDropdown = document.querySelector('.notification-dropdown');
+                    if (existingDropdown) {
+                        existingDropdown.remove();
+                        notificationBtn.classList.remove('active'); // Bỏ trạng thái active
+                        return; // Nếu dropdown đã mở thì đóng lại và kết thúc
+                    }
+                    
+                    // Thêm class active cho nút
+                    notificationBtn.classList.add('active');
+                    
+                    // Tạo dropdown mới
+                    const dropdown = document.createElement('div');
+                    dropdown.className = 'notification-dropdown';
+                    dropdown.innerHTML = `
+                        <div class="notification-header">
+                            <h3>Thông Báo</h3>
+                            <button class="mark-as-read-btn">Đánh dấu đã đọc</button>
+                        </div>
+                        <div class="notification-list">
+                            <div class="notification-item unread">
+                                <div class="notification-icon">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <h4>Tiêu đề thông báo</h4>
+                                    <p>Mô tả ngắn gọn về thông báo</p>
+                                    <span class="notification-time">1 phút trước</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-icon">
+                                    <i class="fas fa-info-circle"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <h4>Tiêu đề thông báo</h4>
+                                    <p>Mô tả ngắn gọn về thông báo</p>
+                                    <span class="notification-time">2 phút trước</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <h4>Tiêu đề thông báo</h4>
+                                    <p>Mô tả ngắn gọn về thông báo</p>
+                                    <span class="notification-time">3 phút trước</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="notification-footer">
+                            <a href="#">Xem tất cả thông báo</a>
+                        </div>
+                    `;
+                    
+                    // Tính toán vị trí của dropdown
+                    const btnRect = notificationBtn.getBoundingClientRect();
+                    const navbarLink = notificationBtn.closest('.navbar-link');
+                    
+                    // Thêm dropdown vào navbar-link thay vì body để có vị trí tương đối đúng
+                    navbarLink.appendChild(dropdown);
+                    
+                    // Đóng dropdown khi nhấn ra ngoài
+                    function handleOutsideClick(event) {
+                        if (!dropdown.contains(event.target) && !notificationBtn.contains(event.target)) {
+                            dropdown.remove();
+                            notificationBtn.classList.remove('active'); // Bỏ trạng thái active khi đóng
+                            document.removeEventListener('click', handleOutsideClick);
+                        }
+                    }
+                    
+                    // Đợi một chút trước khi gắn event listener để tránh đóng ngay lập tức
+                    setTimeout(() => {
+                        document.addEventListener('click', handleOutsideClick);
+                    }, 100);
+                    
+                    // Xử lý nút "Đánh dấu đã đọc"
+                    const markAsReadBtn = dropdown.querySelector('.mark-as-read-btn');
+                    markAsReadBtn.addEventListener('click', function(e) {
+                        e.stopPropagation(); // Ngăn sự kiện click lan ra
+                        alert('Tính năng đánh dấu đã đọc sẽ sớm được cập nhật!');
+                    });
+                });
+                
+                // Xử lý active state cho navigation
+                const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+                // Xác định trang hiện tại để highlight đúng menu item
+                const communityPages = ['community.html', 'community.php', 'community-simple.php'];
+                const navLinks = document.querySelectorAll('.navbar-link > a');
+                
+                navLinks.forEach(link => {
+                    const href = link.getAttribute('href');
+                    
+                    // Special handling for community pages
+                    const isCommunityPage = communityPages.includes(currentPage);
+                    const isCommunityLink = href === 'community.html';
+                    
+                    // Xử lý đặc biệt cho các dropdown item
+                    const isDropdownItem = link.classList.contains('dropdown-item');
+                    const isDropdownToggle = link.classList.contains('dropdown-toggle');
+                    
+                    // Xử lý active state cho các link thông thường
+                    if (((href === currentPage || (currentPage === '' && href === 'index.html')) ||
+                        (isCommunityPage && isCommunityLink)) && 
+                        href !== '#' && 
+                        !href.startsWith('javascript:')) {
+                        
+                        // Chỉ thêm active class cho link không phải là dropdown toggle
+                        if (!isDropdownToggle) {
+                        link.classList.add('active');
+                        }
+                    } else {
+                        link.classList.remove('active');
+                    }
+                    
+                    // Đảm bảo dropdown toggle không bao giờ được highlight
+                    if (isDropdownToggle) {
+                        link.classList.remove('active');
+                    }
+                });
+                
+                // Script bổ sung để đảm bảo luôn có thể cuộn trang
+                (function() {
+                    // Kiểm tra và khôi phục khả năng cuộn mỗi 500ms
+                    setInterval(function() {
+                        // Lấy trạng thái menu overlay
+                        const menuOverlay = document.getElementById('menu-overlay');
+                        const isMenuOpen = menuOverlay && menuOverlay.classList.contains('open');
+                        
+                        // Nếu menu đang mở, đảm bảo body không cuộn và menu có thể cuộn
+                        if (isMenuOpen) {
+                            document.body.style.overflow = 'hidden';
+                            menuOverlay.style.overflowY = 'auto';
+                        } 
+                        // Nếu menu đóng nhưng body vẫn bị khóa cuộn, khôi phục cuộn
+                        else if (document.body.style.overflow === 'hidden') {
+                            document.body.style.overflow = 'auto';
+                            document.body.style.overflowX = 'hidden';
+                        }
+                        
+                        // Kiểm tra các class có thể gây ra vấn đề
+                        if (document.body.classList.contains('menu-open') && !isMenuOpen) {
+                            document.body.classList.remove('menu-open');
+                        }
+                        
+                        // Đảm bảo có thể cuộn trang khi menu đóng
+                        if (!isMenuOpen) {
+                            document.documentElement.style.overflowY = 'auto';
+                            document.body.style.overflowY = 'auto';
+                        }
+                        
+                        // Kiểm tra chiều cao của body để đảm bảo nó đủ để kích hoạt thanh cuộn
+                        const pageContent = document.querySelector('.container, main, #content');
+                        if (pageContent && pageContent.offsetHeight > window.innerHeight) {
+                            document.body.style.minHeight = pageContent.offsetHeight + 'px';
+                        }
+                    }, 500);
+                    
+                    // Bắt tất cả các sự kiện cuộn để đảm bảo cuộn được
+                    window.addEventListener('wheel', function(e) {
+                        // Đảm bảo trang luôn cuộn được khi người dùng sử dụng chuột
+                
+                        const isMenuOpen = menuOverlay && menuOverlay.classList.contains('open');
+                        
+                        if (!isMenuOpen) {
+                            document.body.style.overflow = 'auto';
+                            document.documentElement.style.overflow = 'auto';
+                        }
+                    }, { passive: true });
+                    
+                    // Đảm bảo cuộn hoạt động khi trang được tải
+                    window.addEventListener('load', function() {
+                        setTimeout(function() {
+                            window.scrollTo(0, 1);
+                            window.scrollTo(0, 0);
+                            
+                            // Kiểm tra trạng thái menu overlay
+                            const menuOverlay = document.getElementById('menu-overlay');
+                            if (!menuOverlay || !menuOverlay.classList.contains('open')) {
+                                document.body.style.overflow = 'auto';
+                            }
+                        }, 100);
+                    });
+                })();
+            })();
+        </script>
+         <!-- Script xử lý authentication -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Kiểm tra trạng thái đăng nhập và cập nhật UI
+            checkAuthStatus();
+            
+            async function checkAuthStatus() {
+                try {
+                    const response = await fetch('check_auth.php');
+                    const data = await response.json();
+                    
+                    updateAuthUI(data);
+                } catch (error) {
+                    console.error('Lỗi khi kiểm tra trạng thái đăng nhập:', error);
+                }
+            }
+            
+            function updateAuthUI(authData) {
+                const authButtons = document.querySelector('.auth-buttons');
+                
+                if (authData.isLoggedIn && authData.username) {
+                    // Người dùng đã đăng nhập - hiển thị tên và menu dropdown
+                    authButtons.innerHTML = `
+                        <div class="user-menu">
+                            <div class="user-greeting">
+                                <i class="fas fa-user-circle"></i>
+                                Xin chào, <strong>${authData.username}</strong>
+                        </div>
+                            <div class="user-dropdown">
+                                <a href="profile.php" class="dropdown-item">
+                                    <i class="fas fa-user"></i> Hồ sơ cá nhân
+                                </a>
+                                <a href="community.php" class="dropdown-item">
+                                    <i class="fas fa-users"></i> Cộng đồng
+                                </a>
+                                ${authData.isAdmin ? '<a href="admin.php" class="dropdown-item"><i class="fas fa-cog"></i> Quản trị</a>' : ''}
+                                <div class="dropdown-divider"></div>
+                                <a href="logout.php" class="dropdown-item logout-item">
+                                    <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                                </a>
+                                </div>
+                            </div>
+                    `;
+                    
+                    // Thêm CSS cho user menu
+                    addUserMenuStyles();
+                    
+                    // Thêm sự kiện click cho user menu
+                    setupUserMenuEvents();
+                } else {
+                    // Người dùng chưa đăng nhập - hiển thị nút đăng nhập
+                    authButtons.innerHTML = `
+                        <a href="login.php" class="login-btn">
+                            <i class="fas fa-sign-in-alt"></i> Đăng Nhập
+                        </a>
+                    `;
+                }
+            }
+            
+            function addUserMenuStyles() {
+                if (document.getElementById('user-menu-styles')) return;
+                
+                const style = document.createElement('style');
+                style.id = 'user-menu-styles';
+                style.textContent = `
+                    .user-menu {
+                        position: relative;
+                        display: inline-block;
+                    }
+                    
+                    .user-greeting {
+                        background: var(--header-bg-primary);
+                        color: white;
+                        padding: 10px 20px;
+                        border-radius: 25px;
+                        cursor: pointer;
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                        font-weight: 500;
+                        transition: all 0.3s ease;
+                        box-shadow: 0 4px 15px rgba(13, 71, 161, 0.3);
+                        border: 1px solid rgba(255, 255, 255, 0.2);
+                    }
+                    
+                    .user-greeting:hover {
+                        transform: translateY(-3px);
+                        box-shadow: 0 6px 20px rgba(13, 71, 161, 0.4);
+                        background: var(--header-highlight);
+                    }
+                    
+                    .user-greeting i {
+                        font-size: 18px;
+                        color: var(--header-accent);
+                        filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+                    }
+                    
+                    .user-dropdown {
+                        position: absolute;
+                        top: 100%;
+                        right: 0;
+                        background: var(--header-bg-primary);
+                        border-radius: 12px;
+                        box-shadow: 0 10px 30px rgba(13, 71, 161, 0.3);
+                        min-width: 220px;
+                        opacity: 0;
+                        visibility: hidden;
+                        transform: translateY(-10px);
+                        transition: all 0.3s ease;
+                        z-index: 1000;
+                        margin-top: 10px;
+                        border: 1px solid rgba(255, 255, 255, 0.15);
+                        backdrop-filter: blur(10px);
+                        overflow: hidden;
+                    }
+                    
+                    .user-menu:hover .user-dropdown {
+                        opacity: 1;
+                        visibility: visible;
+                        transform: translateY(0);
+                    }
+                    
+                    .dropdown-item {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        padding: 12px 20px;
+                        color: #ffffff;
+                        text-decoration: none;
+                        transition: all 0.3s ease;
+                        border-radius: 8px;
+                        margin: 5px;
+                        font-weight: 500;
+                        position: relative;
+                        overflow: hidden;
+                    }
+                    
+                    .dropdown-item::before {
+                        content: '';
+                        position: absolute;
+                        left: 0;
+                        top: 0;
+                        height: 100%;
+                        width: 3px;
+                        background: var(--header-accent);
+                        transform: scaleY(0);
+                        transition: transform 0.3s ease;
+                    }
+                    
+                    .dropdown-item:hover {
+                        background: rgba(255, 255, 255, 0.15);
+                        color: #ffffff;
+                        transform: translateX(5px);
+                        box-shadow: 0 3px 10px rgba(13, 71, 161, 0.2);
+                    }
+                    
+                    .dropdown-item:hover::before {
+                        transform: scaleY(1);
+                    }
+                    
+                    .dropdown-item i {
+                        width: 20px;
+                        text-align: center;
+                        font-size: 16px;
+                        color: var(--header-accent);
+                        filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.3));
+                        transition: all 0.3s ease;
+                    }
+                    
+                    .dropdown-item:hover i {
+                        transform: rotate(10deg) scale(1.2);
+                        color: #ffffff;
+                    }
+                    
+                    .dropdown-divider {
+                        height: 1px;
+                        background: rgba(255, 255, 255, 0.15);
+                        margin: 8px 15px;
+                    }
+                    
+                    .logout-item {
+                        color: #ffcdd2;
+                    }
+                    
+                    .logout-item:hover {
+                        background: rgba(244, 67, 54, 0.2);
+                        color: #ffffff;
+                    }
+                    
+                    .logout-item i {
+                        color: #ff8a80;
+                    }
+                    
+                    /* Responsive */
+                    @media (max-width: 768px) {
+                        .user-greeting {
+                            padding: 8px 15px;
+                            font-size: 14px;
+                        }
+                        
+                        .user-dropdown {
+                            right: -10px;
+                            min-width: 200px;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            function setupUserMenuEvents() {
+                const userMenu = document.querySelector('.user-menu');
+                const userGreeting = document.querySelector('.user-greeting');
+                const userDropdown = document.querySelector('.user-dropdown');
+                
+                if (userMenu && userGreeting && userDropdown) {
+                    // Xử lý click để toggle dropdown trên mobile
+                    userGreeting.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        if (window.innerWidth <= 768) {
+                            userDropdown.style.opacity = userDropdown.style.opacity === '1' ? '0' : '1';
+                            userDropdown.style.visibility = userDropdown.style.visibility === 'visible' ? 'hidden' : 'visible';
+                            userDropdown.style.transform = userDropdown.style.transform === 'translateY(0px)' ? 'translateY(-10px)' : 'translateY(0px)';
+                        }
+                    });
+                    
+                    // Đóng dropdown khi click bên ngoài
+                    document.addEventListener('click', function(e) {
+                        if (!userMenu.contains(e.target)) {
+                            userDropdown.style.opacity = '0';
+                            userDropdown.style.visibility = 'hidden';
+                            userDropdown.style.transform = 'translateY(-10px)';
+                        }
+                    });
+                }
+            }
+        });
+    </script>
+    
+    <!-- Import JavaScript cho menu-trigger -->
+    <script src="../javaScript/menu-trigger.js"></script>
+    
+    <!-- Test script cho menu-trigger -->
+    <script>
+        // Debug script để test menu-trigger
+        setTimeout(function() {
+            console.log('🔍 Testing MenuTrigger in community.html...');
+            
+            if (window.MenuTrigger) {
+                console.log('✅ MenuTrigger module loaded');
+                console.log('📊 MenuTrigger status:', {
+                    initialized: window.MenuTrigger.isInitialized(),
+                    isOpen: window.MenuTrigger.isOpen(),
+                    elements: {
+                        trigger: !!document.querySelector('.menu-trigger'),
+                        container: !!document.querySelector('.navbar-links-container')
+                    }
+                });
+                
+                // Test function để manually toggle menu
+                window.testMenuTrigger = function() {
+                    console.log('🧪 Testing menu toggle...');
+                    window.MenuTrigger.toggle();
+                };
+                
+                console.log('💡 Run testMenuTrigger() in console to test manually');
+            } else {
+                console.error('❌ MenuTrigger module not found!');
+            }
+        }, 1000);
+    </script>
+ 
+</body>
+</html>

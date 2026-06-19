@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Cộng Đồng Khỏe Mạnh</title>
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+<form>
+	<div class="svgContainer">
+		<div>
+			<svg class="mySVG" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200">
+				<!-- Nền tròn -->
+				<circle cx="100" cy="100" r="100" fill="#a9ddf3"/>
+				
+				<!-- Thân robot -->
+				<g class="body">
+					<!-- Thân chính -->
+					<rect x="65" y="80" width="70" height="90" rx="10" fill="#FFFFFF" stroke="#3A5E77" stroke-width="2.5"/>
+					
+					<!-- Đầu robot -->
+					<rect x="70" y="30" width="60" height="50" rx="15" fill="#FFFFFF" stroke="#3A5E77" stroke-width="2.5"/>
+					
+					<!-- Cổ robot -->
+					<rect x="85" y="80" width="30" height="10" fill="#FFFFFF" stroke="#3A5E77" stroke-width="2"/>
+					
+					<!-- Mắt trái -->
+					<g class="eyeL">
+						<circle cx="85" cy="50" r="7" fill="#3A5E77"/>
+						<circle cx="83" cy="48" r="2" fill="#FFFFFF"/>
+					</g>
+					
+					<!-- Mắt phải -->
+					<g class="eyeR">
+						<circle cx="115" cy="50" r="7" fill="#3A5E77"/>
+						<circle cx="113" cy="48" r="2" fill="#FFFFFF"/>
+					</g>
+					
+					<!-- Miệng -->
+					<g class="mouth">
+						<path class="mouthBG" d="M85,65 Q100,75 115,65" fill="none" stroke="#3A5E77" stroke-width="2.5" stroke-linecap="round"/>
+					</g>
+					
+					<!-- Anten -->
+					<line x1="85" y1="30" x2="80" y2="15" stroke="#3A5E77" stroke-width="2.5"/>
+					<circle cx="80" cy="15" r="3" fill="#FF6B6B"/>
+					
+					<line x1="115" y1="30" x2="120" y2="15" stroke="#3A5E77" stroke-width="2.5"/>
+					<circle cx="120" cy="15" r="3" fill="#FF6B6B"/>
+					
+					<!-- Nút bấm trên ngực -->
+					<circle cx="100" cy="100" r="5" fill="#FF6B6B" stroke="#3A5E77" stroke-width="1"/>
+					<circle cx="100" cy="120" r="5" fill="#4EB8DD" stroke="#3A5E77" stroke-width="1"/>
+					<circle cx="100" cy="140" r="5" fill="#2ECC71" stroke="#3A5E77" stroke-width="1"/>
+					
+					<!-- Tay trái -->
+					<g class="armL">
+						<path d="M65,100 Q45,110 40,130" fill="none" stroke="#3A5E77" stroke-width="2.5" stroke-linecap="round"/>
+						<circle cx="40" cy="130" r="8" fill="#FFFFFF" stroke="#3A5E77" stroke-width="2.5"/>
+					</g>
+					
+					<!-- Tay phải -->
+					<g class="armR">
+						<path d="M135,100 Q155,110 160,130" fill="none" stroke="#3A5E77" stroke-width="2.5" stroke-linecap="round"/>
+						<circle cx="160" cy="130" r="8" fill="#FFFFFF" stroke="#3A5E77" stroke-width="2.5"/>
+					</g>
+				</g>
+			</svg>
+		</div>
+	</div>
+	
+	<div class="inputGroup inputGroup1">
+		<label for="email">Email</label>
+		<input type="text" id="email" class="email" maxlength="256"/>
+		<p class="helper helper1">email@domain.com</p>
+		<span class="indicator"></span>
+	</div>
+	<div class="inputGroup inputGroup2">
+		<label for="password">Password</label>
+		<input type="password" id="password" class="password" />
+	</div>
+	<div class="inputGroup inputGroup3">
+		<button id="login">Log in</button>
+	</div>	
+</form>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

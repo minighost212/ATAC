@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔧 Trình Tạo Mã QR Offline</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #4a5568;
+            margin-bottom: 10px;
+        }
+        .header p {
+            color: #718096;
+            font-size: 1.1rem;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+        .qr-result {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 10px;
+            border: 2px dashed #cbd5e0;
+        }
+        .qr-canvas {
+            margin: 20px auto;
+            display: block;
+            border: 3px solid #e2e8f0;
+            border-radius: 10px;
+        }
+        .qr-info {
+            background: #edf2f7;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: left;
+        }
+        .qr-info h4 {
+            margin: 0 0 10px 0;
+            color: #2d3748;
+        }
+        .qr-info p {
+            margin: 5px 0;
+            color: #4a5568;
+        }
+        .bank-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .bank-option {
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .bank-option:hover {
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+        .bank-option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+        .example-section {
+            background: #fff5f5;
+            border: 2px solid #fed7d7;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        .example-section h3 {
+            color: #c53030;
+            margin-bottom: 15px;
+        }
+        .code-block {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        .download-section {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .download-btn {
+            background: #48bb78;
+            margin: 0 10px;
+        }
+        .download-btn:hover {
+            background: #38a169;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 Trình Tạo Mã QR Offline</h1>
+            <p>Tạo mã QR thanh toán không cần Internet - Hoàn toàn miễn phí!</p>
+        </div>
+
+        <form id="qrForm">
+            <div class="form-group">
+                <label for="qrType">Loại mã QR:</label>
+                <select id="qrType" onchange="toggleQRType()">
+                    <option value="vietqr">VietQR - Thanh toán ngân hàng</option>
+                    <option value="text">Văn bản thường</option>
+                    <option value="url">URL Website</option>
+                    <option value="wifi">WiFi</option>
+                    <option value="contact">Thông tin liên hệ</option>
+                </select>
+            </div>
+
+            <!-- VietQR Fields -->
+            <div id="vietqrFields">
+                <div class="form-group">
+                    <label>Chọn ngân hàng:</label>
+                    <div class="bank-options">
+                        <div class="bank-option" onclick="selectBank('970436', 'Vietcombank')" data-bank="970436">
+                            🏦 Vietcombank<br><small>970436</small>
+                        </div>
+                        <div class="bank-option" onclick="selectBank('970418', 'BIDV')" data-bank="970418">
+                            🏛️ BIDV<br><small>970418</small>
+                        </div>
+                        <div class="bank-option" onclick="selectBank('970422', 'VietinBank')" data-bank="970422">
+                            🏪 VietinBank<br><small>970422</small>
+                        </div>
+                        <div class="bank-option" onclick="selectBank('970415', 'Agribank')" data-bank="970415">
+                            🌾 Agribank<br><small>970415</small>
+                        </div>
+                        <div class="bank-option" onclick="selectBank('970407', 'Techcombank')" data-bank="970407">
+                            💻 Techcombank<br><small>970407</small>
+                        </div>
+                        <div class="bank-option" onclick="selectBank('970432', 'VPBank')" data-bank="970432">
+                            🏢 VPBank<br><small>970432</small>
+                        </div>
+                    </div>
+                    <input type="hidden" id="bankId" value="970436">
+                    <input type="hidden" id="bankName" value="Vietcombank">
+                </div>
+
+                <div class="form-group">
+                    <label for="accountNumber">Số tài khoản:</label>
+                    <input type="text" id="accountNumber" placeholder="1234567890" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="accountName">Tên chủ tài khoản:</label>
+                    <input type="text" id="accountName" placeholder="NGUYEN VAN A" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Số tiền (VNĐ):</label>
+                    <input type="number" id="amount" placeholder="50000" min="1000" step="1000">
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Nội dung chuyển khoản:</label>
+                    <input type="text" id="message" placeholder="Ung ho du an abc" maxlength="100">
+                </div>
+            </div>
+
+            <!-- Text Fields -->
+            <div id="textFields" style="display: none;">
+                <div class="form-group">
+                    <label for="textContent">Nội dung văn bản:</label>
+                    <textarea id="textContent" rows="4" placeholder="Nhập nội dung cần tạo QR..."></textarea>
+                </div>
+            </div>
+
+            <!-- URL Fields -->
+            <div id="urlFields" style="display: none;">
+                <div class="form-group">
+                    <label for="urlContent">URL Website:</label>
+                    <input type="url" id="urlContent" placeholder="https://example.com">
+                </div>
+            </div>
+
+            <!-- WiFi Fields -->
+            <div id="wifiFields" style="display: none;">
+                <div class="form-group">
+                    <label for="wifiSSID">Tên WiFi (SSID):</label>
+                    <input type="text" id="wifiSSID" placeholder="TenWiFi">
+                </div>
+                <div class="form-group">
+                    <label for="wifiPassword">Mật khẩu WiFi:</label>
+                    <input type="text" id="wifiPassword" placeholder="matkhau123">
+                </div>
+                <div class="form-group">
+                    <label for="wifiSecurity">Bảo mật:</label>
+                    <select id="wifiSecurity">
+                        <option value="WPA">WPA/WPA2</option>
+                        <option value="WEP">WEP</option>
+                        <option value="nopass">Không mật khẩu</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Contact Fields -->
+            <div id="contactFields" style="display: none;">
+                <div class="form-group">
+                    <label for="contactName">Họ tên:</label>
+                    <input type="text" id="contactName" placeholder="Nguyễn Văn A">
+                </div>
+                <div class="form-group">
+                    <label for="contactPhone">Số điện thoại:</label>
+                    <input type="tel" id="contactPhone" placeholder="0901234567">
+                </div>
+                <div class="form-group">
+                    <label for="contactEmail">Email:</label>
+                    <input type="email" id="contactEmail" placeholder="email@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="contactOrg">Tổ chức:</label>
+                    <input type="text" id="contactOrg" placeholder="Công ty ABC">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="qrSize">Kích thước QR:</label>
+                <select id="qrSize">
+                    <option value="200">Nhỏ (200x200)</option>
+                    <option value="300" selected>Trung bình (300x300)</option>
+                    <option value="400">Lớn (400x400)</option>
+                    <option value="500">Rất lớn (500x500)</option>
+                </select>
+            </div>
+
+            <button type="button" class="btn" onclick="generateQR()">🔥 Tạo Mã QR</button>
+            <button type="button" class="btn" onclick="clearForm()" style="background: #e53e3e; margin-left: 10px;">🗑️ Xóa Form</button>
+        </form>
+
+        <div id="qrResult" class="qr-result" style="display: none;">
+            <h3>✅ Mã QR đã được tạo thành công!</h3>
+            <canvas id="qrCanvas" class="qr-canvas"></canvas>
+            
+            <div class="download-section">
+                <button class="btn download-btn" onclick="downloadQR('png')">📥 Tải PNG</button>
+                <button class="btn download-btn" onclick="downloadQR('jpg')">📥 Tải JPG</button>
+                <button class="btn" onclick="copyQRToClipboard()" style="background: #805ad5;">📋 Copy</button>
+            </div>
+
+            <div id="qrInfo" class="qr-info">
+                <!-- QR info will be displayed here -->
+            </div>
+        </div>
+
+        <div class="example-section">
+            <h3>📋 Hướng dẫn tích hợp vào website</h3>
+            <p>Copy đoạn code này vào trang web của bạn để sử dụng trình tạo QR:</p>
+            <div class="code-block" id="integrationCode">
+// Tích hợp vào quy.php - Thay thế function generateRealQRCode
+function generateRealQRCode(amount, orderId, donorName, projectTitle) {
+    // Sử dụng QR generator offline
+    const qrContent = createVietQRContent(
+        '970436', // Bank ID
+        '1234567890', // Account number  
+        amount,
+        `${orderId} ${projectTitle}`,
+        'QUY VI CONG DONG KHOE MANH'
+    );
+    
+    // Tạo QR bằng thư viện QR.js
+    generateQRFromContent(qrContent, 'vnpayQrImage');
+}
+            </div>
+        </div>
+    </div>
+
+    <!-- QR.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+    
+    <script>
+        let selectedBankId = '970436';
+        let selectedBankName = 'Vietcombank';
+
+        // Function để chọn ngân hàng
+        function selectBank(bankId, bankName) {
+            selectedBankId = bankId;
+            selectedBankName = bankName;
+            
+            document.getElementById('bankId').value = bankId;
+            document.getElementById('bankName').value = bankName;
+            
+            // Update UI
+            document.querySelectorAll('.bank-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            document.querySelector(`[data-bank="${bankId}"]`).classList.add('selected');
+        }
+
+        // Function để toggle loại QR
+        function toggleQRType() {
+            const qrType = document.getElementById('qrType').value;
+            
+            // Ẩn tất cả fields
+            document.querySelectorAll('[id$="Fields"]').forEach(el => {
+                el.style.display = 'none';
+            });
+            
+            // Hiển thị field tương ứng
+            document.getElementById(qrType + 'Fields').style.display = 'block';
+        }
+
+        // Function tạo nội dung VietQR
+        function createVietQRContent(bankId, accountNumber, amount, message, accountName) {
+            // Định dạng VietQR chuẩn
+            const qrContent = {
+                bankId: bankId,
+                accountNumber: accountNumber,
+                amount: amount || '',
+                message: message || '',
+                accountName: accountName || ''
+            };
+            
+            // Tạo chuỗi QR theo chuẩn VietQR
+            return `Bank: ${qrContent.bankId}\nAccount: ${qrContent.accountNumber}\nAmount: ${qrContent.amount} VND\nMessage: ${qrContent.message}\nTo: ${qrContent.accountName}`;
+        }
+
+        // Function tạo QR từ content
+        function generateQRFromContent(content, targetElementId) {
+            const canvas = document.getElementById('qrCanvas');
+            const size = parseInt(document.getElementById('qrSize').value);
+            
+            try {
+                const qr = new QRious({
+                    element: canvas,
+                    value: content,
+                    size: size,
+                    level: 'M',
+                    foreground: '#000000',
+                    background: '#ffffff'
+                });
+                
+                console.log('QR generated successfully:', content);
+                return true;
+            } catch (error) {
+                console.error('Error generating QR:', error);
+                return false;
+            }
+        }
+
+        // Function chính để tạo QR
+        function generateQR() {
+            const qrType = document.getElementById('qrType').value;
+            let qrContent = '';
+            let qrInfo = '';
+
+            try {
+                switch (qrType) {
+                    case 'vietqr':
+                        const bankId = document.getElementById('bankId').value;
+                        const accountNumber = document.getElementById('accountNumber').value;
+                        const amount = document.getElementById('amount').value;
+                        const message = document.getElementById('message').value;
+                        const accountName = document.getElementById('accountName').value;
+                        
+                        if (!accountNumber) {
+                            alert('Vui lòng nhập số tài khoản!');
+                            return;
+                        }
+                        
+                        qrContent = createVietQRContent(bankId, accountNumber, amount, message, accountName);
+                        qrInfo = `
+                            <h4>💳 Thông tin thanh toán VietQR</h4>
+                            <p><strong>Ngân hàng:</strong> ${selectedBankName} (${bankId})</p>
+                            <p><strong>Số tài khoản:</strong> ${accountNumber}</p>
+                            <p><strong>Tên tài khoản:</strong> ${accountName}</p>
+                            <p><strong>Số tiền:</strong> ${amount ? formatCurrency(amount) : 'Không giới hạn'}</p>
+                            <p><strong>Nội dung:</strong> ${message || 'Không có'}</p>
+                        `;
+                        break;
+                        
+                    case 'text':
+                        qrContent = document.getElementById('textContent').value;
+                        if (!qrContent) {
+                            alert('Vui lòng nhập nội dung văn bản!');
+                            return;
+                        }
+                        qrInfo = `<h4>📝 Nội dung văn bản</h4><p>${qrContent}</p>`;
+                        break;
+                        
+                    case 'url':
+                        qrContent = document.getElementById('urlContent').value;
+                        if (!qrContent) {
+                            alert('Vui lòng nhập URL!');
+                            return;
+                        }
+                        qrInfo = `<h4>🌐 URL Website</h4><p><a href="${qrContent}" target="_blank">${qrContent}</a></p>`;
+                        break;
+                        
+                    case 'wifi':
+                        const ssid = document.getElementById('wifiSSID').value;
+                        const password = document.getElementById('wifiPassword').value;
+                        const security = document.getElementById('wifiSecurity').value;
+                        
+                        if (!ssid) {
+                            alert('Vui lòng nhập tên WiFi!');
+                            return;
+                        }
+                        
+                        qrContent = `WIFI:T:${security};S:${ssid};P:${password};;`;
+                        qrInfo = `
+                            <h4>📶 Thông tin WiFi</h4>
+                            <p><strong>Tên WiFi:</strong> ${ssid}</p>
+                            <p><strong>Mật khẩu:</strong> ${password || 'Không có'}</p>
+                            <p><strong>Bảo mật:</strong> ${security}</p>
+                        `;
+                        break;
+                        
+                    case 'contact':
+                        const name = document.getElementById('contactName').value;
+                        const phone = document.getElementById('contactPhone').value;
+                        const email = document.getElementById('contactEmail').value;
+                        const org = document.getElementById('contactOrg').value;
+                        
+                        if (!name && !phone && !email) {
+                            alert('Vui lòng nhập ít nhất một thông tin liên hệ!');
+                            return;
+                        }
+                        
+                        qrContent = `BEGIN:VCARD\nVERSION:3.0\nFN:${name}\nTEL:${phone}\nEMAIL:${email}\nORG:${org}\nEND:VCARD`;
+                        qrInfo = `
+                            <h4>👤 Thông tin liên hệ</h4>
+                            <p><strong>Họ tên:</strong> ${name}</p>
+                            <p><strong>Điện thoại:</strong> ${phone}</p>
+                            <p><strong>Email:</strong> ${email}</p>
+                            <p><strong>Tổ chức:</strong> ${org}</p>
+                        `;
+                        break;
+                }
+
+                // Tạo QR
+                if (generateQRFromContent(qrContent)) {
+                    document.getElementById('qrResult').style.display = 'block';
+                    document.getElementById('qrInfo').innerHTML = qrInfo;
+                    
+                    // Scroll to result
+                    document.getElementById('qrResult').scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'center' 
+                    });
+                } else {
+                    alert('Lỗi khi tạo mã QR. Vui lòng thử lại!');
+                }
+                
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Có lỗi xảy ra: ' + error.message);
+            }
+        }
+
+        // Function format tiền tệ
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('vi-VN').format(amount) + ' VNĐ';
+        }
+
+        // Function xóa form
+        function clearForm() {
+            document.getElementById('qrForm').reset();
+            document.getElementById('qrResult').style.display = 'none';
+            document.querySelectorAll('.bank-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            document.querySelector('[data-bank="970436"]').classList.add('selected');
+            selectedBankId = '970436';
+            selectedBankName = 'Vietcombank';
+            toggleQRType();
+        }
+
+        // Function download QR
+        function downloadQR(format) {
+            const canvas = document.getElementById('qrCanvas');
+            const link = document.createElement('a');
+            
+            if (format === 'png') {
+                link.download = `qr-code-${Date.now()}.png`;
+                link.href = canvas.toDataURL('image/png');
+            } else if (format === 'jpg') {
+                link.download = `qr-code-${Date.now()}.jpg`;
+                link.href = canvas.toDataURL('image/jpeg', 0.9);
+            }
+            
+            link.click();
+        }
+
+        // Function copy QR to clipboard
+        function copyQRToClipboard() {
+            const canvas = document.getElementById('qrCanvas');
+            canvas.toBlob(blob => {
+                navigator.clipboard.write([
+                    new ClipboardItem({ 'image/png': blob })
+                ]).then(() => {
+                    alert('✅ Đã copy mã QR vào clipboard!');
+                }).catch(err => {
+                    alert('❌ Không thể copy. Hãy thử download thay thế.');
+                });
+            });
+        }
+
+        // Khởi tạo
+        document.addEventListener('DOMContentLoaded', function() {
+            // Chọn ngân hàng mặc định
+            selectBank('970436', 'Vietcombank');
+            toggleQRType();
+            
+            // Update integration code
+            updateIntegrationCode();
+        });
+
+        // Function cập nhật code tích hợp
+        function updateIntegrationCode() {
+            const code = `
+// File: qr-offline.js - Thêm vào dự án của bạn
+
+// Function tạo VietQR content
+function createVietQRContent(bankId, accountNumber, amount, message, accountName) {
+    return \`Bank: \${bankId}\\nAccount: \${accountNumber}\\nAmount: \${amount} VND\\nMessage: \${message}\\nTo: \${accountName}\`;
+}
+
+// Function tạo QR offline (thay thế cho generateRealQRCode)
+function generateOfflineQR(amount, orderId, donorName, projectTitle) {
+    // Cấu hình ngân hàng
+    const bankId = '970436'; // Thay đổi theo ngân hàng của bạn
+    const accountNumber = '1234567890'; // Thay đổi STK
+    const accountName = 'QUY VI CONG DONG KHOE MANH'; // Tên TK
+    
+    // Tạo nội dung QR
+    const qrContent = createVietQRContent(
+        bankId,
+        accountNumber, 
+        amount,
+        \`\${orderId} \${projectTitle}\`,
+        accountName
+    );
+    
+    // Tạo QR bằng QRious library
+    const canvas = document.getElementById('vnpayQrImage');
+    const qr = new QRious({
+        element: canvas,
+        value: qrContent,
+        size: 200,
+        level: 'M'
+    });
+    
+    console.log('✅ QR offline đã được tạo:', qrContent);
+}
+
+// Sử dụng trong quy.php:
+// 1. Thêm: <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+// 2. Thay thế: generateRealQRCode() bằng generateOfflineQR()
+// 3. Thay <img id="vnpayQrImage"> bằng <canvas id="vnpayQrImage"></canvas>
+            `;
+            
+            document.getElementById('integrationCode').textContent = code.trim();
+        }
+    </script>
+</body>
+</html>

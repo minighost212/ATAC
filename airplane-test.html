@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Airplane Animation</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+        
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        p {
+            font-size: 1.5rem;
+            opacity: 0.9;
+        }
+    </style>
+    <link rel="stylesheet" href="css/airplane.css">
+</head>
+<body>
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>🛩️ Test Airplane Animation</h1>
+            <p>Máy bay bay từ phải qua trái và thả trái tim</p>
+        </div>
+    </div>
+
+    <script src="javaScript/airplane.js"></script>
+    <script>
+        // Debug console
+        console.log('🚀 Test page loaded');
+        
+        // Check if files are loaded
+        setTimeout(() => {
+            console.log('🔍 Checking airplane effect...');
+            if (window.airplaneEffect) {
+                console.log('✅ Airplane effect found:', window.airplaneEffect);
+            } else {
+                console.log('❌ Airplane effect not found');
+            }
+            
+            // Check if container exists
+            const container = document.querySelector('.airplane-container');
+            if (container) {
+                console.log('✅ Airplane container found:', container);
+            } else {
+                console.log('❌ Airplane container not found');
+            }
+        }, 2000);
+    </script>
+</body>
+</html> 
